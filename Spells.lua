@@ -141,6 +141,9 @@ local NO_HIT_SPELLS = {
     -- (Forever's Shifting Power, a druid's shift that gives energy: the author's combat log file has
     -- only its casts and energy for it, and a Rake tick in its frame took its name)
     { 1322605, "Shifting Power" },
+    -- (#109: a Devouring Plague tick in Dispel Magic's frame; #114: the pet's hits in the frames of
+    -- Bestial Wrath, Rapid Fire and Intimidation, which only buff you or command the pet)
+    { 988, "Dispel Magic" }, { 19574, "Bestial Wrath" }, { 3045, "Rapid Fire" }, { 19577, "Intimidation" },
 }
 -- Casts that only heal: never a hit on anyone (#95: someone's Fire hit named Healing Potion;
 -- #105: a Shadow Word: Pain tick named Greater Heal)

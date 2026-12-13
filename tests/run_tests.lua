@@ -13019,7 +13019,10 @@ step("a cast that never hurts or heals names no hit (GitHub #95, #98, #100, #102
     -- three of the party named Sunder Armor. #105 (priest): a Shadow Word: Pain tick named Greater
     -- Heal. #107 (hunter): a dodge named Hunter's Mark, a pet's hit named Aspect of the Hawk.
     for id, name in pairs({ [355] = "Taunt", [1130] = "Hunter's Mark", [13165] = "Aspect of the Hawk",
-            [2060] = "Greater Heal", [7386] = "Sunder Armor", [1322605] = "Shifting Power" }) do STATE.spellNames[id] = name end
+            [2060] = "Greater Heal", [7386] = "Sunder Armor", [1322605] = "Shifting Power",
+            [988] = "Dispel Magic", [19574] = "Bestial Wrath", [3045] = "Rapid Fire", [19577] = "Intimidation" }) do
+        STATE.spellNames[id] = name
+    end
     BT.castCanDo = nil
     local function every()
         local all = {}
@@ -13030,7 +13033,8 @@ step("a cast that never hurts or heals names no hit (GitHub #95, #98, #100, #102
     end
     for _, c in ipairs({ { 355, "WOUND", "Taunt" }, { 1130, "DODGE", "Hunter's Mark" },
             { 13165, "WOUND", "Aspect of the Hawk" }, { 2060, "WOUND", "Greater Heal", 32 },
-            { 1322605, "WOUND", "Shifting Power" } }) do
+            { 1322605, "WOUND", "Shifting Power" }, { 988, "WOUND", "Dispel Magic", 32 },
+            { 19574, "WOUND", "Bestial Wrath" }, { 3045, "WOUND", "Rapid Fire" }, { 19577, "DODGE", "Intimidation" } }) do
         Advance(3)
         cast(c[1])
         fire("UNIT_COMBAT", "target", c[2], "", c[2] == "WOUND" and 31 or 0, c[4] or 1)

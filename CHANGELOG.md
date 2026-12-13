@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.65.7
+
+- **A few more spells no longer lend their name to hits they didn't do.** Priests: a Devouring Plague tick showed as "Dispel Magic". Hunters: your pet's hits showed as "Bestial Wrath", "Rapid Fire" or "Intimidation" when they landed as you used them. These spells only buff you or command your pet, so they now name nothing. Found in shared data, thank you! (GitHub #109, #114)
+- **German translation complete again.** All the newer lines (sharing data, Windfury, hit notes, dispels) are now in German, and the loot quality names match the game's own ("Selten", "Rar"). Thanks to ogogo1! (GitHub #111)
+
 ## 1.65.6
 
 - **Druids: Frenzied Regeneration's heals now show its name.** In bear form, the heal you get every second from Frenzied Regeneration showed as a plain heal with no name. Each one is now named Frenzied Regeneration, with its icon.
