@@ -15,7 +15,7 @@ jobs:
             const PROJECT_ID  = 'PVT_kwHOAqZIP84BlPI4';
             const FROM_STATUS = 'awaiting-end-user';
             const TO_STATUS   = 'done';
-            const DAYS        = 14;
+            const DAYS        = 7;
             const CLOSE_ISSUE = true;   // set false to only move the card
 
             const cutoff = Date.now() - DAYS * 86400000;
