@@ -752,6 +752,11 @@ function BT:NoteHealCast(id, name)
     self.healCasts = list
     local was = list[#list]
     if was and was.name == name and now - was.at < 0.05 then return end
+    -- (an attack that heals you too, Victory Rush: its heal is on you whatever you target)
+    if name and self:HealsYouToo(name) then
+        list[#list + 1] = { id = id, name = name, at = now }
+        return
+    end
     if not (id and name and C_Spell and C_Spell.IsSpellHelpful) then return end
     local ok, helpful = pcall(C_Spell.IsSpellHelpful, id)
     local either = self:HealsOrHarms(name)   -- (Holy Shock: on an enemy it hurts, else it heals you)

@@ -637,10 +637,14 @@ function BT:IsRangedName(name)
     return self.rangedNames[name] == true
 end
 
--- A spell on its way (or a ranged attack) and a hit's school: a wand's is any but physical
+-- A spell on its way (or a ranged attack) and a hit's school: a wand's is any but physical. A mixed
+-- spell's hit comes as the mix itself: GitHub #120 (a Frost mage's share) had 116 Frostfire Bolt hits,
+-- every one Frostfire (20), and the game's combat log file says 20 too. Its Ice Lance's Frost hit,
+-- cast in the very frame the bolt finished, took the bolt's name (and the bolt's own hit after it none).
 local function FlightSchool(f, mask)
     if mask == nil then return false end
     if f.wand then return mask ~= 1 end
+    if f.school and not MASK_COLORS[f.school] then return mask == f.school end
     return InSchool(mask, f.school)
 end
 

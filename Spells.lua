@@ -156,6 +156,13 @@ local HEAL_ONLY_SPELLS = {
 local HARM_ONLY_SPELLS = {
     { 7386, "Sunder Armor" },
 }
+-- Attacks that also heal you as they land: the heal on you comes in the cast's very frame, just
+-- before it (GitHub #119, a warrior's share: all four Victory Rush heals were in the cast's frame,
+-- none named, and in the open world Thrill of Adventure took their name). Victory Rush (Wowhead
+-- Forever 402927) heals you for a share of your health. { spell ID, English name }
+local HEALS_YOU_TOO = {
+    { 402927, "Victory Rush" },
+}
 local SEAL_TIME = 30   -- how long a seal lasts, in seconds, until a reading of your buffs says (db.sealTimes)
 -- Spells that fly to their target, so they land after the cast: { first rank's ID,
 -- English name, school, seconds between ticks of what it leaves burning (if it does) }.
@@ -625,6 +632,22 @@ function BT:IsSelfBuffCast(id, name)
     -- A learned one may be a buff you can put on others too (Power Word: Fortitude): with a
     -- friend targeted, it went to them
     return (self.db.learnedBuffs and self.db.learnedBuffs[name] == true and not self:HealGoesToTarget()) or false
+end
+
+-- Whether an attack of yours also heals you as it lands (HEALS_YOU_TOO), by its name (English, and
+-- the game's language)
+function BT:HealsYouToo(name)
+    if not name then return false end
+    if not self.healsYouToo then
+        local english = IsEnglish()
+        self.healsYouToo = {}
+        for _, e in ipairs(HEALS_YOU_TOO) do
+            self.healsYouToo[e[2]] = true
+            local own = SpellName(e[1])
+            if own and not english then self.healsYouToo[own] = true end
+        end
+    end
+    return self.healsYouToo[name] == true
 end
 
 -- What a cast can do to anyone, by its name (English, and the game's language): "none" for

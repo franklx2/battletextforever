@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.65.8
+
+- **Warriors: Victory Rush's heal now shows as Victory Rush.** The health Victory Rush gives you showed as "Thrill of Adventure" out in the world, and with no name in dungeons. It's now named Victory Rush, with its icon. Found in shared data, thank you! (GitHub #119)
+- **Mages: Ice Lance no longer gets mixed up with Frostfire Bolt.** When you cast Ice Lance right as a Frostfire Bolt finished, the Ice Lance hit showed as "Frostfire Bolt" and the bolt's own hit had no name. Each hit now gets its own spell. (GitHub #120)
+
 ## 1.65.7
 
 - **A few more spells no longer lend their name to hits they didn't do.** Priests: a Devouring Plague tick showed as "Dispel Magic". Hunters: your pet's hits showed as "Bestial Wrath", "Rapid Fire" or "Intimidation" when they landed as you used them. These spells only buff you or command your pet, so they now name nothing. Found in shared data, thank you! (GitHub #109, #114)

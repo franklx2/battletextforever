@@ -7184,10 +7184,13 @@ Advance(1.4)
 wound(19, 20)
 assertEq(last("outgoing"), "19", "off the beat: not a tick")
 clear()
+BT.flying, BT.dots = nil, nil   -- (no Fireball still on its way from the steps before)
 fly(1237313)
 Advance(1)
 wound(280, 4)
-assertEq(last("outgoing"), "Frostfire Bolt 280", "the game may call its hit Fire")
+assertEq(last("outgoing"), "280", "a Fire hit isn't its own: its hit is always Frostfire (GitHub #120, 116 of 116)")
+wound(281, 20)
+assertEq(last("outgoing"), "Frostfire Bolt 281", "its own Frostfire hit after it")
 Advance(3)
 wound(18, 16)
 assertEq(last("outgoing"), "Frostfire Bolt 18", "or a tick Frost")
@@ -7196,6 +7199,18 @@ Advance(1)
 wound(280, 8)
 assertEq(last("outgoing"), "280", "but a nature hit isn't it")
 BT.flying = nil
+clear()
+-- GitHub #120 (a Frost mage's share): Frostfire Bolt finished and Ice Lance cast in the same frame; the
+-- Frost crit 0.3s later was named Frostfire Bolt, the Frostfire hit 0.13s after that went unnamed
+fly(1237313)
+fly(1240044)
+Advance(0.3)
+wound(90, 16)
+assertEq(last("outgoing"), "Ice Lance 90", "the Frost hit is Ice Lance's, though the bolt was cast first")
+Advance(0.13)
+wound(300, 20)
+assertEq(last("outgoing"), "Frostfire Bolt 300", "and the Frostfire hit the bolt's")
+BT.flying, BT.dots = nil, nil
 clear()
 -- A hunter's Multi-Shot (CurseForge, feuerbanane on 1.30.0: "Multi-Shot also prints out no
 -- text"): a physical shot that flies. Its hit is named, and shows with "Auto attacks" off.
@@ -13163,6 +13178,29 @@ step("Frenzied Regeneration's heals on you (the author's bear, a real fight)")
     BT.flushing = nil   -- (the replay ends with a flush still due: its timer never runs here)
     STATE.who = {}
     clear()
+end)()
+
+step("Victory Rush's heal on you is named after it (GitHub #119: shared data)")
+-- GitHub #119 (a warrior's share): Victory Rush heals you as it hits, its heal on you in the cast's very
+-- frame, just before the cast. It had no name, and in the open world Thrill of Adventure took it
+-- (a hit of yours on a mob just before)
+;(function()
+local vrFought = BT.fought
+BT.thrill, BT.fought, BT.healCasts = nil, nil, nil
+STATE.spellNames[402927] = "Victory Rush"
+BT:NoteFought("Creature-thrill", GetTime())
+Advance(1.5)
+fire("UNIT_COMBAT", "player", "HEAL", "", 300, 1)
+fire("UNIT_SPELLCAST_SUCCEEDED", "player", "Cast-vr", 402927)
+Advance(0.3)
+assert(last("incoming"):find("Victory Rush", 1, true), "Victory Rush's heal is named after it, not Thrill of Adventure: " .. tostring(last("incoming")))
+-- a heal 1s after it is something else's
+Advance(0.7)
+fire("UNIT_COMBAT", "player", "HEAL", "", 20, 1)
+Advance(0.3)
+assert(not last("incoming"):find("Victory Rush", 1, true), "only the heal in its frame is Victory Rush's")
+BT.thrill, BT.fought, BT.healCasts = nil, vrFought, nil
+clear()
 end)()
 
 
