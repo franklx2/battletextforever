@@ -162,6 +162,16 @@ local HARM_ONLY_SPELLS = {
 -- Forever 402927) heals you for a share of your health. { spell ID, English name }
 local HEALS_YOU_TOO = {
     { 402927, "Victory Rush" },
+    { 1299869, "Corpse Eater" },
+}
+-- Casts the game makes for you when a hit of yours lands (a proc): they come in the frame of the hit
+-- that set them off, often beside a cast of your own. { spell ID, English name, school of its hit }.
+-- Corpse Eater (GitHub #124, a Human warrior's share): its Shadow hit on the mob and a heal on you
+-- land in its cast's very frame (all 23 of the warrior's own Shadow hits came in a Corpse Eater frame,
+-- 18 of 20 with the heal). Set off by Revenge, Sunder Armor, Cleave or Victory Rush, it made two casts
+-- in one frame, so neither named anything: Revenge's hit showed as a white hit, the Shadow hit with no name.
+local PROC_SPELLS = {
+    { 1299869, "Corpse Eater", 32 },
 }
 local SEAL_TIME = 30   -- how long a seal lasts, in seconds, until a reading of your buffs says (db.sealTimes)
 -- Spells that fly to their target, so they land after the cast: { first rank's ID,
@@ -356,7 +366,7 @@ end
 function BT:RemakeSpellLists()
     if not self.listsMissing or self.listsRemade then return end
     self.listsRemade, self.listsMissing = true, nil
-    self.periodic, self.seals, self.castCanDo = nil, nil, nil
+    self.periodic, self.seals, self.castCanDo, self.healsYouToo, self.procSpells = nil, nil, nil, nil, nil
     self:SpellLists()
     self:SealLists()
 end
@@ -648,6 +658,23 @@ function BT:HealsYouToo(name)
         end
     end
     return self.healsYouToo[name] == true
+end
+
+-- A cast the game made for you as a hit of yours landed (PROC_SPELLS), by its name (English, and the
+-- game's language): { school = its hit's school }, or nil
+function BT:ProcSpell(name)
+    if not name then return nil end
+    if not self.procSpells then
+        local english = IsEnglish()
+        self.procSpells = {}
+        for _, e in ipairs(PROC_SPELLS) do
+            local info = { id = e[1], school = e[3] }
+            self.procSpells[e[2]] = info
+            local own = SpellName(e[1])
+            if own and not english then self.procSpells[own] = info end
+        end
+    end
+    return self.procSpells[name]
 end
 
 -- What a cast can do to anyone, by its name (English, and the game's language): "none" for

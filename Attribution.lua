@@ -2930,11 +2930,34 @@ end
 function BT:ResolveFrame(seq, first, last)
     local periodic = self:SpellLists()
     local cast, castAt, casts = nil, nil, 0
+    local procs = {}
     for i = first, last do
         local c = seq[i]
         -- (a spell whose effect the server casts as a second spell of the same name, Holy Shock on
         -- Forever, sends two casts in one frame: that's one cast, the first)
-        if c.cast and not (cast and c.name and cast.name == c.name) then cast, castAt, casts = c, i, casts + 1 end
+        -- (a proc the game cast for you, Corpse Eater, isn't a cast of yours: it names its own hit below)
+        if c.cast and self:ProcSpell(c.name) then
+            procs[#procs + 1] = { cast = c, at = i, school = self:ProcSpell(c.name).school }
+        elseif c.cast and not (cast and c.name and cast.name == c.name) then cast, castAt, casts = c, i, casts + 1 end
+    end
+    -- Each proc's hit: the first hit of its school in the frame (after it, else before it), one each
+    local procHit = {}
+    for _, p in ipairs(procs) do
+        local found
+        for pass = 1, 2 do
+            local from, to, step = p.at + 1, last, 1
+            if pass == 2 then from, to, step = p.at - 1, first, -1 end
+            for i = from, to, step do
+                local h = seq[i]
+                if h.hit and not h.splash and not procHit[i] and (h.kind == "damage" or h.kind == "miss")
+                        and Num(h.school) == p.school then
+                    found = i
+                    break
+                end
+            end
+            if found then break end
+        end
+        if found then procHit[found] = p.cast end
     end
     if casts ~= 1 or not cast.id then cast = nil end   -- two casts in a frame: no telling which did what
     -- A cast that never hurts or heals anyone (Prowl, a form, Demoralizing Roar) names nothing
@@ -2983,13 +3006,29 @@ function BT:ResolveFrame(seq, first, last)
     -- line of its own just ahead of it in the frame, wherever the cast itself falls: Claw's and
     -- Rake's hits come after the cast, Shred's comes before it. A damage shield's answer has
     -- no line, and a tick's line comes behind the tick. If no hit has a line, it goes by order.
+    -- A proc's hit has its own line just ahead of it, as a cast's does (byLine, below)
+    local procLine = {}
+    if linesFlow then
+        for i = first, last do
+            if procHit[i] then
+                for j = i - 1, first, -1 do
+                    if seq[j].line and not seq[j].used and not procLine[j] then
+                        procLine[j], seq[j].used = true, true
+                        self:ReserveLine(seq[i].time)
+                        break
+                    end
+                end
+            end
+        end
+    end
     local byLine
     if cast and linesFlow then
         local info = periodic[cast.name or ""]
         local taken, school, struck = {}, nil, {}
+        for j in pairs(procLine) do taken[j] = true end
         for i = first, last do
             local h = seq[i]
-            if h.hit and not h.splash then
+            if h.hit and not h.splash and not procHit[i] then
                 local mask = Num(h.school)
                 local can = not (castFlight and h.kind == "miss" and not flightMiss(h))
                 if h.kind == "damage" then
@@ -3031,7 +3070,7 @@ function BT:ResolveFrame(seq, first, last)
     if cast and castAt and not byLine then
         local after, graveSkipped = false, false
         for i = castAt + 1, last do
-            if seq[i].hit and not seq[i].splash then
+            if seq[i].hit and not seq[i].splash and not procHit[i] then
                 if not graveSkipped and graveBeside(seq[i], schoolOf(cast)) then
                     graveSkipped = true
                 else
@@ -3122,6 +3161,8 @@ function BT:ResolveFrame(seq, first, last)
                 what, spell = "cast", vigil
             elseif second then
                 what, spell = "cast", second
+            elseif procHit[i] then
+                what, spell = "cast", procHit[i]
             -- Without a line to go by, the cast's hit comes after the cast (a hit ahead of it in
             -- the frame is something else)
             elseif cast and ((byLine and byLine[i]) or (not byLine and (i > castAt or i == castBefore)))

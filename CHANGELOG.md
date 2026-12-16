@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.65.9
+
+- **Corpse Eater now shows its own name, and no longer hides the name of the attack it came with.** When Corpse Eater went off with Revenge, Cleave or Victory Rush, that attack showed as a plain white hit, and Corpse Eater's Shadow damage often showed with no name. Its heal on you showed with no name, or as "Thrill of Adventure" out in the world. Each one now gets the right name. Found in shared data, thank you! (GitHub #124)
+
 ## 1.65.8
 
 - **Warriors: Victory Rush's heal now shows as Victory Rush.** The health Victory Rush gives you showed as "Thrill of Adventure" out in the world, and with no name in dungeons. It's now named Victory Rush, with its icon. Found in shared data, thank you! (GitHub #119)

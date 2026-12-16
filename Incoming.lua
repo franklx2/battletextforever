@@ -753,8 +753,11 @@ function BT:NoteHealCast(id, name)
     local was = list[#list]
     if was and was.name == name and now - was.at < 0.05 then return end
     -- (an attack that heals you too, Victory Rush: its heal is on you whatever you target)
+    -- (a proc, Corpse Eater: its heal comes after its cast, never before; a heal already in on you is
+    -- something else's, GitHub #124: a Thrill of Adventure heal just ahead of it took its name)
     if name and self:HealsYouToo(name) then
-        list[#list + 1] = { id = id, name = name, at = now }
+        local after = self:ProcSpell(name) and (self.healsOnYou or 0) or nil
+        list[#list + 1] = { id = id, name = name, at = now, after = after }
         return
     end
     if not (id and name and C_Spell and C_Spell.IsSpellHelpful) then return end
@@ -1116,11 +1119,12 @@ function BT:ThrillEcho(at, school)
     return nil
 end
 
-function BT:TakeHealCast(at)
+function BT:TakeHealCast(at, heal)
     local list, best, bestI = self.healCasts or {}, nil, nil
     for i, c in ipairs(list) do
         local off = math.abs(c.at - at)
         if off <= HEAL_CAST_TIME and (not best or off < math.abs(best.at - at))
+            and not (c.after and (off > 0.01 or (heal and heal <= c.after)))
             and (not c.guess or self:GuessFits(c, at)) then best, bestI = c, i end
     end
     if bestI then table.remove(list, bestI) end
@@ -1138,7 +1142,7 @@ end
 local SELF_HEAL_WAYS = {
         { kind = "heal", find = function(at) return BT:GraveHealFor(at) end },
         { find = function(at) return BT:VigilOnYou(at) end },
-        { kind = "heal", find = function(at) return BT:TakeHealCast(at) end },
+        { kind = "heal", find = function(at, _, heal) return BT:TakeHealCast(at, heal) end },
         { kind = "heal", find = function(at, school) return BT:FrenziedFor(at, school) end },
         -- (a tick of your heal over time on you, unless Thrill of Adventure's beat is closer: the author's
         -- druid, Thrill's heal 0.15s before his Rejuvenation's tick took the tick's name, and the
@@ -1329,6 +1333,8 @@ function BT:OnUnitCombat(unit, action, flag, amount, school)
         end
     elseif action == "HEAL" then
         local at = GetTime()
+        self.healsOnYou = (self.healsOnYou or 0) + 1   -- (counted: a proc's heal is one after its cast)
+        local heal = self.healsOnYou
         self:GraveHealLanded(at, Num(school))   -- (Touch of the Grave's hit on the mob comes with it)
         if self:LogCovers("heal") then return end
         self:HealOnYou(at, Num(school))   -- (a tick of yours: its line is its own)
@@ -1347,7 +1353,7 @@ function BT:OnUnitCombat(unit, action, flag, amount, school)
             local cast
             for _, way in ipairs(SELF_HEAL_WAYS) do
                 if not way.kind or BT:HealKindLeft(at, way.kind) then
-                    cast = way.find(at, Num(school))
+                    cast = way.find(at, Num(school), heal)
                     if cast then
                         if way.kind then BT:UseHealKind(at, way.kind) end
                         break

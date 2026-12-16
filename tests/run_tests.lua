@@ -13204,5 +13204,63 @@ clear()
 end)()
 
 
+step("Corpse Eater names its own Shadow hit and heal, and leaves Revenge its name (GitHub #124: shared data)")
+-- GitHub #124 (a Human warrior's share): Corpse Eater is cast for you as a hit of yours lands: a Shadow
+-- hit on the mob and a heal on you in its cast's very frame. Set off by Revenge, it made two casts in
+-- one frame, so nothing was named: Revenge's hit showed as a white hit, the Shadow hit with no name, and
+-- the heal had no name (or Thrill of Adventure's, out in the world)
+;(function()
+local ceFought = BT.fought
+freshFight()
+BT.thrill, BT.fought, BT.healCasts, BT.procSpells, BT.healsYouToo = nil, nil, nil, nil, nil
+STATE.who.target, STATE.who.nameplate1 = "mobCE", "mobCE"
+STATE.unit.mobCE = { enemy = true, guid = "Creature-0-1-2-3-124-0000CE", target = "me" }
+STATE.spellNames[1299869], STATE.spellNames[11600], STATE.spellNames[23923] = "Corpse Eater", "Revenge", "Shield Slam"
+BT:NoteFought("Creature-thrill", GetTime())
+Advance(1.5)
+-- (Revenge, then the proc, its hit, Revenge's hit, the Shadow hit and the heal on you: one frame)
+fire("UNIT_SPELLCAST_SUCCEEDED", "player", "Cast-rev", 11600)
+fire("UNIT_SPELLCAST_SUCCEEDED", "player", "Cast-ce", 1299869)
+fire("UNIT_COMBAT", "target", "WOUND", "CRITICAL", 90, 1)
+fire("UNIT_COMBAT", "target", "WOUND", "", 25, 32)
+fire("UNIT_COMBAT", "player", "HEAL", "", 25, 1)
+Advance(0.3)
+local shown = table.concat(lines("outgoing"), " / ")
+assert(shown:find("Revenge 90", 1, true), "Revenge keeps its hit: " .. shown)
+assert(shown:find("Corpse Eater 25", 1, true), "the Shadow hit is Corpse Eater's: " .. shown)
+assert(last("incoming"):find("Corpse Eater", 1, true), "its heal is named after it, not Thrill of Adventure: " .. tostring(last("incoming")))
+clear()
+-- On its own, with a swing: only the Shadow hit is its, not the white hit
+Advance(3)
+fire("PLAYER_SWING", 1.5, 0)
+fire("UNIT_SPELLCAST_SUCCEEDED", "player", "Cast-ce", 1299869)
+fire("UNIT_COMBAT", "target", "WOUND", "", 40, 1)
+fire("UNIT_COMBAT", "target", "WOUND", "", 25, 32)
+Advance(0.3)
+shown = table.concat(lines("outgoing"), " / ")
+assert(not shown:find("Corpse Eater 40", 1, true), "the white hit isn't Corpse Eater's: " .. shown)
+assert(shown:find("Corpse Eater 25", 1, true), "the Shadow hit is: " .. shown)
+clear()
+-- A heal on you just ahead of it in its frame (Thrill of Adventure's beat) isn't its: its heal comes after
+Advance(3)
+fire("UNIT_COMBAT", "player", "HEAL", "", 20, 1)
+fire("UNIT_SPELLCAST_SUCCEEDED", "player", "Cast-ce", 1299869)
+fire("UNIT_COMBAT", "target", "WOUND", "", 25, 32)
+Advance(0.3)
+assert(not last("incoming"):find("Corpse Eater", 1, true), "a heal before it isn't its: " .. tostring(last("incoming")))
+clear()
+-- Nor a heal a moment later, out of its frame
+Advance(3)
+fire("UNIT_SPELLCAST_SUCCEEDED", "player", "Cast-ce", 1299869)
+fire("UNIT_COMBAT", "target", "WOUND", "", 25, 32)
+Advance(0.1)
+fire("UNIT_COMBAT", "player", "HEAL", "", 20, 1)
+Advance(0.3)
+assert(not last("incoming"):find("Corpse Eater", 1, true), "a heal out of its frame isn't its: " .. tostring(last("incoming")))
+BT.thrill, BT.fought, BT.healCasts = nil, ceFought, nil
+STATE.who = {}
+clear()
+end)()
+
 assertClean("by the end")
 print("ALL TESTS PASSED")
