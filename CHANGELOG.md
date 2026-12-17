@@ -2,6 +2,8 @@
 
 ## 1.65.9
 
+- **Druids: heals cast on a party member under your mouse now show.** On WoW Forever players have a surname, and BattleText didn't recognise the full name the game gives for who a spell went to. With one friend targeted and your Rejuvenation or Regrowth cast on another (a mouseover heal), BattleText thought it went on your target, so the real ticks and their Bloom never showed. Casts on yourself had the same problem. They now go to the right person.
+- **Druids: Bloom is named again at higher ranks.** Higher ranks of Rejuvenation (15 seconds) and Regrowth (27 seconds) last longer than the low ranks, and their Bloom showed with no name. It's now named at every rank seen so far.
 - **Corpse Eater now shows its own name, and no longer hides the name of the attack it came with.** When Corpse Eater went off with Revenge, Cleave or Victory Rush, that attack showed as a plain white hit, and Corpse Eater's Shadow damage often showed with no name. Its heal on you showed with no name, or as "Thrill of Adventure" out in the world. Each one now gets the right name. Found in shared data, thank you! (GitHub #124)
 
 ## 1.65.8

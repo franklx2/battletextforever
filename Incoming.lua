@@ -844,7 +844,7 @@ function BT:OnSpellSent(target, spellId)
         name = ok and Str(n) or nil
     end
     self:NoteHelpfulCast(id, name)   -- (as the key is pressed: before the heal can land)
-    local unit
+    local unit, matchedBy
     local hidden = IsSecret(target)   -- (the game hides the name, or every unit's name it could be)
     local who = Str(target)
     local shape = hidden and "hidden" or nil   -- (what the name looked like, for the debug log)
@@ -852,8 +852,21 @@ function BT:OnSpellSent(target, spellId)
         if who == "" then return end   -- (a spell with no one to go to: as before)
         local plain = who:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
         local short = (plain:match("^([^%-]+)%-") or plain):lower()
+        local lower = plain:lower()
+        -- A player's first name: before the surname's space or the realm's dash. On Forever a
+        -- character has a first name and a surname: UnitName gives them as name and "realm"
+        -- (Blizzard's Forever NameUtil.lua: "John-Smith" splits into the two, and with regional
+        -- unique names the full name is "John Smith", CHARACTERNAME_SURNAME_SEPARATOR being a
+        -- space). The author's resto druid (2026-12-17, with the game's combat log file): every SENT
+        -- to a player, himself too, was "no name match" and shaped "a name" (no dash); 26 Rejuvenation
+        -- and Regrowth casts on a party member under the mouse with another one targeted went to the
+        -- target, and 88 of their ticks and Blooms were dropped. Mobs' names (one or more words)
+        -- matched as before.
+        local first = (plain:match("^([^%s%-]+)") or plain):lower()
         local isGUID = plain:match("^%a+%-%d+%-") ~= nil
         shape = isGUID and "a GUID" or (plain:find("-", 1, true) and "a name-realm" or "a name")
+        if not isGUID and plain:find(" ", 1, true) then shape = shape .. " with a space" end
+        local firstUnit
         for _, u in ipairs(SENT_UNITS) do
             if Flag(UnitExists, u) then
                 if isGUID then
@@ -866,12 +879,21 @@ function BT:OnSpellSent(target, spellId)
                     realm = ok and Str(realm) or nil
                     if n then
                         local full = (realm and realm ~= "") and (n .. "-" .. realm) or n
+                        local spaced = (realm and realm ~= "") and (n .. " " .. realm) or n
                         local nShort = (n:match("^([^%-]+)%-") or n):lower()
-                        if n == plain or full == plain or nShort == short then unit = u break end
+                        if n == plain or full == plain or nShort == short or spaced:lower() == lower then
+                            unit = u break
+                        end
+                        -- (a player's first name alone: only a player's, as two mobs can share a word)
+                        if not firstUnit and Flag(UnitIsPlayer, u)
+                            and (n:match("^([^%s%-]+)") or n):lower() == first then
+                            firstUnit = u
+                        end
                     end
                 end
             end
         end
+        if not unit and firstUnit then unit, matchedBy = firstUnit, " (by first name)" end
     end
     local mouse = CanHelp("mouseover") and not Flag(UnitIsUnit, "mouseover", "player")
     local friendTargeted = Flag(UnitExists, "target") and CanHelp("target")
@@ -890,7 +912,7 @@ function BT:OnSpellSent(target, spellId)
                 .. (mouse and "on a friend" or "not on a friend") .. ", target "
                 .. (friendTargeted and "a friend" or "not a friend") .. ")"
         end
-        self:Record("SENT " .. tostring(id) .. " to " .. tostring(unit or "?") .. why
+        self:Record("SENT " .. tostring(id) .. " to " .. tostring(unit or "?") .. (matchedBy or "") .. why
             .. (shape and (" [sent " .. shape .. "]") or ""))
     end
     if not unit then return end

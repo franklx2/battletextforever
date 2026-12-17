@@ -360,13 +360,21 @@ function UnitIsTapDenied(unit)
     return id ~= nil and STATE.unit[id] ~= nil and STATE.unit[id].tapDenied == true
 end
 -- A unit's name: STATE.unit[id].name, or hidden when .secretName is set
+-- On Forever the second return is a player's surname (STATE.surname for you, .surname for others)
 function UnitName(unit)
-    if unit == "player" then return "Me" end
+    if unit == "player" then return "Me", STATE.surname end
     local id = who(unit)
     local u = id and STATE.unit[id]
     if not u then return nil end
     if u.secretName then return Secret(u.name or "Hidden") end
-    return u.name
+    return u.name, u.surname
+end
+-- A player, not a mob: you, or a unit whose GUID is a player's
+function UnitIsPlayer(unit)
+    if unit == "player" then return true end
+    local id = who(unit)
+    local u = id and STATE.unit[id]
+    return u ~= nil and type(u.guid) == "string" and u.guid:find("^Player%-") ~= nil
 end
 function IsInGroup() return STATE.group end
 -- A mob that died (STATE.unit[id].dead)

@@ -12783,6 +12783,95 @@ step("Bloom: a heal with your heal over time's last tick (1.61.2)")
     clear()
 end)()
 
+step("Bloom after 15s: Rejuvenation's higher rank lasts longer (1.65.9)")
+;(function()
+    -- The author's druid at 54, the game's combat log file (2026-12-17): Rejuvenation 9840 ran 15s
+    -- every time (160 of 160) and its Bloom came with the 15s tick; 34 Blooms went unnamed
+    clear()
+    BT.selfHots, BT.thrill, BT.fought = nil, nil, nil
+    STATE.spellNames[9840], STATE.spellIcons[9840] = "Rejuvenation", 136081
+    STATE.spellNames[1328622] = "Bloom"
+    STATE.helpful = STATE.helpful or {}
+    STATE.helpful[9840] = true
+    BT.iconCache = nil
+    fire("UNIT_SPELLCAST_SUCCEEDED", "player", "Cast-bloom15", 9840)
+    for k = 1, 4 do
+        Advance(k == 1 and 3 or 2.7)
+        fire("UNIT_COMBAT", "player", "HEAL", "", 30, 8)
+        fire("UNIT_COMBAT", "player", "HEAL", "", 40, 1)   -- (someone else's; at 12s too, as this rank lasts 15s)
+        Advance(0.3)
+        local inc = lines("incoming")
+        assertEq(inc[#inc], "+40", "beside tick " .. k .. ": not Bloom")
+    end
+    Advance(2.7)   -- (15s: the last tick, and Bloom)
+    fire("UNIT_COMBAT", "player", "HEAL", "", 30, 8)
+    fire("UNIT_COMBAT", "player", "HEAL", "", 160, 8)
+    Advance(0.3)
+    local inc = lines("incoming")
+    assertEq(inc[#inc - 1], "+30 |T136081:0|t Rejuvenation", "the last tick, 15s after the cast")
+    assert(inc[#inc]:find("+160", 1, true) and inc[#inc]:find("Bloom", 1, true), "and Bloom (got " .. tostring(inc[#inc]) .. ")")
+    BT.selfHots = nil
+    STATE.helpful[9840] = nil
+    clear()
+end)()
+
+step("A heal sent to a player by first name and surname (Forever surnames, 1.65.9)")
+;(function()
+    -- The author's resto druid in a dungeon, the game's combat log file (2026-12-17): Rejuvenation on
+    -- the party member under the mouse while another was targeted was "SENT to ? (no name match)",
+    -- so its ticks were looked for on the target and 88 of them (and their Blooms) were dropped.
+    -- Forever names a player "First Surname" (Blizzard's NameUtil.lua; UnitName gives the surname
+    -- where the realm was). His own casts on himself didn't match either.
+    clear()
+    local whoWas, unitWas, groupWas, surnameWas = STATE.who, STATE.unit, STATE.group, STATE.surname
+    STATE.who = { target = "tank", party1 = "friend", party2 = "tank" }
+    STATE.unit = { friend = { guid = "Player-5555-0FRIEND1", name = "Friendo", surname = "Jones" },
+        tank = { guid = "Player-5555-0TANK001", name = "Tanko", surname = "Shield" },
+        mob = { enemy = true, guid = "Creature-0-1-2-3-4-000131", name = "Winterfall Pathfinder" },
+        mob2 = { enemy = true, guid = "Creature-0-1-2-3-4-000132", name = "Winterfall Totemic" } }
+    STATE.group = true
+    STATE.surname = "Mooak"
+    BT.sent, BT.sentBy, BT.dest = nil, nil, nil
+    BT.db.debug, BT.recorded = true, {}
+    local function sent(name, id) fire("UNIT_SPELLCAST_SENT", "player", name, "Cast-s" .. id, id) end
+    local function sentLine()
+        for i = #BT.recorded, 1, -1 do
+            if BT.recorded[i]:find("SENT", 1, true) then return BT.recorded[i] end
+        end
+    end
+    Advance(1)
+    STATE.who.mouseover = "party1"
+    sent("Friendo Jones", 9840)
+    STATE.who.mouseover = nil
+    BT:CastTo(9840)
+    assertEq(BT:HelpedUnit(), "party1", "Rejuvenation on the friend under the mouse, not on the tank targeted")
+    assert(sentLine():find("[sent a name with a space]", 1, true), "the debug line says how the name looked: " .. sentLine())
+    Advance(1)
+    sent("Me Mooak", 9840)
+    BT:CastTo(9840)
+    assertEq(BT:HelpedUnit(), "player", "on yourself by your full name, a friend targeted")
+    Advance(1)
+    sent("Tanko-Shield", 9857)
+    BT:CastTo(9857)
+    assertEq(BT:HelpedUnit(), "target", "name-surname with a dash: as before")
+    -- First name alone (or UnitName giving both in one): a player's first name
+    STATE.unit.friend.name, STATE.unit.friend.surname = "Friendo Jones", nil
+    Advance(1)
+    sent("Friendo", 9840)
+    BT:CastTo(9840)
+    assertEq(BT:HelpedUnit(), "party1", "by first name")
+    assert(sentLine():find("(by first name)", 1, true), "and the debug line says so: " .. sentLine())
+    -- Never a mob by its first word
+    STATE.who = { target = "mob", mouseover = "mob2" }
+    Advance(1)
+    sent("Winterfall Scout", 9840)
+    assert(sentLine():find("SENT 9840 to ?", 1, true), "a mob sharing the first word isn't it: " .. sentLine())
+    BT.db.debug, BT.recorded = false, nil
+    BT.sent, BT.sentBy, BT.dest = nil, nil, nil
+    STATE.who, STATE.unit, STATE.group, STATE.surname = whoWas, unitWas, groupWas, surnameWas
+    clear()
+end)()
+
 step("Auto Shot names only a hit with the shot's line (lines coloured by kind, 2026-12-04)")
 ;(function()
     -- The author's hunter with his pet, with the game's combat log file: the pet's blow at 808.411

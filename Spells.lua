@@ -487,8 +487,20 @@ end
 -- target gets a heal in the same frame as the last tick (the author's resto druid in a group,
 -- 2026-12-04, with the game's combat log file: 17 Blooms, each with a HoT's last tick, Rejuvenation
 -- after 12s, Regrowth after 21s; its line is a direct heal's). Until 1.61.2 it showed unnamed.
+-- How long the heal lasts goes by rank on Forever (the author's druid at 54, 2026-12-17, the game's
+-- combat log file: Rejuvenation 9840 ran 15s 160 times of 160, Regrowth 9857 27s 44 of 44; on
+-- 2026-12-04 Rejuvenation 8910 ran 12s and Regrowth 9750 21s). 34 Blooms after 15s went unnamed.
 local BLOOM_ID = 1328622
-local BLOOM_AFTER = { Rejuvenation = 12, Regrowth = 21 }
+local BLOOM_AFTER = { Rejuvenation = { 12, 15 }, Regrowth = { 21, 27 } }
+local BLOOM_BY_RANK = { [8910] = 12, [9840] = 15, [9750] = 21, [9857] = 27 }
+-- The cast's rank, when it's one seen in a file, says how long; any other rank: any time seen
+local function BloomTime(name, id, age)
+    local known = id and BLOOM_BY_RANK[id]
+    for _, after in ipairs(known and { known } or BLOOM_AFTER[name] or {}) do
+        if math.abs(age - after) <= 0.3 then return true end
+    end
+    return false
+end
 local function Bloom()
     return { id = BLOOM_ID, name = SpellName(BLOOM_ID) or "Bloom" }
 end
@@ -497,8 +509,7 @@ function BT:BloomFor(h)
     local dots = h.kind == "heal" and h.key and self.dots and self.dots[h.key]
     if not dots then return nil end
     for name, dot in pairs(dots) do
-        local after = BLOOM_AFTER[name]
-        if after and dot.heal and dot.last == h.time and math.abs(h.time - dot.at - after) <= 0.3 then
+        if dot.heal and dot.last == h.time and BloomTime(name, dot.id, h.time - dot.at) then
             return Bloom()
         end
     end
@@ -508,8 +519,7 @@ end
 -- already named: SelfHotFor's beat)
 function BT:BloomOnYou(at)
     for name, hot in pairs(self.selfHots or {}) do
-        local after = BLOOM_AFTER[name]
-        if after and hot.beat and hot.beatAt == at and math.abs(at - hot.at - after) <= 0.3 then
+        if hot.beat and hot.beatAt == at and BloomTime(name, hot.id, at - hot.at) then
             return Bloom()
         end
     end
