@@ -6236,16 +6236,10 @@ assertEq(STATE.cvars.floatingCombatTextEnergyGains_v2, "1", "but with Power gain
 BT.db.inPower = false
 BT:ApplySettings()
 assertEq(STATE.cvars.floatingCombatTextCombatLogPeriodicSpells_v2, nil, "a setting the game doesn't have is left alone")
--- The game's "+XP" in the world has no setting of its own (a player's report: it still showed)
-assertEq(STATE.cvars.WorldTextScale_v2, "1000", "the game's +XP: its world text drawn too big to see")
-assertEq(STATE.cvars.WorldTextScale, nil, "Forever's is the \"_v2\" one: the old name, which it doesn't have, is left alone")
-BT.db.nXP = false
-BT:ApplySettings()
-assertEq(STATE.cvars.WorldTextScale_v2, "1", "but only while BattleText shows your XP itself")
-assertEq(STATE.cvars.floatingCombatTextCombatDamage_v2, "0", "the rest stay hidden")
-BT.db.nXP = true
-BT:ApplySettings()
-assertEq(STATE.cvars.WorldTextScale_v2, "1000", "XP back on: hidden again")
+-- The game's "+XP" in the world is no longer hidden by drawing the world text huge: that crashed the
+-- Hardcore PTR on a kill (GitHub #135)
+assertEq(STATE.cvars.WorldTextScale_v2, "1", "the world text's size is left alone")
+assertEq(STATE.cvars.WorldTextScale, nil, "the old name too")
 SlashCmdList.BATTLETEXTFOREVER("off")
 assertEq(STATE.cvars.floatingCombatTextCombatDamage_v2, "1", "BattleText off: Forever's come back too")
 assertEq(STATE.cvars.floatingCombatTextCombatDamage, "1", "BattleText off: the game's numbers come back")
@@ -6292,7 +6286,6 @@ BT:ApplySettings()
 assertEq(STATE.cvars.floatingCombatTextCombatDamage, "1", "option off: put back as it was")
 assertEq(BT.db.savedCVars, nil, "nothing left over")
 assertEq(STATE.cvars.floatingCombatTextCombatDamage_v2, "1", "Forever's put back too")
-assertEq(STATE.cvars.WorldTextScale_v2, "1", "and the world text's size")
 STATE.cvars.floatingCombatTextCombatDamage_v2 = "0"   -- someone who had already turned it off by hand
 BT.db.hideBlizzard = true
 BT:ApplySettings()
@@ -6308,19 +6301,32 @@ BT:ApplySettings()
 assertEq(STATE.cvars.enableFloatingCombatText, "0", "one you had off stays off")
 assertEq(STATE.cvars.floatingCombatTextCombatHealing, "1", "the others come back")
 STATE.cvars.enableFloatingCombatText = "1"
--- After a crash the game kept the world text hidden, but the note of what it was got lost:
--- the game's default goes back, not the hidden size (BT-020)
+-- An older BattleText left the world text drawn too big to see (GitHub #135): it goes back to the size
+-- saved before, or the game's default when nothing (or the hidden size itself) was saved
 do
     local GAME = getmetatable(_G).__index
     local cvarWas = GAME.C_CVar
     GAME.C_CVar = { GetCVarDefault = function(name) return name == "WorldTextScale_v2" and "1" or nil end }
-    STATE.cvars.WorldTextScale_v2 = "1000"
-    BT.db.savedCVars = nil
     BT.db.hideBlizzard = true
     BT:ApplySettings()
+    STATE.cvars.WorldTextScale_v2 = "1000"
+    BT.db.savedCVars.WorldTextScale_v2 = "1.2"
+    BT:ApplySettings()
+    assertEq(STATE.cvars.WorldTextScale_v2, "1.2", "the player's own size, as saved before it was hidden")
+    assertEq(BT.db.savedCVars and BT.db.savedCVars.WorldTextScale_v2, nil, "and no longer kept to put back")
+    STATE.cvars.WorldTextScale_v2 = "1000"
+    BT:ApplySettings()
+    assertEq(STATE.cvars.WorldTextScale_v2, "1", "nothing saved: the game's own")
+    STATE.cvars.WorldTextScale_v2 = "1000"
+    BT.db.savedCVars.WorldTextScale_v2 = "1000"
+    BT:ApplySettings()
+    assertEq(STATE.cvars.WorldTextScale_v2, "1", "the hidden size saved (after a crash): the game's own")
+    STATE.cvars.WorldTextScale_v2 = "0.8"
+    BT:ApplySettings()
+    assertEq(STATE.cvars.WorldTextScale_v2, "0.8", "a size the player picked is left alone")
     BT.db.hideBlizzard = false
     BT:ApplySettings()
-    assertEq(STATE.cvars.WorldTextScale_v2, "1", "the world text's size is the game's own again")
+    STATE.cvars.WorldTextScale_v2 = "1"
     GAME.C_CVar = cvarWas
 end
 

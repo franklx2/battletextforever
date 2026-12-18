@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.66.2
+
+- **Fixed a game crash on the Hardcore PTR when killing a mob.** With "Hide the game's own numbers" and Experience both on, BattleText hid the game's own "+XP" text by drawing it far too big to see. The PTR crashes when it tries to draw text that big. BattleText no longer does this, and if it left your world text at that size, it goes back to how it was. The game's own "+XP" now shows next to BattleText's again. Thanks for the report and the error screenshot! (GitHub #135)
+
 ## 1.66.1
 
 - **Bloodspiller's Rend now shows every tick.** The bleed from the Bloodspiller axe ticks every second, but BattleText timed it like a warrior's Rend (every 3 seconds). Only every third tick was named Rend, and the rest showed as plain white hits. All ten ticks are now named Rend. Found in shared data, thank you! (GitHub #137)

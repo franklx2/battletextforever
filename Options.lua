@@ -661,8 +661,7 @@ local function BuildNotifications(p, refs)
         L["\"Killing blow!\" when your hit kills. Alone: a mob you've been hitting that dies right after a hit "
         .. "(enemy nameplates on, or it's your target). In a group the game doesn't say whose hit killed it, so only "
         .. "when it lets BattleText read its combat lines (it usually hides them)."])
-    Setting(card, L["Experience"], 12, -56, "nXP", L["The experience you gain, like \"+103 XP\". With \"Hide the game's own numbers\" on, the game's "
-        .. "own \"+XP\" goes, and with it all of the game's pop-up text in the world."])
+    Setting(card, L["Experience"], 12, -56, "nXP", L["The experience you gain, like \"+103 XP\"."])
     Setting(card, L["Reputation"], COL2, -56, "nRep", L["Reputation you gain or lose with a faction."])
     Setting(card, L["Honor"], 12, -82, "nHonor", L["Honor you gain."])
     local loot = Setting(card, L["Loot"], COL2, -82, "nLoot", L["Items you loot, with how many."])

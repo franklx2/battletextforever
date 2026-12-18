@@ -465,13 +465,11 @@ local BLIZZARD_CVARS = {
 -- a mana gain (on Forever some never reach it, like Life Tap's), so with it on the game's stay.
 -- Names from Gethe/wow-ui-source forever, Blizzard_CombatText CombatTextConstants.lua.
 local POWER_CVARS = { "floatingCombatTextEnergyGains_v2", "floatingCombatTextPeriodicEnergyGains_v2" }
--- The game's "+XP" that pops up in the world when you gain experience has no setting of its
--- own. It's world text, like the numbers over mobs: "WorldTextScale" made huge draws it too big
--- to be seen (the way players hide it). Only while BattleText shows your XP itself (Notifications
--- -> Experience), as the numbers over mobs are already hidden then.
--- Forever names it "WorldTextScale_v2" (a player's list of the game's settings: there's no
--- plain "WorldTextScale", which is why 1.16.2 didn't hide it); the old name is kept for a
--- client that has it, and a missing one is skipped.
+-- The game's "+XP" that pops up in the world has no setting of its own. From 1.16.2 to 1.66.1 BattleText
+-- hid it by drawing the world text huge ("WorldTextScale_v2" = 1000). On the Hardcore PTR that crashes
+-- the game on a kill (GitHub #135: "ASSERT(rightCoordinate - LEFTBORDER > width)", SmartScreenRects.cpp,
+-- the moment the +XP text is drawn), so it's no longer done, and a size BattleText left at 1000 goes
+-- back to the game's own (FixWorldText).
 local XP_CVARS, XP_HIDDEN = { "WorldTextScale_v2", "WorldTextScale" }, "1000"
 function BT:BlizzardHides()
     local db = self.db
@@ -481,16 +479,35 @@ function BT:BlizzardHides()
     if not db.inPower then
         for _, cvar in ipairs(POWER_CVARS) do hide[cvar] = "0" end
     end
-    if db.nXP then
-        for _, cvar in ipairs(XP_CVARS) do hide[cvar] = XP_HIDDEN end
-    end
     return hide
+end
+
+-- The world text's size, if BattleText (before 1.66.2) left it drawn too big to see: the size saved
+-- before it, or the game's own default (nothing saved, or the hidden size itself saved after a crash)
+function BT:FixWorldText()
+    local db = self.db
+    for _, cvar in ipairs(XP_CVARS) do
+        local ok, value = pcall(GetCVar, cvar)
+        value = ok and Str(value) or nil
+        local saved = db.savedCVars and db.savedCVars[cvar]
+        if db.savedCVars then db.savedCVars[cvar] = nil end
+        if value == XP_HIDDEN then
+            local put = saved ~= XP_HIDDEN and saved or nil
+            if not put and C_CVar and C_CVar.GetCVarDefault then
+                local okDefault, default = pcall(C_CVar.GetCVarDefault, cvar)
+                put = okDefault and Str(default) or nil
+            end
+            pcall(SetCVar, cvar, put or "1")
+        end
+    end
+    if db.savedCVars and next(db.savedCVars) == nil then db.savedCVars = nil end
 end
 
 function BT:ApplyBlizzardText(restore)
     if not (GetCVar and SetCVar) then return end
     if InCombatLockdown() and not restore then return end
     local db = self.db
+    self:FixWorldText()
     local hide = restore and {} or self:BlizzardHides()
     -- Put back what's no longer hidden
     if db.savedCVars then
@@ -512,13 +529,7 @@ function BT:ApplyBlizzardText(restore)
                 -- that, so BattleText's note of the original was lost (a crash before the settings
                 -- were written). Then the game's own default is what to put back. (A "0" is left as
                 -- it is: someone may have turned those numbers off themselves.)
-                local original = value
-                if value == hidden and hidden == XP_HIDDEN and C_CVar and C_CVar.GetCVarDefault then
-                    local okDefault, default = pcall(C_CVar.GetCVarDefault, cvar)
-                    default = okDefault and Str(default) or nil
-                    if default then original = default end
-                end
-                db.savedCVars[cvar] = original
+                db.savedCVars[cvar] = value
             end
             if value ~= hidden then
                 self.settingCVar = true
