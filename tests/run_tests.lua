@@ -13525,5 +13525,35 @@ STATE.who = {}
 clear()
 end)()
 
+step("Bloodspiller's Rend ticks every second (GitHub #137: shared data)")
+-- An item effect (Wowhead Forever 18200: 25 Physical every 1 sec for 10 sec, can crit). It shares a
+-- warrior's Rend's name (3-second beat), so only every third tick was named and the rest showed as
+-- plain white hits.
+;(function()
+    freshFight()
+    STATE.who.target, STATE.who.nameplate1 = "mobA", "mobA"
+    STATE.unit.mobA = { enemy = true, guid = "Creature-0-1-2-3-100-00000A", target = "me" }
+    STATE.spellNames[18200] = "Rend"
+    local function hid(n) log("|Ky" .. n .. "|k") end
+    Advance(3)
+    fire("UNIT_SPELLCAST_SUCCEEDED", "player", "Cast-rend", 18200)
+    hid(935)
+    for k = 1, 10 do
+        Advance(1)
+        fire("UNIT_COMBAT", "target", "WOUND", k == 4 and "CRITICAL" or "", 25, 1)
+        hid(935 + k)
+        BT:FlushHits(true)
+        assert(tostring(last("outgoing")):find("Rend 25", 1, true), "tick " .. k .. " is Rend's: " .. tostring(last("outgoing")))
+    end
+    Advance(1)
+    fire("UNIT_COMBAT", "target", "WOUND", "", 26, 1)
+    hid(946)
+    BT:FlushHits(true)
+    assert(not tostring(last("outgoing")):find("Rend", 1, true), "it lasts 10 seconds: a hit a second later isn't a tick: " .. tostring(last("outgoing")))
+    STATE.spellNames[18200] = nil
+    STATE.who = {}
+    clear()
+end)()
+
 assertClean("by the end")
 print("ALL TESTS PASSED")

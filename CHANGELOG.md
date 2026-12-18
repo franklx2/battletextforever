@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.66.1
+
+- **Bloodspiller's Rend now shows every tick.** The bleed from the Bloodspiller axe ticks every second, but BattleText timed it like a warrior's Rend (every 3 seconds). Only every third tick was named Rend, and the rest showed as plain white hits. All ten ticks are now named Rend. Found in shared data, thank you! (GitHub #137)
+
 ## 1.66.0
 
 - **Shadow priests: Vampiric Embrace's heals now show.** The health your Shadow damage gives your party and you through Vampiric Embrace mostly showed with no name, or not at all, and once in a while as "Mind Flay". They're now named Vampiric Embrace. As a bonus, other players' hits that used to grab those heals' place no longer show as yours. Found in shared data, thank you! (GitHub #129)

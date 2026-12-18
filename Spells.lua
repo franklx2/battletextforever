@@ -64,6 +64,11 @@ local PERIODIC_SPELLS = {
 -- Damage over time that ticks for a short time only, by the first rank's ID: how long it lasts.
 -- A hit on its beat after that isn't a tick (Death Mark ticks once)
 local DOT_LASTS = { [1316709] = 6 }
+-- Damage over time from gear that shares a class spell's name, by its own spell ID (the name would
+-- give it the class spell's beat). Bloodspiller's Rend (Wowhead Forever 18200, an item effect:
+-- 25 Physical every 1 sec for 10 sec, can crit; GitHub #137, a paladin's share: it ticked every
+-- second, and only every third tick, on a warrior's 3-second Rend beat, was named)
+local GEAR_DOTS = { [18200] = { period = 1, school = 1, direct = false, heal = false, lasts = 10 } }
 -- Damage over time put on by something that flies (a hunter's sting is a shot): its ticks are
 -- timed from when it lands, up to STING_FLIGHT after the cast (CurseForge, 1.24.1: Serpent
 -- Sting's ticks were off the beat counted from the cast, and showed with no name or icon)
@@ -879,6 +884,7 @@ S.CREDIT_TIME, S.LINE_WITH_HIT, S.SWING_RECENT, S.EXTRA_TIME, S.EXTRA_HITS, S.TI
 S.SWING_LAND, S.TICK_CLOSE, S.DOT_TIME, S.UNNAMED_KEEP, S.BEAT_LEAST, S.BEAT_MOST, S.FLAG_NOTES = SWING_LAND, TICK_CLOSE, DOT_TIME, UNNAMED_KEEP, BEAT_LEAST, BEAT_MOST, FLAG_NOTES
 S.STING_FLIGHT, S.UNSEALED_WRATH, S.FLIGHT_TIME, S.HAWK_TIME, S.HAWK_MOST, S.MAIN_HAND = STING_FLIGHT, UNSEALED_WRATH, FLIGHT_TIME, HAWK_TIME, HAWK_MOST, MAIN_HAND
 S.ATTACK_SPELL, S.THROW_TIME, S.AREA_SLACK, S.VIGIL_TIME, S.LIFE_TAP, S.LIFE_TAP_TIME = ATTACK_SPELL, THROW_TIME, AREA_SLACK, VIGIL_TIME, LIFE_TAP, LIFE_TAP_TIME
+S.GEAR_DOTS = GEAR_DOTS
 S.LIFE_TAP_BEFORE, S.LIFE_TAP_LOOK, S.PERIODIC_SPELLS, S.NEXT_SWING_SPELLS, S.SHIELD_SPELLS, S.SEAL_SPELLS = LIFE_TAP_BEFORE, LIFE_TAP_LOOK, PERIODIC_SPELLS, NEXT_SWING_SPELLS, SHIELD_SPELLS, SEAL_SPELLS
 S.JUDGEMENT, S.SELF_BUFFS, S.FLIGHT_SPELLS, S.HAWK_SPELL, S.THROWN_ITEMS, S.AREA_SPELLS = JUDGEMENT, SELF_BUFFS, FLIGHT_SPELLS, HAWK_SPELL, THROWN_ITEMS, AREA_SPELLS
 S.HEAL_OR_HARM, S.LIGHTS_VIGIL, S.PRAYER_OF_MENDING, S.DEEP_WOUNDS = HEAL_OR_HARM, LIGHTS_VIGIL, PRAYER_OF_MENDING, DEEP_WOUNDS

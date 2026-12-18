@@ -12,7 +12,7 @@ local SWING_RECENT, EXTRA_TIME, EXTRA_HITS, TICK_SLACK, TICK_CLOSE, DOT_TIME = S
 local UNNAMED_KEEP, BEAT_LEAST, BEAT_MOST, FLAG_NOTES, STING_FLIGHT, UNSEALED_WRATH = S.UNNAMED_KEEP, S.BEAT_LEAST, S.BEAT_MOST, S.FLAG_NOTES, S.STING_FLIGHT, S.UNSEALED_WRATH
 local FLIGHT_TIME, HAWK_TIME, HAWK_MOST, RANGED_SPELLS, MAIN_HAND, ATTACK_SPELL = S.FLIGHT_TIME, S.HAWK_TIME, S.HAWK_MOST, S.RANGED_SPELLS, S.MAIN_HAND, S.ATTACK_SPELL
 local THROW_TIME, AREA_SLACK, VIGIL_TIME, LIFE_TAP, LIFE_TAP_TIME, LIFE_TAP_BEFORE = S.THROW_TIME, S.AREA_SLACK, S.VIGIL_TIME, S.LIFE_TAP, S.LIFE_TAP_TIME, S.LIFE_TAP_BEFORE
-local LIFE_TAP_LOOK, SpellName, DEEP_WOUNDS = S.LIFE_TAP_LOOK, S.SpellName, S.DEEP_WOUNDS
+local LIFE_TAP_LOOK, SpellName, DEEP_WOUNDS, GEAR_DOTS = S.LIFE_TAP_LOOK, S.SpellName, S.DEEP_WOUNDS, S.GEAR_DOTS
 
 -- A Holy hit that lands with your swing on the same unit, while a seal that adds
 -- damage is on you, is the seal's. The swing's own hit can come up to a second after its
@@ -1348,7 +1348,7 @@ function BT:OnSpellcast(spellId)
         while #self.thrown >= 10 do table.remove(self.thrown, 1) end
         self.thrown[#self.thrown + 1] = { id = id, name = name, at = GetTime(), school = thrown.school }
     end
-    local dot = periodic[name]
+    local dot = (id and GEAR_DOTS[id]) or periodic[name]
     -- A heal over time with no friend targeted lands on you: its ticks come as heals on you
     -- with no name (SelfHotFor)
     if dot and dot.heal and not self:HealGoesToTarget() then
