@@ -26,12 +26,12 @@
 417.760 pet (hidden amount): shown
 417.910 nameplate2 (hidden amount): shown
 418.360 nameplate2 (hidden amount): cast of Shoot
-418.480 nameplate2 (hidden amount): no line of yours with it
+418.480 nameplate2 (hidden amount): shown
 418.550 nameplate2 (hidden amount): tick of Bane of Agony
 418.550 pet (hidden amount): shown
 419.880 nameplate2 (hidden amount): shown
 419.880 nameplate2 (hidden amount): shown
-420.440 nameplate2 (hidden amount): no line of yours with it
+420.440 nameplate2 (hidden amount): shown
 420.550 nameplate2 (hidden amount): tick of Bane of Agony
 420.550 pet (hidden amount): shown
 420.760 nameplate2 (hidden amount): tick of Corruption

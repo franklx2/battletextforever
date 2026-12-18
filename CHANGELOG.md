@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.66.4
+
+- **Casters: other players' melee hits no longer show as yours.** Priests, mages, balance druids and other casters saw random white melee hits in their numbers, mostly from the tank on their target. A combat log line of yours that nothing used (a tick's, an area spell's, Thrill of Adventure's) could be grabbed by any white hit up to a second later. Only a swing's line comes that far ahead of its hit, so now only your own swings (and your pet's blows) can take it. In the shared data this stops 24 such hits for a balance druid, 33 for a shadow priest and 19 for a mage. Thanks for the report and the shared data! (GitHub #140, #142, #129, #130)
+- **Mages: Arcane Missiles is never named on a heal.** A raid member's heal on your party that landed as you cast it showed as "Arcane Missiles". (GitHub #139)
+- **Hunters: First Aid and Immolation Trap no longer lend their name to your pet's hits.** Your pet's white hit landing as you bandaged or set a trap showed as "First Aid" or "Immolation Trap". (GitHub #141)
+
 ## 1.66.3
 
 - **Shamans: your Lightning Bolts in groups show again, and other players' hits no longer show as yours.** A bolt's combat log line arrives a moment before its damage (up to about a third of a second). BattleText only looked a split second back, so many bolts were dropped. Worse, a party member's Shadow, Holy, Arcane or white hit landing in that moment grabbed the bolt's line and showed as your damage. While a spell of yours is on its way to a mob, that line is now kept for it. In the shared data this names 21 more of your bolts and stops 25 other players' hits showing as yours. Mages and others with spells that fly (Frostfire Bolt, Ice Lance, Arcane Wrath, Hammer of Wrath) also get a few more of their hits named. Found in shared data, thank you! (GitHub #128)

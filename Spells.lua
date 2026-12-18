@@ -159,12 +159,16 @@ local NO_HIT_SPELLS = {
     { 6673, "Battle Shout" }, { 2458, "Berserker Stance" }, { 2687, "Bloodrage" }, { 676, "Disarm" },
     { 2565, "Shield Block" }, { 1279399, "Summon Charger" }, { 4987, "Cleanse" },
     { 12043, "Presence of Mind" }, { 433, "Food" },
+    -- (#141: a hunter's pet's white hit in the frame of Immolation Trap, which only sets the trap)
+    { 13795, "Immolation Trap" },
 }
 -- Casts that only heal: never a hit on anyone (#95: someone's Fire hit named Healing Potion;
 -- #105: a Shadow Word: Pain tick named Greater Heal)
 local HEAL_ONLY_SPELLS = {
     { 440, "Healing Potion" }, { 2060, "Greater Heal" }, { 2054, "Heal" }, { 2050, "Lesser Heal" },
     { 2061, "Flash Heal" },
+    -- (#141: a pet's white hit named First Aid, a bandage)
+    { 746, "First Aid" },
 }
 -- Casts that never heal: a heal in their frame is someone else's (#104: a party member's group
 -- heal on three of the party named Sunder Armor)
@@ -174,6 +178,8 @@ local HARM_ONLY_SPELLS = {
     { 403, "Lightning Bolt" }, { 421, "Chain Lightning" },
     -- (#129: Vampiric Embrace's heals on the party in Mind Flay's frame named Mind Flay)
     { 15407, "Mind Flay" },
+    -- (#139: a raid member's heal on the party in Arcane Missiles' cast frame named Arcane Missiles)
+    { 5143, "Arcane Missiles" },
 }
 -- Attacks that also heal you as they land: the heal on you comes in the cast's very frame, just
 -- before it (GitHub #119, a warrior's share: all four Victory Rush heals were in the cast's frame,

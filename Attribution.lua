@@ -1108,7 +1108,10 @@ function BT:WideClaim(h)
     if h.kind ~= "damage" and h.kind ~= "miss" then return false end
     local mask = Num(h.school)
     if mask ~= nil and mask ~= 1 then return false end
-    if not (self.swungAt and h.time - self.swungAt <= SWING_RECENT) then return true end
+    -- (with no swing of yours lately, an older line is no swing's: only your pet's blow may take it.
+    -- GitHub #140, #142: a caster's spare lines (a Hurricane's, a tick's) went to the tank's white
+    -- hits on the target up to CREDIT_TIME later, and they showed as random melee hits of yours)
+    if not (self.swungAt and h.time - self.swungAt <= SWING_RECENT) then return PetOn(h.unit) and true or false end
     if not (Flag(UnitIsUnit, h.unit, "target") or (h.key and h.key == UnitKey("target"))) then return true end
     return PetOn(h.unit) and true or false
 end

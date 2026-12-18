@@ -53,7 +53,7 @@
 954.119 player heal: named Thrill of Adventure
 956.133 player heal: named Thrill of Adventure
 958.158 player heal: named Thrill of Adventure
-959.356 nameplate1 (hidden amount): shown
+959.356 nameplate1 (hidden amount): no line of yours with it
 960.150 player heal: named Thrill of Adventure
 960.443 nameplate2 (hidden amount): no line of yours with it
 961.432 nameplate1 (hidden amount): no line of yours with it

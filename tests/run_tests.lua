@@ -2310,11 +2310,18 @@ assertEq(#lines("outgoing"), 0, "in a group, a hit with no line of yours is some
 Advance(0.1)
 hidden(8)
 Advance(0.5)
-fire("UNIT_COMBAT", "target", "WOUND", "", 27, 1)
-assertEq(last("outgoing"), "27", "a hit after your line is yours (a swing lands with its animation)")
+-- (only a swing's line comes ahead of its hit, and you haven't swung: GitHub #140, a shadow
+-- priest's spare lines went to the tank's white hits and showed as random melee hits)
 fire("UNIT_COMBAT", "target", "WOUND", "", 99, 1)
-assertEq(#lines("outgoing"), 1, "one line, one hit")
+assertEq(#lines("outgoing"), 0, "a white hit after your line isn't yours when you haven't swung")
+fire("PLAYER_SWING", 2.6, 0)
+Advance(0.5)
+fire("UNIT_COMBAT", "target", "WOUND", "", 27, 1)
+assertEq(last("outgoing"), "27", "your swing's hit after its line is yours (a swing lands with its animation)")
+fire("UNIT_COMBAT", "target", "WOUND", "", 99, 1)
+assertEq(#lines("outgoing"), 1, "one swing, one hit")
 Advance(0.1)
+BT.credits, BT.swings, BT.swungAt = nil, nil, nil
 fire("UNIT_COMBAT", "target", "WOUND", "", 28, 1)
 hidden(9)
 assertEq(last("outgoing"), "28", "the line may arrive just after its hit, in the same frame")
@@ -2439,12 +2446,18 @@ Advance(0.6)
 fire("UNIT_COMBAT", "target", "WOUND", "", 19, 1)
 assertEq(last("outgoing"), "19", "your pet on your target: a white hit may take an earlier line")
 STATE.pet, STATE.unit.pet = false, nil
--- Not swinging (no PLAYER_SWING for a while): an earlier line still vouches for a white hit
+-- Not swinging (no PLAYER_SWING for a while): an earlier line is no swing's, and a white hit after
+-- it is someone else's (GitHub #140: a shadow priest saw the tank's white hits as random melee
+-- hits of his; #142, a balance druid's share: 76 of them, a Hurricane's or a tick's spare line each)
 Advance(6.5)
+clear()
 hidden(80)
 Advance(0.6)
 fire("UNIT_COMBAT", "target", "WOUND", "", 27, 1)
-assertEq(last("outgoing"), "27", "with no swing of yours lately, a line ahead of a white hit vouches for it")
+assertEq(#lines("outgoing"), 0, "with no swing of yours lately, a line ahead of a white hit doesn't vouch for it")
+Advance(0.1)
+fire("UNIT_COMBAT", "target", "PARRY", "", 0, 1)
+assertEq(#lines("outgoing"), 0, "nor for someone's white hit being parried")
 clear()
 BT.hiddenSeen = nil
 BT.credits, BT.waitingHits = nil, nil
@@ -4146,7 +4159,10 @@ local function warlockFight()
     for id, name in pairs({ [6217] = "Bane of Agony", [17920] = "Searing Pain", [7648] = "Corruption",
             [7641] = "Shadow Bolt", [5019] = "Shoot" }) do STATE.spellNames[id] = name end
     BT.db.debug, BT.recorded = true, {}
-    replay("real_fight5.txt")
+    -- (the physical hits on the mob every 2s, before the first wand shot, are the pet's: it's on
+    -- the mob. Since 1.66.4 a line ahead of a white hit only vouches for your pet's, or a swing's:
+    -- GitHub #140)
+    replay("real_fight5.txt", nil, function(who, target) who.pettarget = target end)
     BT.db.debug = false
     local named = {}
     for _, l in ipairs(BT.recorded) do
@@ -13639,6 +13655,87 @@ step("Lightning Bolt's line comes ahead of its hit; another player's hit doesn't
     STATE.group = false
     said = bolt({ { "WOUND", 32 } })
     assert(said:find("school 32 /  [%d.]+    target %(hidden amount%): shown"), "alone, the Shadow hit is shown as before: " .. said)
+    STATE.class, STATE.group = nil, false
+    STATE.who = {}
+    clear()
+end)()
+
+step("other players' white hits don't take your lines when you aren't swinging; Arcane Missiles, First Aid and Immolation Trap (GitHub #139-#142: shared data)")
+-- #140 (shadow priest): "random melee damage" in a group. #142 (balance druid, in a raid, never
+-- swinging): 24 physical hits on her target took a spare line of hers from 0.15-1.2s before (a
+-- Hurricane's, a tick's, Thrill of Adventure's) and showed as her white hits; #129 (shadow priest) 33,
+-- #130 (mage, alone, someone else on the mob) 19. Only a swing's line comes that far ahead of its
+-- hit, and you swing with PLAYER_SWING: with none lately, only your pet's blow may take it.
+;(function()
+    freshFight()
+    STATE.class, STATE.group = "PRIEST", true
+    STATE.who.party1 = "friend"
+    STATE.unit.mobP = { enemy = true, guid = "Creature-0-1-2-3-140-00000P", target = "me" }
+    STATE.who.target, STATE.who.nameplate1 = "mobP", "mobP"
+    BT.credits, BT.swings, BT.swungAt, BT.hiddenSeen = nil, nil, nil, true
+    Advance(7)
+    hidden(1401)   -- (a line of yours no hit took: a tick's, Thrill's)
+    Advance(0.5)
+    fire("UNIT_COMBAT", "target", "WOUND", "", 61, 1)
+    Advance(0.3)
+    fire("UNIT_COMBAT", "target", "PARRY", "", 0, 1)
+    assertEq(#lines("outgoing"), 0, "the tank's white hit and parry 0.5s after your spare line aren't yours")
+    -- your own swing still is
+    fire("PLAYER_SWING", 2.6, 0)
+    hidden(1402)
+    Advance(0.6)
+    fire("UNIT_COMBAT", "target", "WOUND", "", 62, 1)
+    assert((last("outgoing") or ""):find("62$"), "a swing of yours vouches for its white hit: " .. tostring(last("outgoing")))
+    clear()
+    -- and your pet's blow, with its line ahead of it
+    BT.credits, BT.swings, BT.swungAt = nil, nil, nil
+    Advance(7)
+    STATE.pet, STATE.unit.pet = true, { target = "mobP" }
+    hidden(1403)
+    Advance(0.6)
+    fire("UNIT_COMBAT", "target", "WOUND", "", 63, 1)
+    assert((last("outgoing") or ""):find("63$"), "your pet on the mob: its white hit may take an earlier line: " .. tostring(last("outgoing")))
+    STATE.pet, STATE.unit.pet = false, nil
+    clear()
+    -- #139 (mage in a raid): a heal on the party in Arcane Missiles' cast frame was named Arcane Missiles
+    STATE.spellNames[5143], STATE.spellNames[746], STATE.spellNames[13795] = "Arcane Missiles", "First Aid", "Immolation Trap"
+    BT.castCanDo = nil
+    STATE.helpful = STATE.helpful or {}
+    STATE.helpful[2061] = true
+    Advance(3)
+    hidden(1404)
+    fire("UNIT_SPELLCAST_SUCCEEDED", "player", "Cast-140a", 2061)
+    Advance(3)
+    BT.db.debug, BT.recorded = true, {}
+    fire("UNIT_SPELLCAST_SUCCEEDED", "player", "Cast-140b", 5143)
+    fire("UNIT_COMBAT", "party1", "HEAL", "", Secret(120), 1)
+    BT:FlushHits(true)
+    local said = table.concat(BT.recorded, " / ")
+    assert(said:find("party1 (hidden amount):", 1, true), "(the heal was worked out: " .. said .. ")")
+    assert(not said:find("cast of Arcane Missiles", 1, true), "Arcane Missiles names no heal: " .. said)
+    STATE.helpful[2061] = nil
+    -- #141 (hunter, alone): its pet's white hit in the frame of First Aid and of Immolation Trap took their names
+    STATE.group, STATE.who.party1 = false, nil
+    for _, id in ipairs({ 746, 13795 }) do
+        clear()
+        BT.recorded = {}
+        Advance(3)
+        fire("UNIT_SPELLCAST_SUCCEEDED", "player", "Cast-141-" .. id, id)
+        fire("UNIT_COMBAT", "target", "WOUND", "", 44, 1)
+        BT:FlushHits(true)
+        said = table.concat(BT.recorded, " / ")
+        assert(said:find("target 44:", 1, true) or said:find("target (", 1, true), "(the hit was worked out: " .. said .. ")")
+        assert(not said:find("cast of " .. STATE.spellNames[id], 1, true), STATE.spellNames[id] .. " names no white hit: " .. said)
+    end
+    -- and Arcane Missiles still names its own Arcane hit
+    clear()
+    BT.recorded = {}
+    Advance(3)
+    hidden(1405)
+    fire("UNIT_SPELLCAST_SUCCEEDED", "player", "Cast-140c", 5143)
+    fire("UNIT_COMBAT", "target", "WOUND", "", 70, 64)
+    assert(table.concat(lines("outgoing"), " / "):find("Arcane Missiles", 1, true), "Arcane Missiles still names its hit")
+    BT.db.debug, BT.recorded = false, nil
     STATE.class, STATE.group = nil, false
     STATE.who = {}
     clear()
