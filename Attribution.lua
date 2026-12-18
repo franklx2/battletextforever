@@ -1118,11 +1118,33 @@ end
 -- only a line in the hit's own frame did, and a wand hit whose line came a frame later was
 -- dropped (CurseForge, 1.21.5: wand damage not showing consistently). Spells keep needing a
 -- line with their hit (someone else's Fire hit while your Fireball flies isn't yours).
+-- A spell's own hit (Lightning Bolt) comes up to FLIGHT_LINE_EARLY after its line, not within
+-- LINE_WITH_HIT: GitHub #128, a shaman's share in Stratholme, 82 bolts: the line came 0.0 to 0.30s
+-- ahead of the bolt's Nature hit (mostly 0.16-0.20s in the dungeon), and 29 bolts were dropped as
+-- "no line of yours with it". Only a line that came after the cast, a spell's line by its colour
+-- when that's known (not a tick's: a Searing Totem tick's line, in its own frame, waits for it),
+-- and not one set aside for your swing or cast (ReserveLine).
+local FLIGHT_LINE_EARLY = 0.35
 function BT:ClaimFlight(h)
     if h.kind ~= "damage" and h.kind ~= "miss" then return false end
     local f = self:FlightFor(h)
-    if not (f and f.auto) then return false end
+    if not f then return false end
     local credits = self.credits
+    if not f.auto then
+        if h.kind ~= "damage" then return false end
+        for i = 1, #(credits or {}) do
+            local at = credits[i]
+            local rec = self:CreditKinds()[i]
+            if at > f.at and at <= h.time and h.time - at <= FLIGHT_LINE_EARLY and not self:LineReserved(at)
+                    and (not rec or not rec.kind or rec.kind == "direct") and self:CreditFits(i, h) then
+                local _, kind = self:DropCredit(i)
+                self:TookLine(at, h)
+                h.lineKind = h.lineKind or kind
+                return true
+            end
+        end
+        return false
+    end
     for i = 1, #(credits or {}) do
         if credits[i] >= f.at and credits[i] <= h.time and self:CreditFits(i, h) then
             local _, kind = self:DropCredit(i)
@@ -1131,6 +1153,27 @@ function BT:ClaimFlight(h)
         end
     end
     return false
+end
+
+-- When a hit on a mob may not take a line because a spell of yours is on its way there (ClaimHit):
+-- the time of the newest such cast, or nil. Only for a damage hit that isn't that spell's own, of a
+-- school none of your class's spells has (SpellsOfSchool; Undead's Shadow kept) or physical (a
+-- white hit of yours is vouched for by your swing: ClaimSwing; an extra attack by its blow: ClaimExtra),
+-- and for a miss: "My actions" sends no line for a miss unless misses are ticked (#128: someone's
+-- IMMUNE, school 1, took the bolt's line and the bolt's name, and the bolt was dropped).
+function BT:FlightLineFor(h)
+    if (h.kind ~= "damage" and h.kind ~= "miss") or not h.key or not self.flying then return nil end
+    local mask = Num(h.school)
+    local miss = h.kind == "miss"
+    if not miss and (not mask or self:FlightFor(h) or (mask ~= 1 and self:SpellsOfSchool(mask))) then return nil end
+    local newest
+    for _, f in ipairs(self.flying) do
+        if f.key == h.key and not f.auto and h.time > f.at and h.time - f.at <= FLIGHT_TIME
+                and (miss or not FlightSchool(f, mask)) then
+            newest = math.max(newest or f.at, f.at)
+        end
+    end
+    return newest
 end
 
 function BT:ClaimHit(now, h)
@@ -1147,10 +1190,16 @@ function BT:ClaimHit(now, h)
     -- comes with it. The author's bear in a group, 2026-12-04, checked against the game's combat log
     -- file: a Lacerate tick took his swing's line from 0.1s before, and the swing's hit was dropped.)
     local tick = h and self:TickFor(h) ~= nil
+    -- (in a group, while a spell of yours is on its way to the mob, another hit there doesn't take
+    -- a line that came after that cast: the line is the spell's (FlightLineFor). GitHub #128: one
+    -- line, then a party member's Shadow, Holy or white hit, then the shaman's Lightning Bolt
+    -- 0.03-0.3s later; the other hit took the line and showed as his, the bolt was dropped)
+    local flightCast = h and not h.solo and not h.lineOwner and self:FlightLineFor(h)
     for pass = want and 1 or (tick and 2 or 3), 3 do
         for i = 1, #credits do
             local at = credits[i]
             if at <= now and now - at <= LINE_WITH_HIT and not (spell and self:LineReserved(at))
+                    and not (flightCast and at > flightCast)
                     and self:CreditFits(i, h) and (pass ~= 1 or self:CreditKinds()[i] == want)
                     and (pass ~= 2 or at == now) then
                 local _, kind = self:DropCredit(i)
@@ -1169,7 +1218,8 @@ function BT:ClaimHit(now, h)
             if credits[i] > now then break end
             local rec = self:CreditKinds()[i]
             local reach = (rec and rec.kind == "swing") and SWING_LAND or CREDIT_TIME
-            if now - credits[i] <= reach and self:CreditFits(i, h) then
+            if now - credits[i] <= reach and self:CreditFits(i, h)
+                    and not (flightCast and credits[i] > flightCast) then
                 local at, kind = self:DropCredit(i)
                 self:TookLine(at, h)
                 if h then h.lineKind = h.lineKind or kind end

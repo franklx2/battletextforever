@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.66.3
+
+- **Shamans: your Lightning Bolts in groups show again, and other players' hits no longer show as yours.** A bolt's combat log line arrives a moment before its damage (up to about a third of a second). BattleText only looked a split second back, so many bolts were dropped. Worse, a party member's Shadow, Holy, Arcane or white hit landing in that moment grabbed the bolt's line and showed as your damage. While a spell of yours is on its way to a mob, that line is now kept for it. In the shared data this names 21 more of your bolts and stops 25 other players' hits showing as yours. Mages and others with spells that fly (Frostfire Bolt, Ice Lance, Arcane Wrath, Hammer of Wrath) also get a few more of their hits named. Found in shared data, thank you! (GitHub #128)
+
 ## 1.66.2
 
 - **Fixed a game crash on the Hardcore PTR when killing a mob.** With "Hide the game's own numbers" and Experience both on, BattleText hid the game's own "+XP" text by drawing it far too big to see. The PTR crashes when it tries to draw text that big. BattleText no longer does this, and if it left your world text at that size, it goes back to how it was. Thanks for the report and the error screenshot! (GitHub #135)

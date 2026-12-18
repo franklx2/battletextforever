@@ -13576,5 +13576,73 @@ step("Bloodspiller's Rend ticks every second (GitHub #137: shared data)")
     clear()
 end)()
 
+
+step("Lightning Bolt's line comes ahead of its hit; another player's hit doesn't take it (GitHub #128: shared data)")
+-- A Troll shaman in Stratholme (a group): each bolt's line came 0.0-0.3s ahead of its Nature hit. A party
+-- member's Shadow, Holy, white hit or IMMUNE landing between took the line and showed as his (or was named
+-- Lightning Bolt), and the bolt itself was dropped as "no line of yours with it".
+;(function()
+    freshFight()
+    STATE.class = "SHAMAN"
+    STATE.group = true
+    STATE.spellNames[403] = "Lightning Bolt"
+    local n = 0
+    local function hid() n = n + 1 log("|Ky" .. (5100 + n) .. "|k") end
+    local function bolt(between, lineAhead)
+        clear()
+        n = n + 1
+        local mob = "bolt" .. n
+        STATE.unit[mob] = { enemy = true, guid = "Creature-0-1-2-3-128-0000" .. n, target = "me" }
+        STATE.who.target, STATE.who.nameplate1 = mob, mob
+        Advance(3)
+        BT.db.debug, BT.recorded = true, {}
+        fire("UNIT_SPELLCAST_SUCCEEDED", "player", "Cast-bolt" .. n, 403)
+        Advance(0.75)
+        hid()
+        for _, b in ipairs(between or {}) do
+            Advance(0.03)
+            fire("UNIT_COMBAT", "target", b[1], "", Secret(40), b[2])
+        end
+        Advance(lineAhead or 0.19)
+        fire("UNIT_COMBAT", "target", "WOUND", "", Secret(300), 8)
+        Advance(0.5)
+        BT:FlushHits(true)
+        local said = table.concat(BT.recorded, " / ")
+        BT.db.debug, BT.recorded = false, nil
+        local shown = table.concat(lines("outgoing"), " / ")
+        return said, shown
+    end
+    -- its line 0.19s ahead, nothing between: named (it was dropped)
+    local said, shown = bolt()
+    assert(said:find("cast of Lightning Bolt", 1, true), "a bolt with its line 0.19s ahead is named: " .. said)
+    -- a party member's Shadow / Holy / Arcane hit, white hit or IMMUNE between: not his, the bolt is
+    for _, b in ipairs({ { "WOUND", 32 }, { "WOUND", 2 }, { "WOUND", 64 }, { "WOUND", 1 }, { "IMMUNE", 1 } }) do
+        said, shown = bolt({ b })
+        local _, named = said:gsub("cast of Lightning Bolt", "")
+        assertEq(named, 1, b[1] .. " school " .. b[2] .. " between: only the bolt is named: " .. said)
+        assert(said:find("school 8 /  [%d.]+    target %(hidden amount%): cast of Lightning Bolt"),
+            b[1] .. " school " .. b[2] .. " between: the name is the bolt's Nature hit's: " .. said)
+        local _, dropped = said:gsub("no line of yours with it", "")
+        assertEq(dropped, 1, b[1] .. " school " .. b[2] .. " between: the other hit is dropped: " .. said)
+    end
+    -- two of them between, still one line: only the bolt
+    said = bolt({ { "WOUND", 32 }, { "WOUND", 1 } })
+    local _, dropped = said:gsub("no line of yours with it", "")
+    assertEq(dropped, 2, "two others between: both dropped: " .. said)
+    -- a line older than FLIGHT_LINE_EARLY (0.35s) isn't the bolt's
+    said = bolt(nil, 0.5)
+    assert(said:find("no line of yours with it", 1, true), "a line 0.5s ahead isn't the bolt's: " .. said)
+    -- a school a shaman's spells have (Fire: Flame Shock's tick) still takes a line as before
+    said = bolt({ { "WOUND", 4 } })
+    assert(not said:find("cast of Lightning Bolt", 1, true), "a Fire hit between keeps the line, as before: " .. said)
+    -- alone, a Shadow hit between still takes the line, as before (gear of yours: nobody else is on your mob)
+    STATE.group = false
+    said = bolt({ { "WOUND", 32 } })
+    assert(said:find("school 32 /  [%d.]+    target %(hidden amount%): shown"), "alone, the Shadow hit is shown as before: " .. said)
+    STATE.class, STATE.group = nil, false
+    STATE.who = {}
+    clear()
+end)()
+
 assertClean("by the end")
 print("ALL TESTS PASSED")
