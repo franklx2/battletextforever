@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.66.0
+
+- **Shadow priests: Vampiric Embrace's heals now show.** The health your Shadow damage gives your party and you through Vampiric Embrace mostly showed with no name, or not at all, and once in a while as "Mind Flay". They're now named Vampiric Embrace. As a bonus, other players' hits that used to grab those heals' place no longer show as yours. Found in shared data, thank you! (GitHub #129)
+- **Retribution Aura from a party paladin is no longer shown as your damage.** When a paladin's aura was on you, its hits back at the mob showed as your own "Retribution Aura" damage. That damage is the paladin's, so it now only shows for paladins. (GitHub #131)
+- **More spells no longer lend their name to hits they didn't do.** Warriors: Rend ticks showed as Battle Shout, Berserker Stance, Bloodrage or Disarm, and Shield Block took a Holy hit. Paladins: Summon Charger and Cleanse were named on party heals. Mages: Presence of Mind took a Shadow hit, and Food a heal. These now name nothing, so Rend's ticks show as Rend again. (GitHub #130, #132, #133)
+- **Shamans: Lightning Bolt and Chain Lightning are never named on a heal.** A party member's heal that landed as your bolt went off showed as "Lightning Bolt". (GitHub #128)
+
 ## 1.65.9
 
 - **Druids: heals cast on a party member under your mouse now show.** On WoW Forever players have a surname, and BattleText didn't recognise the full name the game gives for who a spell went to. With one friend targeted and your Rejuvenation or Regrowth cast on another (a mouseover heal), BattleText thought it went on your target, so the real ticks and their Bloom never showed. Casts on yourself had the same problem. They now go to the right person.

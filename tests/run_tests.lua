@@ -3287,6 +3287,8 @@ assertEq(last("outgoing"), "<secret fmt>", "not a hit of another school than you
 -- with "Damage shields" off)
 do
     clear()
+    local wasClass = STATE.class
+    STATE.class = "PALADIN"
     BT.db.debug, BT.recorded = true, {}
     STATE.buffs = { { name = "Thorns", spellId = 782 }, { name = "Retribution Aura", spellId = 10301 } }
     fire("PLAYER_REGEN_ENABLED")
@@ -3302,6 +3304,25 @@ do
     table.sort(named)
     assertEq(table.concat(named, " / "), "shield of Retribution Aura / shield of Thorns",
         "one blow: each shield's answer is named")
+    -- On anyone but a paladin, a party paladin's Retribution Aura answers for the paladin (GitHub #131,
+    -- a shaman's share): its hit isn't yours
+    clear()
+    STATE.class = "SHAMAN"
+    STATE.buffs = { { name = "Lightning Shield", spellId = 325 }, { name = "Retribution Aura", spellId = 10301 } }
+    fire("PLAYER_REGEN_ENABLED")
+    BT.recorded = {}
+    Advance(2)
+    wound(Secret(9), 2) wound(Secret(11), 8)
+    Advance(0.6) blow() Advance(1.5)
+    named = {}
+    for _, r in ipairs(BT.recorded) do
+        local what = r:match(": (shield of .+)$")
+        if what then named[#named + 1] = what end
+    end
+    assertEq(table.concat(named, " / "), "shield of Lightning Shield", "a party paladin's aura isn't your shield")
+    STATE.class = "PALADIN"
+    STATE.buffs = { { name = "Thorns", spellId = 782 }, { name = "Retribution Aura", spellId = 10301 } }
+    fire("PLAYER_REGEN_ENABLED")
     clear()
     BT.db.outShields = false
     Advance(2)
@@ -3453,6 +3474,7 @@ do
     STATE.buffs = {}
     fire("PLAYER_REGEN_ENABLED")
     clear()
+    STATE.class = wasClass
 end
 
 -- Touch of the Grave (the Undead racial on Forever; issue: its damage and its heal on you
@@ -7646,6 +7668,8 @@ clear()
 -- that moment: a player's screenshot, a bare "6" under "7 Retribution Aura"). It waited for a
 -- blow on you as the aura's answer, none came, and it was shown with no name.
 do
+    local wasClassCons = STATE.class
+    STATE.class = "PALADIN"
     STATE.buffs = { { name = "Retribution Aura", spellId = 10301 } }
     fire("PLAYER_REGEN_ENABLED")
     BT.db.shieldAmounts = {}
@@ -7685,6 +7709,7 @@ do
     fire("PLAYER_REGEN_ENABLED")
     BT.areaOn = nil
     clear()
+    STATE.class = wasClassCons
 end
 STATE.who.nameplate1, STATE.who.nameplate2, STATE.who.nameplate3 = nil, nil, nil
 STATE.unit.mobC = nil
@@ -13221,6 +13246,155 @@ step("a cast that never hurts or heals names no hit (GitHub #95, #98, #100, #102
     clear()
 end)()
 
+step("more casts that never hurt or heal name no hit; Lightning Bolt names no heal (GitHub #128, #130, #132, #133: shared data)")
+-- #133 (warrior): Rend ticks named Battle Shout, Berserker Stance, Bloodrage and Disarm, a Holy hit
+-- Shield Block. #132 (paladin): party heals named Summon Charger and Cleanse. #130 (mage): a Shadow hit
+-- named Presence of Mind, a heal on a mob Food. #128 (shaman): party heals named Lightning Bolt.
+;(function()
+    freshFight()
+    STATE.who.target, STATE.who.nameplate1 = "mobA", "mobA"
+    STATE.unit.mobA = { enemy = true, guid = "Creature-0-1-2-3-100-00000A", target = "me" }
+    local list = { { 6673, "Battle Shout", "WOUND", 1 }, { 2458, "Berserker Stance", "WOUND", 1 },
+        { 2687, "Bloodrage", "WOUND", 1 }, { 676, "Disarm", "WOUND", 1 }, { 2565, "Shield Block", "WOUND", 2 },
+        { 1279399, "Summon Charger", "WOUND", 2 }, { 4987, "Cleanse", "WOUND", 2 },
+        { 12043, "Presence of Mind", "WOUND", 32 }, { 433, "Food", "WOUND", 1 } }
+    for _, c in ipairs(list) do STATE.spellNames[c[1]] = c[2] end
+    STATE.spellNames[403] = "Lightning Bolt"
+    BT.castCanDo = nil
+    local function cast(id) fire("UNIT_SPELLCAST_SUCCEEDED", "player", "Cast-nohit2", id) end
+    local function every()
+        local all = {}
+        for _, area in ipairs({ "outgoing", "heal", "incoming" }) do
+            for _, t in ipairs(lines(area)) do all[#all + 1] = t end
+        end
+        return table.concat(all, " / ")
+    end
+    for _, c in ipairs(list) do
+        Advance(3)
+        cast(c[1])
+        fire("UNIT_COMBAT", "target", c[3], "", 31, c[4])
+        local shown = every()
+        assert(not shown:find(c[2], 1, true), c[2] .. " names no hit: " .. shown)
+    end
+    clear()
+    -- Lightning Bolt: a party heal in its frame isn't its own
+    Advance(3)
+    STATE.group = true
+    STATE.helpful = STATE.helpful or {}
+    STATE.helpful[435] = true
+    hidden(93)
+    cast(435)
+    Advance(3)
+    BT.db.debug, BT.recorded = true, {}
+    cast(403)
+    fire("UNIT_COMBAT", "party1", "HEAL", "", Secret(120), 1)
+    BT:FlushHits(true)
+    local said = table.concat(BT.recorded, " / ")
+    assert(said:find("party1 (hidden amount):", 1, true), "(the heal was worked out: " .. said .. ")")
+    assert(not said:find("cast of Lightning Bolt", 1, true), "Lightning Bolt names no heal: " .. said)
+    BT.db.debug, BT.recorded = false, nil
+    STATE.group, STATE.helpful[435] = false, nil
+    clear()
+    -- and still names its own Nature hit
+    Advance(3)
+    hidden(94)
+    cast(403)
+    fire("UNIT_COMBAT", "target", "WOUND", "", 55, 8)
+    assert(every():find("Lightning Bolt", 1, true), "Lightning Bolt still names its hit: " .. every())
+    clear()
+end)()
+
+
+step("Vampiric Embrace's heals on the party and on you are named (GitHub #129: shared data)")
+-- GitHub #129 (a shadow priest in a group, "My actions" coloured by kind): with Vampiric Embrace on, his
+-- Shadow damage healed the party and him, each heal with a heal line of his. About 500 showed unnamed or
+-- were dropped as someone else's, and 7 were named Mind Flay (cast in their frame). Replayed, the share
+-- names 218 party heals and 105 on him; ~200 other players' hits that took those lines no longer show.
+;(function()
+    freshFight()
+    STATE.class = "PRIEST"
+    STATE.group = true
+    STATE.who.target, STATE.who.nameplate1 = "mobA", "mobA"
+    STATE.unit.mobA = { enemy = true, guid = "Creature-0-1-2-3-100-00000A", target = "me" }
+    STATE.spellNames[15286], STATE.spellNames[15407] = "Vampiric Embrace", "Mind Flay"
+    BT:RemakeSpellLists()
+    BT.castCanDo, BT.embraceAt = nil, nil
+    local mine = Blizzard_CombatLog_Filters.filters[1]
+    local settingsWas, colorsWas = mine.settings, mine.colors
+    local coloring = {}
+    for event, kind in pairs(BT.LINE_KIND_EVENTS) do
+        local c = BT.LINE_KIND_COLORS[kind]
+        coloring[event] = { r = c[1], g = c[2], b = c[3] }
+    end
+    mine.settings = { lineColoring = true, lineColorPriority = 3 }
+    mine.colors = { eventColoring = coloring, highlightedEvents = {} }
+    BT:ReadKindPalette()
+    local heal = BT.LINE_KIND_COLORS.heal
+    local n = 400
+    local function healLine() n = n + 1 return log("|Ky" .. n .. "|k", nil, heal[1], heal[2], heal[3]) end
+    BT.db.debug = true
+    local function said(from)
+        local t = {}
+        for i = from + 1, #BT.recorded do t[#t + 1] = BT.recorded[i] end
+        return table.concat(t, " / ")
+    end
+    BT.recorded = {}
+    -- before any Vampiric Embrace: a heal on the party with a line of yours isn't named so
+    Advance(3)
+    fire("UNIT_COMBAT", "party1", "HEAL", "", Secret(30), 1)
+    healLine()
+    Advance(0.5)
+    assert(not said(0):find("Vampiric Embrace", 1, true), "no Vampiric Embrace yet: " .. said(0))
+    fire("UNIT_SPELLCAST_SUCCEEDED", "player", "Cast-ve", 15286)
+    -- on: the party's heals with your lines, and yours, are its
+    Advance(3)
+    local from = #BT.recorded
+    fire("UNIT_COMBAT", "player", "HEAL", "", Secret(20), 1)
+    healLine()
+    fire("UNIT_COMBAT", "party1", "HEAL", "", Secret(10), 1)
+    healLine()
+    fire("UNIT_COMBAT", "party2", "HEAL", "", Secret(10), 1)
+    healLine()
+    Advance(0.5)
+    local got = said(from)
+    assert(got:find("party1 (hidden amount): proc of Vampiric Embrace", 1, true), "party1's heal named: " .. got)
+    assert(got:find("party2 (hidden amount): proc of Vampiric Embrace", 1, true), "party2's heal named: " .. got)
+    assert(got:find("player heal: named Vampiric Embrace", 1, true), "the heal on you named: " .. got)
+    -- in Mind Flay's cast frame, a heal on the party isn't Mind Flay's
+    Advance(3)
+    from = #BT.recorded
+    fire("UNIT_SPELLCAST_SUCCEEDED", "player", "Cast-mf", 15407)
+    fire("UNIT_COMBAT", "party1", "HEAL", "", Secret(10), 1)
+    healLine()
+    Advance(0.5)
+    got = said(from)
+    assert(got:find("party1 (hidden amount):", 1, true), "(worked out: " .. got .. ")")
+    assert(not got:find("cast of Mind Flay", 1, true), "Mind Flay names no heal: " .. got)
+    -- a heal on the party with no line of yours is someone else's
+    Advance(3)
+    from = #BT.recorded
+    fire("UNIT_COMBAT", "party3", "HEAL", "", Secret(10), 1)
+    Advance(0.5)
+    assert(not said(from):find("Vampiric Embrace", 1, true), "no line of yours: not yours: " .. said(from))
+    -- nor on you with no heal line in its frame
+    from = #BT.recorded
+    fire("UNIT_COMBAT", "player", "HEAL", "", Secret(10), 1)
+    Advance(0.5)
+    assert(not said(from):find("Vampiric Embrace", 1, true), "on you, no heal line: not its: " .. said(from))
+    -- and once it can be over (a minute), it names nothing
+    Advance(60)
+    from = #BT.recorded
+    fire("UNIT_COMBAT", "party1", "HEAL", "", Secret(10), 1)
+    healLine()
+    Advance(0.5)
+    assert(not said(from):find("Vampiric Embrace", 1, true), "a minute on: over: " .. said(from))
+    BT.db.debug, BT.recorded = false, nil
+    mine.settings, mine.colors = settingsWas, colorsWas
+    BT:ReadKindPalette()
+    STATE.group, BT.embraceAt, BT.castCanDo = false, nil, nil
+    STATE.who = {}
+    clear()
+end)()
 
 step("Frenzied Regeneration's heals on you (the author's bear, a real fight)")
 -- tests/real_fight27.txt (1.65.3, the author's bear alone, /btf debug, "My actions" coloured by kind).

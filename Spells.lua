@@ -97,9 +97,13 @@ local STING_FLIGHT = 1.5
 local NEXT_SWING_SPELLS = {
     { 6807, "Maul" }, { 78, "Heroic Strike" }, { 845, "Cleave" }, { 2973, "Raptor Strike" },
 }
--- Buffs on you that hurt whoever hits you: { first rank's ID, English name, school }
+-- Buffs on you that hurt whoever hits you: { first rank's ID, English name, school, only yours as this class }
+-- Retribution Aura's answer is the paladin's own (GitHub #131, a shaman's share: a party paladin's aura on
+-- him answered 12 blows beside his Lightning Shield, one line in the frame for the two, and each was shown
+-- as his "Retribution Aura")
 local SHIELD_SPELLS = {
-    { 467, "Thorns", 8 }, { 324, "Lightning Shield", 8 }, { 7294, "Retribution Aura", 2 }, { 2947, "Fire Shield", 4 },
+    { 467, "Thorns", 8 }, { 324, "Lightning Shield", 8 }, { 7294, "Retribution Aura", 2, "PALADIN" },
+    { 2947, "Fire Shield", 4 },
 }
 
 -- A paladin's seals: { first rank's ID, English name, school of the damage it adds
@@ -144,6 +148,12 @@ local NO_HIT_SPELLS = {
     -- (#109: a Devouring Plague tick in Dispel Magic's frame; #114: the pet's hits in the frames of
     -- Bestial Wrath, Rapid Fire and Intimidation, which only buff you or command the pet)
     { 988, "Dispel Magic" }, { 19574, "Bestial Wrath" }, { 3045, "Rapid Fire" }, { 19577, "Intimidation" },
+    -- (#133: a Rend tick, with its tick line, in the frames of Battle Shout, Berserker Stance, Bloodrage
+    -- and Disarm, and a Holy hit in Shield Block's; #132: party heals and a Holy hit named Summon Charger
+    -- (Forever's 1279399) and Cleanse; #130: a Shadow hit named Presence of Mind, a heal on a mob Food)
+    { 6673, "Battle Shout" }, { 2458, "Berserker Stance" }, { 2687, "Bloodrage" }, { 676, "Disarm" },
+    { 2565, "Shield Block" }, { 1279399, "Summon Charger" }, { 4987, "Cleanse" },
+    { 12043, "Presence of Mind" }, { 433, "Food" },
 }
 -- Casts that only heal: never a hit on anyone (#95: someone's Fire hit named Healing Potion;
 -- #105: a Shadow Word: Pain tick named Greater Heal)
@@ -155,6 +165,10 @@ local HEAL_ONLY_SPELLS = {
 -- heal on three of the party named Sunder Armor)
 local HARM_ONLY_SPELLS = {
     { 7386, "Sunder Armor" },
+    -- (#128: a shaman's share, 4 heals on the party in Lightning Bolt's cast frame named Lightning Bolt)
+    { 403, "Lightning Bolt" }, { 421, "Chain Lightning" },
+    -- (#129: Vampiric Embrace's heals on the party in Mind Flay's frame named Mind Flay)
+    { 15407, "Mind Flay" },
 }
 -- Attacks that also heal you as they land: the heal on you comes in the cast's very frame, just
 -- before it (GitHub #119, a warrior's share: all four Victory Rush heals were in the cast's frame,
@@ -340,7 +354,7 @@ function BT:SpellLists()
         end
     end
     for _, e in ipairs(SHIELD_SPELLS) do
-        for _, name in ipairs(names(e)) do self.shields[name] = { school = e[3], id = e[1] } end
+        for _, name in ipairs(names(e)) do self.shields[name] = { school = e[3], id = e[1], class = e[4] } end
     end
     for _, e in ipairs(FLIGHT_SPELLS) do
         for _, name in ipairs(names(e)) do self.flights[name] = { school = e[3], period = e[4] } end
@@ -524,6 +538,36 @@ function BT:BloomOnYou(at)
         end
     end
     return nil
+end
+
+-- Vampiric Embrace (priest, 15286): while it's on, your Shadow damage heals your party and you (Wowhead
+-- Forever: "calculated from the Shadow damage dealt by the Priest casting it"). GitHub #129, a shadow
+-- priest's share in a group: about 500 heals on the party and on him, each with a heal line of his ("My
+-- actions"), with no heal spell of his cast; they showed unnamed or were dropped as someone else's (7
+-- took the name of the Mind Flay cast in their frame). Named while it can still be on: EMBRACE_LASTS
+-- after the cast (its first-rank 1 minute). Only heals with a line of yours: someone else's never.
+local EMBRACE = { 15286, "Vampiric Embrace" }
+local EMBRACE_LASTS = 60
+function BT:NoteEmbrace(id, name)
+    if name and (name == EMBRACE[2] or name == SpellName(EMBRACE[1])) then
+        self.embraceAt = GetTime()
+    end
+end
+function BT:EmbraceOn(at)
+    return self.embraceAt ~= nil and at >= self.embraceAt and at - self.embraceAt <= EMBRACE_LASTS
+end
+-- A heal (h a heal on a friend, or the time of one on you) while your Vampiric Embrace is on
+function BT:EmbraceFor(h)
+    local at = type(h) == "table" and h.time or h
+    if type(h) == "table" and h.kind ~= "heal" then return nil end
+    if not at or not self:EmbraceOn(at) then return nil end
+    -- (on you: only with a heal line of yours in its frame, known by its colour. Without the colours, a
+    -- healer's heal on you couldn't be told from it)
+    if type(h) ~= "table" then
+        local f = self.healKinds and self.healKinds[at]
+        if not (f and f.heal > 0) then return nil end
+    end
+    return { id = EMBRACE[1], name = SpellName(EMBRACE[1]) or EMBRACE[2] }
 end
 
 -- Frenzied Regeneration (druid, bear form, 22842; every rank shares the name): it turns rage into

@@ -412,6 +412,7 @@ function BT:NoteHelpfulCast(id, name)
 end
 
 function BT:HealsLive(now)
+    if self:EmbraceOn(now) then return true end   -- (your Shadow damage heals the party)
     return self.healsLiveAt ~= nil and now - self.healsLiveAt <= HEALS_LIVE and now >= self.healsLiveAt
 end
 
@@ -1322,6 +1323,7 @@ function BT:OnSpellcast(spellId)
     if self:IsLifeTap(id, name) then self:LifeTapCast(id, name) end
     if not name then return end
     self:NoteFrenzied(id, name)
+    self:NoteEmbrace(id, name)
     local periodic, shields = self:SpellLists()
     -- A spell that flies is on its way to your target: its hit comes later (FlightFor)
     local flight = self.flights[name] or self:RangedSpell(id)
@@ -1367,7 +1369,7 @@ function BT:OnSpellcast(spellId)
             heal = dot.heal, wrack = dot.wrack, flies = dot.flies, noLine = dot.noLine, lineUnsure = dot.lineUnsure,
             lasts = dot.lasts }
     end
-    if shields[name] then
+    if shields[name] and not self:ShieldNotYours(shields[name]) then
         self.buffShields = self.buffShields or {}
         self.buffShields[name] = { name = name, id = id, school = shields[name].school }
     end
@@ -1399,6 +1401,13 @@ end
 -- The buffs among them (self.buffShields, by name). Buffs can only be read
 -- some of the time (not in a fight), so the last answer stands until there's
 -- a new one.
+-- A shield buff whose answers are another player's (a party paladin's Retribution Aura on you)
+function BT:ShieldNotYours(shield)
+    if not shield.class or not UnitClass then return false end
+    local ok, _, class = pcall(UnitClass, "player")
+    class = ok and Str(class) or nil
+    return class ~= nil and class ~= shield.class
+end
 function BT:ScanShield()
     if not (C_UnitAuras and C_UnitAuras.GetAuraDataByIndex) then return end
     local _, shields = self:SpellLists()
@@ -1410,7 +1419,7 @@ function BT:ScanShield()
         if a == nil then break end
         if type(a) ~= "table" or IsSecret(a.name) then return end
         local name = Str(a.name)
-        if name and shields[name] then
+        if name and shields[name] and not self:ShieldNotYours(shields[name]) then
             found[name] = { name = name, id = Num(a.spellId) or shields[name].id, school = shields[name].school }
         end
         if name and seals[name] then
@@ -3218,6 +3227,7 @@ function BT:ResolveFrame(seq, first, last)
             local healOfYours = true
             if h.kind == "heal" and what ~= "cast" and h.grouped and not Flag(UnitIsUnit, h.unit, "pet") then
                 healOfYours = self:TickFor(h) ~= nil or self:AreaFor(h) ~= nil or self:MendingFor(h, true) ~= nil
+                    or self:EmbraceFor(h) ~= nil
             end
             local claimed = not h.grouped or h.lineFirst == true
             if not claimed and what == "cast" then
@@ -3361,6 +3371,11 @@ function BT:ResolveFrame(seq, first, last)
             if not spell and claimed and h.kind == "heal" then
                 local bloom = self:BloomFor(h)
                 if bloom then what, spell = "proc", bloom end
+            end
+            -- (with a line of yours, Vampiric Embrace's heal: GitHub #129)
+            if not spell and claimed and h.kind == "heal" then
+                local embrace = self:EmbraceFor(h)
+                if embrace then what, spell = "proc", embrace end
             end
             if not spell and claimed and not hintSwing and not hintTick and not hintShield then
                 local proc = self:ProcFor(h, seq, first, last, i)

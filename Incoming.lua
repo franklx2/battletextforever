@@ -1177,6 +1177,7 @@ local SELF_HEAL_WAYS = {
         end },
         { kind = "heal", find = function(at) return BT:BloomOnYou(at) end },
         { kind = "heal", find = function(at) return BT:LightHealFor(at) end },
+        { kind = "heal", find = function(at) return BT:EmbraceFor(at) end },
         { find = function(at, school) return BT:SelfAreaFor(at, school) end },
         { kind = "hot", find = function(at, school) return BT:ThrillFor(at, school) end },
         { kind = "hot", find = function(at, school) return BT:ThrillEcho(at, school) end },
