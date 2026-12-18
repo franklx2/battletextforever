@@ -403,6 +403,7 @@ Only testable in game:
 ## Releasing
 
 1. Make the change, run the tests, and add a new section at the top of `CHANGELOG.md` (e.g. `## 1.0.1`).
+   GitHub refuses a release body over 125,000 characters (v1.66.0: the CurseForge upload worked, the GitHub release failed with 422 "body is too long"). Older entries live in `CHANGELOG-OLDER.md` (left out of the download); when `CHANGELOG.md` nears ~100 KB, move its oldest sections there.
    If the change shows on the CurseForge project page (features, options, commands), update `CURSEFORGE.md` too (a short version of the README since 2026-11-22: main features, getting started, a few commands, the big limits; no logo, full links; keep it about 5 KB) and give the whole file to paste into the project's description. The packager only uploads `CHANGELOG.md` with each file; the description never changes on its own.
 2. Commit and push to `main`. The **Tests** workflow must be green.
 3. Create the tag in GitHub Desktop (History tab → right-click the commit → Create Tag → e.g. `v1.0.1` → Push origin). Tags containing `beta` or `alpha` upload as Beta/Alpha files.

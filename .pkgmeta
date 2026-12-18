@@ -12,5 +12,6 @@ ignore:
   - tests
   - DEVNOTES.md
   - CURSEFORGE.md
+  - CHANGELOG-OLDER.md
   - art
   - .gitignore
