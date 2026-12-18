@@ -150,7 +150,7 @@ local DEFAULTS = {
     inOtherHeals = true,      -- heals on you the game doesn't name (other players', food, passives)
     inBlocked = true,         -- "(blocked)" after a hit on you that you partly blocked
     inSchools = true,         -- a magic hit on you in its school's color, with the school's name ("-120 Shadow")
-    nCombat = true, nKill = true, nXP = true, nRep = true, nHonor = true,
+    nCombat = true, nKill = true, nXP = false, nRep = true, nHonor = true,
     nLoot = true, nMoney = false, nSkill = true, nSeals = true,
     lootQuality = 0,          -- loot shown from this item quality up (0 Poor: all of it); quest items always
     nBuffs = false,           -- a line when a buff goes on or comes off (out of a fight only)
@@ -357,6 +357,12 @@ function BT:MoveOldSettings(db)
     if db.recordAlways == nil then
         if next(db) ~= nil then db.debug = true end
         db.recordAlways = true
+    end
+    -- Experience is off by default since 1.66.2: the game's own "+XP" can no longer be hidden (GitHub #135),
+    -- so with it on every gain showed twice. Turned off once on every save; the switch turns it back on.
+    if db.xpOffOnce == nil then
+        db.nXP = false
+        db.xpOffOnce = true
     end
     -- "Own area for heals" off (until 1.16.0): heals went with damage
     if db.healArea == false then

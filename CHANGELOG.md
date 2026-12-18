@@ -2,7 +2,8 @@
 
 ## 1.66.2
 
-- **Fixed a game crash on the Hardcore PTR when killing a mob.** With "Hide the game's own numbers" and Experience both on, BattleText hid the game's own "+XP" text by drawing it far too big to see. The PTR crashes when it tries to draw text that big. BattleText no longer does this, and if it left your world text at that size, it goes back to how it was. The game's own "+XP" now shows next to BattleText's again. Thanks for the report and the error screenshot! (GitHub #135)
+- **Fixed a game crash on the Hardcore PTR when killing a mob.** With "Hide the game's own numbers" and Experience both on, BattleText hid the game's own "+XP" text by drawing it far too big to see. The PTR crashes when it tries to draw text that big. BattleText no longer does this, and if it left your world text at that size, it goes back to how it was. Thanks for the report and the error screenshot! (GitHub #135)
+- **BattleText's own "+XP" is now off by default.** Since the game's own +XP text shows again, every gain would show twice, so BattleText's Experience notification is switched off (once, for everyone). If you'd rather have it in BattleText's area, turn it back on under Notifications > Experience.
 
 ## 1.66.1
 

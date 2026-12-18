@@ -5713,9 +5713,24 @@ log(real("my kill"))
 assertEq(last("notify"), "Killing blow!", "killing blow")
 log(real("pet's kill"))
 assertEq(#lines("notify"), 3, "the pet's kill isn't yours")
+-- Experience is off by default since 1.66.2 (the game's own +XP shows again, GitHub #135), and an
+-- older save has it turned off once
+assertEq(BT.DEFAULTS.nXP, false, "Experience is off by default")
+do
+    local old = { fontSize = 20, nXP = true }
+    BT:MoveOldSettings(old)
+    assertEq(old.nXP, false, "an older save: turned off once")
+    old.nXP = true
+    BT:MoveOldSettings(old)
+    assertEq(old.nXP, true, "turned back on by the player: stays on")
+end
+STATE.xp = 153
+fire("PLAYER_XP_UPDATE")
+assertEq(last("notify"), "Killing blow!", "off: no +XP line")
+BT.db.nXP = true
 STATE.xp = 203
 fire("PLAYER_XP_UPDATE")
-assertEq(last("notify"), "+103 XP", "experience")
+assertEq(last("notify"), "+50 XP", "experience, once switched on")
 STATE.xp, STATE.xpMax = 50, 1200   -- levelled up: 797 to finish the level, 50 into the next
 fire("PLAYER_XP_UPDATE")
 assertEq(last("notify"), "+847 XP", "experience across a level")
