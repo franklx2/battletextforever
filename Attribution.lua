@@ -2610,11 +2610,13 @@ function BT:GraveSpell()
     return nil
 end
 
--- Whether this hit could be the racial's: damage of a magic school, and you have it
+-- Whether this hit could be the racial's: Shadow damage, and you have it
+-- Its hit is always Shadow: every one of its hits in the game's combat log files is (school 0x20, 21 of
+-- 21). In a raid (#144) a Holy and a Nature hit with a heal on you in their frame took its name.
 function BT:GraveOn(h)
     if h.kind ~= "damage" then return nil end
     local mask = Num(h.school)
-    if not mask or mask == 1 then return nil end
+    if mask ~= 32 then return nil end
     return self:GraveSpell()
 end
 

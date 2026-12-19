@@ -161,6 +161,11 @@ local NO_HIT_SPELLS = {
     { 12043, "Presence of Mind" }, { 433, "Food" },
     -- (#141: a hunter's pet's white hit in the frame of Immolation Trap, which only sets the trap)
     { 13795, "Immolation Trap" },
+    -- (#148, a druid's share: Shadow and physical hits named Faerie Fire, a party heal Feral Charge (Cat),
+    -- a Shadow hit on a mob not fighting you Stun (a weapon's stun); #151/#150: Rend ticks, with their
+    -- tick lines, named Reckless Swings. Across all shares 75 of 83 Faerie Fire casts, 18 of 19 Feral
+    -- Charges and 43 of 45 Reckless Swings had no hit at all in their frame: they hurt nothing)
+    { 770, "Faerie Fire" }, { 414924, "Feral Charge (Cat)" }, { 23454, "Stun" }, { 1329555, "Reckless Swings" },
 }
 -- Casts that only heal: never a hit on anyone (#95: someone's Fire hit named Healing Potion;
 -- #105: a Shadow Word: Pain tick named Greater Heal)

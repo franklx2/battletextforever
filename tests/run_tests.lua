@@ -3536,6 +3536,17 @@ do
     assertEq(verdicts(), "proc of Touch of the Grave", "heal first: still named")
     lines("outgoing")
     assertEq(heals(), 1, "heal first: the heal too")
+    -- GitHub #144 (a raid): its hit is always Shadow. A Holy or Nature hit with a heal on you in its
+    -- frame took its name
+    for _, school in ipairs({ 2, 8 }) do
+        clear() BT.recorded = {}
+        Advance(2)
+        wound(Secret(30), school) grave(Secret(30))
+        Advance(0.5)
+        assert(not verdicts():find("Touch of the Grave", 1, true), "a school " .. school .. " hit isn't the racial's")
+        lines("outgoing")
+        assertEq(heals(), 0, "nor is the heal with it (school " .. school .. ")")
+    end
     -- GitHub #58 (1.53.2): its hit and heal land in the same frame (tests/real_fight7.txt). A heal
     -- a moment later is something else's (Thrill of Adventure's): the hit isn't held for it
     clear() BT.recorded = {}
@@ -13735,6 +13746,27 @@ step("other players' white hits don't take your lines when you aren't swinging; 
     fire("UNIT_SPELLCAST_SUCCEEDED", "player", "Cast-140c", 5143)
     fire("UNIT_COMBAT", "target", "WOUND", "", 70, 64)
     assert(table.concat(lines("outgoing"), " / "):find("Arcane Missiles", 1, true), "Arcane Missiles still names its hit")
+    -- #148 (druid, in a group): Shadow and physical hits named Faerie Fire, a party heal Feral Charge
+    -- (Cat), a Shadow hit Stun; #150/#151 (warriors): Rend ticks, with their lines, named Reckless Swings
+    STATE.spellNames[770], STATE.spellNames[414924] = "Faerie Fire", "Feral Charge (Cat)"
+    STATE.spellNames[23454], STATE.spellNames[1329555] = "Stun", "Reckless Swings"
+    for _, id in ipairs({ 770, 414924, 23454, 1329555 }) do
+        clear()
+        BT.recorded = {}
+        Advance(3)
+        fire("UNIT_SPELLCAST_SUCCEEDED", "player", "Cast-148-" .. id, id)
+        fire("UNIT_COMBAT", "target", "WOUND", "", 31, 32)
+        BT:FlushHits(true)
+        said = table.concat(BT.recorded, " / ")
+        assert(said:find("target 31:", 1, true) or said:find("target (", 1, true), "(the hit was worked out: " .. said .. ")")
+        assert(not said:find("cast of " .. STATE.spellNames[id], 1, true), STATE.spellNames[id] .. " names no hit: " .. said)
+    end
+    -- in German: the game's name for the listed spell counts too
+    STATE.locale, STATE.spellNames[770] = "deDE", "Feenfeuer"
+    BT.castCanDo = nil
+    assertEq(BT:CastCanDo("Feenfeuer"), "none", "Faerie Fire by its German name")
+    STATE.locale, STATE.spellNames[770] = "enUS", "Faerie Fire"
+    BT.castCanDo = nil
     BT.db.debug, BT.recorded = false, nil
     STATE.class, STATE.group = nil, false
     STATE.who = {}

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.66.5
+
+- **Druids: Faerie Fire, Feral Charge (Cat) and weapon stuns no longer name other hits.** A Shadow or white hit that landed as you cast Faerie Fire showed as "Faerie Fire", a party member's heal as "Feral Charge (Cat)", and a hit on another mob as "Stun". None of these spells do damage, so they now never name a hit. (GitHub #148)
+- **Warriors: Rend ticks during Reckless Swings are named Rend again.** A Rend tick that landed as you used Reckless Swings showed as "Reckless Swings". (GitHub #150, #151)
+- **Undead: Touch of the Grave only names Shadow hits.** In raids, a Holy or Nature hit that landed while someone healed you could show as Touch of the Grave, and the heal with it too. Touch of the Grave always does Shadow damage, so other hits are left alone now. (GitHub #144)
+
+Thanks to everyone who shared their data!
+
 ## 1.66.4
 
 - **Casters: other players' melee hits no longer show as yours.** Priests, mages, balance druids and other casters saw random white melee hits in their numbers, mostly from the tank on their target. A combat log line of yours that nothing used (a tick's, an area spell's, Thrill of Adventure's) could be grabbed by any white hit up to a second later. Only a swing's line comes that far ahead of its hit, so now only your own swings (and your pet's blows) can take it. In the shared data this stops 24 such hits for a balance druid, 33 for a shadow priest and 19 for a mage. Thanks for the report and the shared data! (GitHub #140, #142, #129, #130)
