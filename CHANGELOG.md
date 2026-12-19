@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.68.1
+
+- **Fixed: "Immune" and "Resist" now show for spells with a cast time.** When a spell that travels to its target (Wrath, Frostbolt, Shadow Bolt, Lightning Bolt and the like) hit a mob that was immune to it or resisted it, nothing showed. Instant spells like Insect Swarm already showed "Immune". Now the travelling spell's miss shows too, with its name. This works when you play alone; in a group the game doesn't say whose miss it was, so it still stays hidden there. (GitHub #159)
+
 ## 1.68.0
 
 - **New: rage and energy from your spells.** With "Power gains" on (Incoming tab), the rage or energy a spell gives you now shows with its name, like "+10 Rage Bloodrage". The game doesn't tell addons about power gains, so BattleText reads your rage and energy bar and gives a rise right after Bloodrage, Charge, Thistle Tea or Shifting Power to that spell. (GitHub #156)

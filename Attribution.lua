@@ -762,6 +762,22 @@ function BT:HawkBlow(h)
     return physical and self:HawkOn(h)
 end
 
+-- Ways a spell can fail to hurt that a swing can't (so a miss of that kind is a spell's)
+local SPELL_MISSES = { RESIST = true, IMMUNE = true, REFLECT = true }
+
+-- A spell's miss (Immune, Resist, Reflect) on a mob with a spell of yours on its way to it
+-- (ResolveFrame: alone only). "My actions" sends no line for a miss, and the miss of a spell that
+-- flies lands after its cast's frame, so it was dropped as "no line of yours with it". GitHub #159
+-- (tests/real_fight28.txt, a druid's /btf debug): Wrath at a mob immune to Nature showed nothing,
+-- its IMMUNE (school 1, no line) 1.57s after the cast. Insect Swarm's, in its cast's frame, showed.
+function BT:FlightMiss(h)
+    if h.kind ~= "miss" or not h.key or not SPELL_MISSES[h.action or ""] then return false end
+    for _, f in ipairs(self.flying or {}) do
+        if not f.auto and f.key == h.key and h.time > f.at and h.time - f.at <= FLIGHT_TIME then return true end
+    end
+    return false
+end
+
 -- A plain miss on a mob with your wand's shot on its way to it (ResolveFrame: alone only)
 function BT:WandMiss(h)
     if h.kind ~= "miss" or not h.key then return false end
@@ -2108,8 +2124,6 @@ function BT:NoteIgnite(h, spell)
         lasts = IGNITE[5], lineAhead = true }
 end
 
--- Ways a spell can fail to hurt that a swing can't (so a miss of that kind is a spell's)
-local SPELL_MISSES = { RESIST = true, IMMUNE = true, REFLECT = true }
 
 -- A plain hit: no crit, and nothing taken off it (blocked, resisted, absorbed)
 local function PlainHit(h)
@@ -3365,6 +3379,11 @@ function BT:ResolveFrame(seq, first, last)
             -- own. Alone, a miss on a mob your wand's shot is on its way to is that shot's.
             if not claimed and not spell and h.solo and not h.others and self:WandMiss(h) then
                 h.wandMiss, claimed = true, true
+            end
+            -- A spell's Immune, Resist or Reflect on a mob your spell is on its way to (GitHub #159):
+            -- alone, that spell's (FlightFor names it). In a group it could be anyone's.
+            if not claimed and not spell and h.solo and not h.others and self:FlightMiss(h) then
+                claimed = true
             end
             -- A spell of yours that was on its way to the unit. A tick of yours on its beat
             -- comes first, unless its amount isn't what that spell's ticks have been.

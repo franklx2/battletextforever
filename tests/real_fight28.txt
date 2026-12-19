@@ -1,0 +1,20 @@
+ 604.900  NOTE swings recorded (1.67.0 records every PLAYER_SWING; this druid never swung)
+ 604.928  SENT 5180 to target [sent a name with a space]
+ 605.408  CAST 5180 Wrath
+ 606.241  SENT 24974 to target [sent a name with a space]
+ 606.241  CAST 24974 Insect Swarm
+ 606.241  UNIT_COMBAT nameplate1 IMMUNE  (hidden amount) school 1
+ 606.241  UNIT_COMBAT target IMMUNE  (hidden amount) school 1: same hit, under another name
+ 606.241  UNIT_COMBAT softenemy IMMUNE  (hidden amount) school 1: same hit, under another name
+ 606.241    nameplate1 (hidden amount): cast of Insect Swarm
+ 606.974  UNIT_COMBAT nameplate1 IMMUNE  (hidden amount) school 1
+ 606.974  UNIT_COMBAT target IMMUNE  (hidden amount) school 1: same hit, under another name
+ 606.974  UNIT_COMBAT softenemy IMMUNE  (hidden amount) school 1: same hit, under another name
+ 606.974    nameplate1 (hidden amount): no line of yours with it
+ 607.782  SENT 8928 to target [sent a name with a space]
+ 607.782  CAST 8928 Moonfire
+ 607.782  hidden  |Ky298|k color 1.000 0.851 0.251 (direct)
+ 607.782  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 64
+ 607.782  UNIT_COMBAT target WOUND  (hidden amount) school 64: same hit, under another name
+ 607.782  UNIT_COMBAT softenemy WOUND  (hidden amount) school 64: same hit, under another name
+ 607.782    nameplate1 (hidden amount): cast of Moonfire

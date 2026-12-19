@@ -3775,7 +3775,8 @@ function replay(file, happenings, whoToo, friends)
             -- (since 1.51.1: the hit just before it found its mob dead)
             events[#events].dead = true
         elseif what:find("^SENT") or what:find("^STEALTH") or what:find("^SOUND") or what:find("^KILL")
-            or what:find("^TARGET HEALTH") or what:find("^MARK") or what:find("^SHIELD SPEC") then
+            or what:find("^TARGET HEALTH") or what:find("^MARK") or what:find("^SHIELD SPEC")
+            or what:find("^NOTE") then
             -- (notes only: nothing the game sent that the replay needs)
         elseif not what:find("^%s") then   -- (indented lines are BattleText's own verdicts)
             local e = { time = tonumber(time), what = what }
@@ -3831,6 +3832,8 @@ function replay(file, happenings, whoToo, friends)
     for _, e in ipairs(events) do
         if e.what:find("^SWING") then swingsRecorded = true end
     end
+    -- (a recording from after then with no swing in it says so: "NOTE swings recorded")
+    if read_file(ADDON_DIR .. "/tests/" .. file):find("NOTE swings recorded", 1, true) then swingsRecorded = true end
     local frame, before
     for _, e in ipairs(events) do
         if e.time ~= frame then
@@ -13576,6 +13579,54 @@ step("Frenzied Regeneration's heals on you (the author's bear, a real fight)")
     BT.healCasts, BT.healKinds, BT.frenzied, BT.thrill, BT.tickLines, BT.dots, BT.swings = nil, nil, nil, nil, nil, nil, nil
     BT.swingLineSeen, BT.swingHitLine, BT.rangedSwings = nil, nil, nil
     BT.flushing = nil   -- (the replay ends with a flush still due: its timer never runs here)
+    STATE.who = {}
+    clear()
+end)()
+
+step("Wrath's Immune on a mob immune to Nature (GitHub #159, a druid's /btf debug)")
+-- tests/real_fight28.txt (1.67.0, a druid, /btf debug from GitHub #159): Wrath cast at 605.408, its
+-- IMMUNE (school 1, no line: "My actions" sends none for a miss) 1.57s later, after Insect Swarm's own
+-- IMMUNE in its cast's frame. Insect Swarm's showed; Wrath's was dropped as "no line of yours with it".
+;(function()
+    -- (the replay's clock isn't the recording's: the verdicts on the mob, in order)
+    local function verdictList(recorded)
+        local list = {}
+        for _, r in ipairs(recorded) do
+            local what = r:match("^%s*[%d%.]+%s+nameplate%d %(hidden amount%): (.+)$")
+            if what then list[#list + 1] = what end
+        end
+        return table.concat(list, " / ")
+    end
+    freshFight()
+    STATE.class, STATE.group = "DRUID", false
+    local namesBefore = {}
+    for id, name in pairs({ [5180] = "Wrath", [24974] = "Insect Swarm", [8928] = "Moonfire" }) do
+        namesBefore[id] = rawget(STATE.spellNames, id) or false
+        STATE.spellNames[id] = name
+    end
+    BT:RemakeSpellLists()
+    BT.flying, BT.swings, BT.dots = nil, nil, nil
+    BT.db.debug, BT.recorded = true, {}
+    BT.hiddenSeen = true
+    local out = replay("real_fight28.txt")
+    assertEq(verdictList(BT.recorded), "cast of Insect Swarm / cast of Wrath / cast of Moonfire",
+        "Insect Swarm's Immune, then Wrath's (dropped in 1.67.0), then Moonfire's hit")
+    local immunes = 0
+    for _, text in ipairs(out) do if text:find("Immune", 1, true) then immunes = immunes + 1 end end
+    assertEq(immunes, 2, "both Immunes on screen")
+    -- In a group a spell's miss on your mob could be anyone's: it stays unshown there
+    freshFight()
+    STATE.group = true
+    BT.flying, BT.swings, BT.dots = nil, nil, nil
+    BT.db.debug, BT.recorded, BT.hiddenSeen = true, {}, true
+    replay("real_fight28.txt")
+    assertEq(verdictList(BT.recorded):find("cast of Wrath", 1, true), nil, "in a group, not taken for Wrath's")
+    STATE.group = false
+    BT.db.debug, BT.recorded = false, nil
+    for id, name in pairs(namesBefore) do STATE.spellNames[id] = name or nil end
+    BT:RemakeSpellLists()
+    BT.flying, BT.dots, BT.swings = nil, nil, nil
+    BT.flushing = nil
     STATE.who = {}
     clear()
 end)()

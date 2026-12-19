@@ -1,0 +1,3 @@
+606.241 nameplate1 (hidden amount): cast of Insect Swarm
+606.974 nameplate1 (hidden amount): cast of Wrath
+607.782 nameplate1 (hidden amount): cast of Moonfire
