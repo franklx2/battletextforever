@@ -146,7 +146,7 @@ BattleText shows its options, chat messages and on-screen words in your game's l
 
 ## Support the addon
 
-BattleText Forever is free. If you enjoy it, you can [leave a small tip on Ko-fi](https://ko-fi.com/tauntmasterforever). Thank you!
+BattleText Forever is free. If you enjoy it, you can [leave a small tip on Ko-fi](https://ko-fi.com/severd8). Thank you!
 
 ## All addons by me
 

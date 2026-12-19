@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.68.2
+
+- **New tip link.** The Ko-fi link on the addon page now goes to ko-fi.com/severd8. Nothing in the game changed.
+
 ## 1.68.1
 
 - **Fixed: "Immune" and "Resist" now show for spells with a cast time.** When a spell that travels to its target (Wrath, Frostbolt, Shadow Bolt, Lightning Bolt and the like) hit a mob that was immune to it or resisted it, nothing showed. Instant spells like Insect Swarm already showed "Immune". Now the travelling spell's miss shows too, with its name. This works when you play alone; in a group the game doesn't say whose miss it was, so it still stays hidden there. (GitHub #159)

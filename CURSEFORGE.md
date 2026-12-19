@@ -69,7 +69,7 @@ Found a bug or have an idea? Please [submit it on GitHub](https://github.com/sev
 
 ## Support the addon
 
-BattleText Forever is free. If you enjoy it, you can [leave a small tip on Ko-fi](https://ko-fi.com/tauntmasterforever). Thank you!
+BattleText Forever is free. If you enjoy it, you can [leave a small tip on Ko-fi](https://ko-fi.com/severd8). Thank you!
 
 ## All addons by me
 
