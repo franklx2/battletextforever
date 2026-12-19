@@ -97,6 +97,14 @@ local LINE_UNSURE_DOTS = { [1079] = true, [1822] = true }
 -- mob instead (NoteDeepWound): { talent, the bleed's spell (name and icon), English name, seconds
 -- between ticks, how long it lasts }. Its beat on Forever isn't known; 3 seconds as before.
 local DEEP_WOUNDS = { 12834, 12162, "Deep Wounds", 3, 12 }
+-- Ignite (mage talent, Wowhead Forever 11119, one spell for all 5 ranks): a Fire crit of yours sets the
+-- mob burning, 412538 (4 seconds, a beat of 2 seconds), each beat a Fire hit 412545 (cast by the game,
+-- not by you, so nothing started a damage over time for it). GitHub #152, a fire mage's share: Fire hits
+-- with lines of the mage's own, no cast, 2.0-2.05s and 4.0-4.05s after each Fire crit of a spell of
+-- theirs, shown with no name; and on that beat a Pyroblast or Fireball landing was left unnamed
+-- (OnUnnamedBeat), its ticks after it too. { talent, the hit's spell (name and icon), English name,
+-- seconds between ticks, how long it lasts }
+local IGNITE = { 11119, 412545, "Ignite", 2, 4 }
 local STING_FLIGHT = 1.5
 -- Attacks on your next swing, which replace it: { first rank's ID, English name }
 local NEXT_SWING_SPELLS = {
@@ -899,3 +907,4 @@ S.GEAR_DOTS = GEAR_DOTS
 S.LIFE_TAP_BEFORE, S.LIFE_TAP_LOOK, S.PERIODIC_SPELLS, S.NEXT_SWING_SPELLS, S.SHIELD_SPELLS, S.SEAL_SPELLS = LIFE_TAP_BEFORE, LIFE_TAP_LOOK, PERIODIC_SPELLS, NEXT_SWING_SPELLS, SHIELD_SPELLS, SEAL_SPELLS
 S.JUDGEMENT, S.SELF_BUFFS, S.FLIGHT_SPELLS, S.HAWK_SPELL, S.THROWN_ITEMS, S.AREA_SPELLS = JUDGEMENT, SELF_BUFFS, FLIGHT_SPELLS, HAWK_SPELL, THROWN_ITEMS, AREA_SPELLS
 S.HEAL_OR_HARM, S.LIGHTS_VIGIL, S.PRAYER_OF_MENDING, S.DEEP_WOUNDS = HEAL_OR_HARM, LIGHTS_VIGIL, PRAYER_OF_MENDING, DEEP_WOUNDS
+S.IGNITE = IGNITE

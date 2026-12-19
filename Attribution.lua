@@ -13,6 +13,7 @@ local UNNAMED_KEEP, BEAT_LEAST, BEAT_MOST, FLAG_NOTES, STING_FLIGHT, UNSEALED_WR
 local FLIGHT_TIME, HAWK_TIME, HAWK_MOST, RANGED_SPELLS, MAIN_HAND, ATTACK_SPELL = S.FLIGHT_TIME, S.HAWK_TIME, S.HAWK_MOST, S.RANGED_SPELLS, S.MAIN_HAND, S.ATTACK_SPELL
 local THROW_TIME, AREA_SLACK, VIGIL_TIME, LIFE_TAP, LIFE_TAP_TIME, LIFE_TAP_BEFORE = S.THROW_TIME, S.AREA_SLACK, S.VIGIL_TIME, S.LIFE_TAP, S.LIFE_TAP_TIME, S.LIFE_TAP_BEFORE
 local LIFE_TAP_LOOK, SpellName, DEEP_WOUNDS, GEAR_DOTS = S.LIFE_TAP_LOOK, S.SpellName, S.DEEP_WOUNDS, S.GEAR_DOTS
+local IGNITE = S.IGNITE
 
 -- A Holy hit that lands with your swing on the same unit, while a seal that adds
 -- damage is on you, is the seal's. The swing's own hit can come up to a second after its
@@ -2088,6 +2089,24 @@ function BT:NoteDeepWound(h, swing, spell)
         noLine = DEEP_WOUNDS[5], lineUnsure = true, sameTicks = true }
 end
 
+-- A Fire crit of a spell of yours with the Ignite talent: the mob burns for IGNITE's time, starting
+-- over on each crit (#152: its hits came 2.0-2.05s and 4.0-4.05s after the latest crit). Its hits come
+-- with a line just ahead of them (the game sends them as a spell's hits, not as ticks: lineAhead), and
+-- are named by their beat like any tick of yours.
+function BT:NoteIgnite(h, spell)
+    if h.kind ~= "damage" or not h.crit or not h.key or not spell then return end
+    if Num(h.school) ~= 4 then return end
+    -- (not an area spell's crit: its own ticks come on the same 2s beat there, Flamestrike's, and which
+    -- of two Fire hits is which can't be told)
+    if self.areaSpells[spell.name or ""] then return end
+    if not self:KnowsSpell(IGNITE[1]) then return end
+    local name = SpellName(IGNITE[2]) or IGNITE[3]
+    self.dots = self.dots or {}
+    self.dots[h.key] = self.dots[h.key] or {}
+    self.dots[h.key][name] = { id = IGNITE[2], name = name, at = h.time, period = IGNITE[4], school = 4, heal = false,
+        lasts = IGNITE[5], lineAhead = true }
+end
+
 -- Ways a spell can fail to hurt that a swing can't (so a miss of that kind is a spell's)
 local SPELL_MISSES = { RESIST = true, IMMUNE = true, REFLECT = true }
 
@@ -3380,6 +3399,8 @@ function BT:ResolveFrame(seq, first, last)
                     local vouched
                     if hintTick then
                         vouched = true
+                    elseif dot.lineAhead and claimed then
+                        vouched = true   -- (Ignite: its line comes just ahead of it, as a spell's does)
                     elseif linesFlow then
                         for j = i + 1, last do
                             if seq[j].line and not seq[j].used then
@@ -3598,6 +3619,7 @@ function BT:ShowUnitHit(h, what, spell, area)
     end
     if not petSwing and (swing or what == "cast") then
         self:NoteDeepWound(h, swing and not notYourSwing, what == "cast" and spell)
+        if what == "cast" then self:NoteIgnite(h, spell) end
     end
     -- (an icon of your own for it, from the Spells tab: the fight summary shows it too)
     local own = spellName and self:RuleIcon(spellName)

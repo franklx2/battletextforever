@@ -2968,6 +2968,45 @@ STATE.knownSpells[12834] = nil
 BT.dots = nil
 clear()
 end
+-- Ignite (GitHub #152, a fire mage's share in a group): a Fire crit of a spell of yours makes the mob burn,
+-- cast by the game: a Fire hit with a line just ahead of it 2s and 4s after the crit. Those showed with no
+-- name, and a Pyroblast landing on their beat was left unnamed too
+do
+STATE.spellNames[412545], STATE.spellNames[2136], STATE.spellNames[2120] = "Ignite", "Fire Blast", "Flamestrike"
+STATE.knownSpells[11119] = true
+for _, inGroup in ipairs({ false, true }) do
+    BT.dots, BT.unnamed, BT.flying = nil, nil, nil
+    clear()
+    STATE.group = inGroup
+    if inGroup then BT.hiddenSeen = true end
+    Advance(3)
+    cast(2136) hidden(1501) wound(80, 4, "CRITICAL")
+    assertEq(last("outgoing"), "Fire Blast 80", "your Fire Blast crits")
+    for k = 1, 2 do
+        Advance(k == 1 and 2.03 or 2.0)
+        hidden(1501 + k) wound(12, 4)
+        assertEq(last("outgoing"), "Ignite 12", "Ignite's hit " .. k .. (inGroup and ", in a group" or ""))
+    end
+    Advance(2.0)
+    hidden(1504) wound(12, 4)
+    assert(not (last("outgoing") or ""):find("Ignite", 1, true), "past its 4 seconds: not Ignite")
+end
+STATE.group, BT.hiddenSeen = false, nil
+-- Not without the talent, not from a plain hit, not from an area spell's crit (its own ticks share the beat)
+for _, c in ipairs({ { false, "CRITICAL", 2136 }, { true, "", 2136 }, { true, "CRITICAL", 2120 } }) do
+    BT.dots, BT.unnamed, BT.areaOn = nil, nil, nil
+    clear()
+    STATE.knownSpells[11119] = c[1] or nil
+    Advance(10)
+    cast(c[3]) hidden(1510) wound(80, 4, c[2] ~= "" and c[2] or nil)
+    Advance(2.03)
+    hidden(1511) wound(12, 4)
+    assert(not (last("outgoing") or ""):find("Ignite", 1, true), "no Ignite: " .. tostring(last("outgoing")))
+end
+STATE.knownSpells[11119] = nil
+BT.dots, BT.unnamed, BT.areaOn = nil, nil, nil
+clear()
+end
 -- Without the lines, a bleed's tick can't be told from a swing; another school's can
 BT.hiddenSeen, BT.hiddenAt = nil, nil
 cast(1822)

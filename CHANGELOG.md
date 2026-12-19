@@ -2,9 +2,10 @@
 
 ## 1.66.6
 
+- **Fire mages: Ignite is named, and Pyroblast and Fireball no longer lose their names.** Ignite's burn showed as plain Fire numbers with no name. Worse, BattleText took those hits for an unknown damage over time, so a Pyroblast or Fireball landing at the same moment was shown as a bare number, and that Pyroblast's ticks after it had no name either. A Fire crit from one of your spells now starts Ignite, and its hits 2 and 4 seconds later are shown as "Ignite". (GitHub #152)
 - **Mages: Arcane Missiles no longer names other players' hits.** In a group, another player's Frost crit that landed just as you started Arcane Missiles showed as "Arcane Missiles". Channeled and area spells (Arcane Missiles, Mind Flay, Blizzard, Searing Totem and the like) now only name hits of their own school as you cast them. (GitHub #152)
 
-Thanks for sharing your data!
+Thanks for sharing your data and the report!
 
 ## 1.66.5
 
