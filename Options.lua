@@ -755,23 +755,27 @@ end
 
 -- Which area each kind of text shows in. Areas are named for where they start on screen.
 local function BuildLayout(p, refs)
-    local ROW = 28
+    local ROW = 25
     local card = Card(p, L["Where each kind of text shows"], 0, 0, PAGE_W, 40 + #BT.ROUTES * ROW + 52)
     local areaKeys = { "outgoing", "incoming", "heal", "notify" }
     local plateKeys = { "outgoing", "incoming", "heal", "notify", "plates" }
     local areaNames = { outgoing = L["Outgoing (right)"], incoming = L["Incoming (left)"], heal = L["Healing (bottom)"],
         notify = L["Notifications (top)"], plates = L["Enemy nameplates"] }
     refs.routeDropdowns = {}
+    -- (the lists start after the longest name: Russian "Атаки, от которых вы уклоняетесь")
+    local labels = {}
+    for i, r in ipairs(BT.ROUTES) do labels[i] = T.RowLabel(card, r.name, 12, -30 - (i - 1) * ROW) end
+    local listX = math.max(200, ListX(labels))
+    local listW = math.min(220, PAGE_W - 12 - listX)
     for i, r in ipairs(BT.ROUTES) do
         local y = -30 - (i - 1) * ROW
-        T.RowLabel(card, r.name, 12, y)
         local key = "route" .. r.key
         local tip = L["%s: the text area it shows in. Each area keeps its own look (Appearance, on its tab)."]:format(r.name)
         if r.plates then
             tip = tip .. " " .. L["Enemy nameplates: over the nameplate of the mob it landed on, or in Outgoing when "
                 .. "that mob has none on screen. They take Outgoing's size and opacity."]
         end
-        refs.routeDropdowns[r.key] = Dropdown(card, 200, y, 220, r.plates and plateKeys or areaKeys,
+        refs.routeDropdowns[r.key] = Dropdown(card, listX, y, listW, r.plates and plateKeys or areaKeys,
             function(k) return areaNames[k] or k end, key, function(k) BT.db[key] = k BT:ApplyAreas() end, tip)
     end
     CardNote(card, L["Areas are named for where they start; move them anywhere with \"Move the text areas\" "
@@ -779,12 +783,20 @@ local function BuildLayout(p, refs)
 
     -- Where lines over nameplates start, for nameplates of other addons that sit higher or wider
     local onPlates = function() return BT:Area("OutDamage") == "plates" or BT:Area("OutMisses") == "plates" end
-    local plates = Card(p, L["Enemy nameplates"], 0, -(50 + #BT.ROUTES * ROW + 52), PAGE_W, 74)
+    local plates = Card(p, L["Enemy nameplates"], 0, -(50 + #BT.ROUTES * ROW + 52), PAGE_W, 108)
     Slider(plates, L["Left and right"], 12, -30, "plateX", { suffix = L[" px"], enabledIf = onPlates,
         tip = L["Moves the lines over nameplates sideways. Less than 0: to the left."] })
     Slider(plates, L["Up and down"], COL2, -30, "plateY", { suffix = L[" px"], enabledIf = onPlates,
         tip = L["How far above the top of the nameplate the lines start. Raise it if your nameplates "
             .. "(from another addon) show more above the bar."] })
+    local styles = {}
+    for _, st in ipairs(BT.STYLES) do styles[#styles + 1] = st.key end
+    T.RowLabel(plates, L["Movement"], 12, -78)
+    refs.plateStyle = Dropdown(plates, DROP_X, -78, 150, styles, function(k) return BT:StyleName(k) end, "plateStyle",
+        function(k) BT.db.plateStyle = k end,
+        L["How lines over nameplates move. Scroll: they rise in a column above the nameplate. Pop: each one jumps "
+        .. "out just above it and fades. Fountain: thrown up and falling to the side. Horizontal: they slide "
+        .. "sideways from its middle."], onPlates)
 end
 
 local function BuildColors(p)

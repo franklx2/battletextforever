@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.67.0
+
+- **New: choose how numbers move over enemy nameplates.** With "Your hits" or "Your misses" set to Enemy nameplates, the Layout tab now has a Movement list under Enemy nameplates: Scroll (the usual rising column), Pop, Fountain (thrown up and falling to the side) or Horizontal (sliding sideways). It used to be Scroll only. (GitHub #153)
+- **New: Russian translation.** The whole options window, chat messages and on-screen words are now in Russian on a Russian game, thanks to neshrow. (GitHub #154)
+- **Layout tab: long names no longer run under the lists.** The lists now start after the longest name, so longer words in other languages fit.
+
+Thanks for the idea and the translation!
+
 ## 1.66.6
 
 - **Fire mages: Ignite is named, and Pyroblast and Fireball no longer lose their names.** Ignite's burn showed as plain Fire numbers with no name. Worse, BattleText took those hits for an unknown damage over time, so a Pyroblast or Fireball landing at the same moment was shown as a bare number, and that Pyroblast's ticks after it had no name either. A Fire crit from one of your spells now starts Ignite, and its hits 2 and 4 seconds later are shown as "Ignite". (GitHub #152)

@@ -11473,6 +11473,9 @@ step("translations: the addon's own text in the player's language")
         for english, text in pairs(found) do
             if text ~= "" then
                 assertEq(M.Codes(text), M.Codes(english), code .. ": the %s and %d codes in " .. english)
+                -- (and its line breaks: GitHub #154's file had "\\n", which shows a \n on screen)
+                assertEq(select(2, text:gsub("\n", "")), select(2, english:gsub("\n", "")), code .. ": the line breaks in " .. english)
+                assertEq(text:find("\\n", 1, true), nil, code .. ": no written-out \\n in " .. english)
             end
         end
     end
@@ -12247,6 +12250,53 @@ step("your hits and misses over the enemy's nameplate (Layout tab: Enemy namepla
     assertEq(#onPlates, 1, "moved: over the nameplate")
     assertEq(onPlates[1].text:GetText(), "Dodge", "the miss")
     clear()
+
+    -- Movement over nameplates (GitHub #153: "fountain instead of the straight-up rise")
+    BT.db.routeOutMisses, BT.db.plateX, BT.db.plateY = "outgoing", 0, 10
+    assertEq(BT:PlateStyle(), "scroll", "Scroll (the column) unless picked")
+    BT.db.plateStyle = "zigzag"
+    assertEq(BT:PlateStyle(), "scroll", "a style it doesn't know: Scroll")
+    assertEq(BT:Choices("plateStyle").fountain, true, "a saved or shared Fountain is kept")
+    BT.db.plateStyle = "fountain"
+    wound("target", 51)
+    wound("target", 52)
+    assertEq(#onPlates, 2, "Fountain: each hit its own line over the nameplate")
+    local f1, f2 = onPlates[1], onPlates[2]
+    assertEq(f1.plate, plate4, "over the mob's nameplate")
+    assertEq(f1.side ~= f2.side, true, "one thrown to each side in turn")
+    assertEq(f1.py, f2.py, "both from the nameplate itself (no column pushing them up)")
+    local spots = {}
+    for _, t in ipairs({ 0.05, 0.4, 0.4, 0.5 }) do
+        Advance(f1.duration * t)
+        spots[#spots + 1] = { f1.__pos[1], f1.__pos[2] }
+    end
+    assert(spots[2][2] > spots[1][2] + 20, "thrown up: " .. spots[1][2] .. " -> " .. spots[2][2])
+    assert(spots[4][2] < spots[2][2] - 20, "then falling: " .. spots[2][2] .. " -> " .. spots[4][2])
+    assert(math.abs(spots[4][1]) > math.abs(spots[1][1]) + 30, "and away to its side: " .. spots[1][1] .. " -> " .. spots[4][1])
+    assertEq(f1.__rel, plate4, "anchored to the nameplate all the way")
+    clear()
+    BT.db.plateStyle = "horizontal"
+    wound("target", 53)
+    local h1 = onPlates[1]
+    Advance(0.1)
+    local x1 = h1.__pos[1]
+    Advance(0.5)
+    assert(math.abs(h1.__pos[1]) > math.abs(x1) + 15, "Horizontal: slides sideways from the nameplate")
+    clear()
+    BT.db.plateStyle = "pop"
+    wound("target", 54)
+    assertEq(onPlates[1].plateStyle, "pop", "Pop: jumps out over the nameplate")
+    clear()
+    -- Scroll's column only makes room among its own lines
+    BT.db.plateStyle = "fountain"
+    wound("target", 55)
+    BT.db.plateStyle = "scroll"
+    wound("target", 56)
+    wound("target", 57)
+    assertEq(onPlates[1].py, 0, "a Fountain line isn't pushed up by Scroll's column")
+    assert(onPlates[2].py > onPlates[3].py, "the column itself still keeps apart")
+    clear()
+    BT.db.plateStyle = nil
 
     -- A game without the nameplate functions: Outgoing, and no error
     C_NamePlate = nil
@@ -13686,7 +13736,7 @@ step("Lightning Bolt's line comes ahead of its hit; another player's hit doesn't
         said, shown = bolt({ b })
         local _, named = said:gsub("cast of Lightning Bolt", "")
         assertEq(named, 1, b[1] .. " school " .. b[2] .. " between: only the bolt is named: " .. said)
-        assert(said:find("school 8 /  [%d.]+    target %(hidden amount%): cast of Lightning Bolt"),
+        assert(said:find("school 8 /%s+[%d.]+    target %(hidden amount%): cast of Lightning Bolt"),
             b[1] .. " school " .. b[2] .. " between: the name is the bolt's Nature hit's: " .. said)
         local _, dropped = said:gsub("no line of yours with it", "")
         assertEq(dropped, 1, b[1] .. " school " .. b[2] .. " between: the other hit is dropped: " .. said)
@@ -13704,7 +13754,7 @@ step("Lightning Bolt's line comes ahead of its hit; another player's hit doesn't
     -- alone, a Shadow hit between still takes the line, as before (gear of yours: nobody else is on your mob)
     STATE.group = false
     said = bolt({ { "WOUND", 32 } })
-    assert(said:find("school 32 /  [%d.]+    target %(hidden amount%): shown"), "alone, the Shadow hit is shown as before: " .. said)
+    assert(said:find("school 32 /%s+[%d.]+    target %(hidden amount%): shown"), "alone, the Shadow hit is shown as before: " .. said)
     STATE.class, STATE.group = nil, false
     STATE.who = {}
     clear()

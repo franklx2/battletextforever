@@ -61,7 +61,7 @@ The options have the same look as TauntMaster Forever, ToppedOff Forever and Out
 | **Healing** | Heals you get, heals you do, show overhealing, icons, names, show who you healed, hide heals below a number, line order; Appearance: size, opacity, movement and scroll upward |
 | **Notifications** | Show: combat, killing blows, experience, reputation, honor, loot, money, skill ups, seals, buffs, ability alerts, combo points, dispels, fight summary, cooldowns ready, interrupts, stealthed (Style: its font, size, color or class color), icons. Appearance: size, opacity, movement and scroll upward |
 | **Sounds** | Sound volume, and every sound with its switch and its own pick of sound: crit, killing blow, low health, low mana |
-| **Layout** | Which area each kind of text shows in: your hits, your misses, heals you do, damage you take, attacks you avoid, heals you get, power gains, notifications. Your hits and misses can also go over the enemy's nameplate, with left/right and up/down sliders |
+| **Layout** | Which area each kind of text shows in: your hits, your misses, heals you do, damage you take, attacks you avoid, heals you get, power gains, notifications. Your hits and misses can also go over the enemy's nameplate, with left/right and up/down sliders and their own movement (Scroll, Pop, Fountain or Horizontal) |
 | **Spells** | Type a spell's name to put it on your list, then hide it or give it its own color or icon (click its icon to pick another from a grid) |
 | **Colors** | The color of your hits, spells, misses, damage you take, avoids, power gains, heals, notifications, combat and killing blows, experience, loot, seals, buffs, ability alerts, combo points, dispels, low health and low mana; reset colors (the crit colors too); Your pet: show pet name, pet in its own color |
 
@@ -142,7 +142,7 @@ Found a bug or have an idea? Please [submit it on GitHub](https://github.com/sev
 
 ## Translations
 
-BattleText shows its options, chat messages and on-screen words in your game's language when a translation is in (spell and item names always are, since they come from the game). Anything not translated yet shows in English. Korean (thanks to Jaemok), Simplified Chinese (thanks to Sanchez_3000), German (thanks to ogogo1) and Spanish (thanks to Javat00) are in. To help with your language, fill in its file in the addon's `Locales` folder (`deDE.lua` German, `frFR.lua` French, `esES.lua`/`esMX.lua` Spanish, `itIT.lua` Italian, `ptBR.lua` Portuguese, `ruRU.lua` Russian, `koKR.lua` Korean, `zhCN.lua`/`zhTW.lua` Chinese). Each line is the English text, then yours after the `=`. Send it on CurseForge or GitHub.
+BattleText shows its options, chat messages and on-screen words in your game's language when a translation is in (spell and item names always are, since they come from the game). Anything not translated yet shows in English. Korean (thanks to Jaemok), Simplified Chinese (thanks to Sanchez_3000), German (thanks to ogogo1), Spanish (thanks to Javat00) and Russian (thanks to neshrow) are in. To help with your language, fill in its file in the addon's `Locales` folder (`deDE.lua` German, `frFR.lua` French, `esES.lua`/`esMX.lua` Spanish, `itIT.lua` Italian, `ptBR.lua` Portuguese, `ruRU.lua` Russian, `koKR.lua` Korean, `zhCN.lua`/`zhTW.lua` Chinese). Each line is the English text, then yours after the `=`. Send it on CurseForge or GitHub.
 
 ## Support the addon
 

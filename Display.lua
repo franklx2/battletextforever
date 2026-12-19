@@ -493,10 +493,21 @@ end
 -- More than PLATE_MOST at once: the highest goes, so the column never towers over the screen.
 local PLATE_DRIFT = 30   -- (px a line over a nameplate rises in its time on screen)
 local PLATE_MOST = 6
+local PLATE_THROW, PLATE_ARC, PLATE_SLIDE = 70, 150, 90   -- (px: Fountain's sideways and upward throw, Horizontal's slide)
+
+-- How lines over nameplates move: one of BT.STYLES (Layout tab, "Enemy nameplates")
+function BT:PlateStyle()
+    local style = self.db.plateStyle
+    for _, s in ipairs(self.STYLES) do
+        if s.key == style then return style end
+    end
+    return "scroll"
+end
+
 function BT:PlateRoom(a, plate, size, now)
     local column = {}
     for _, other in ipairs(a.active) do
-        if other.plate == plate and now - other.start < other.duration then
+        if other.plate == plate and other.plateStyle == "scroll" and now - other.start < other.duration then
             other.atY = other.py + PLATE_DRIFT * math.max(0, now - other.start) / other.duration
             column[#column + 1] = other
         end
@@ -786,7 +797,7 @@ function BT:Emit(areaKey, text, color, opts)
     o.text:SetTextColor(color[1], color[2], color[3])
     o.size = size
     o.sticky = not plate and opts.crit and self.db.sticky or false
-    o.key, o.style, o.plate = nil, nil, plate
+    o.key, o.style, o.plate, o.plateStyle = nil, nil, plate, nil
     -- Scrolling lines grow away from the middle of the screen. A crit that holds
     -- grows the other way, so it never sits on top of them.
     local justify = plate and "CENTER" or self:AreaJustify(a)
@@ -815,11 +826,27 @@ function BT:Emit(areaKey, text, color, opts)
     end
 
     if plate then
-        -- Jumps out just above the nameplate, drifts up and fades: one column, the newest at the
-        -- bottom, pushing the ones before it up so none lands on another
-        o.style = "plate"
-        o.px, o.py = 0, self:PlateRoom(a, plate, size, now)
+        -- Over a nameplate, by its Movement (Layout tab, GitHub #153). Scroll: jumps out just above
+        -- the nameplate, drifts up and fades: one column, the newest at the bottom, pushing the ones
+        -- before it up so none lands on another. Fountain: thrown up from the nameplate, falling
+        -- away to one side, the next to the other. Pop: jumps out somewhere just above it and
+        -- fades. Horizontal: slides sideways from its middle, in a few rows.
+        local style = self:PlateStyle()
+        local count = (a.styleCount or 0) + 1
+        a.styleCount = count
+        o.style, o.plateStyle, o.side = "plate", style, count % 2 == 0 and 1 or -1
+        o.px, o.py = 0, 0
         o.start, o.duration = now, math.max(1.2, self:ScrollTime(a) * 0.6)
+        if style == "scroll" then
+            o.py = self:PlateRoom(a, plate, size, now)
+        elseif style == "fountain" then
+            o.spread = 0.6 + math.random() * 0.6
+            o.duration = math.max(1.5, self:ScrollTime(a) * 0.8)
+        elseif style == "pop" then
+            o.px, o.py = (math.random() - 0.5) * 120, math.random() * 40
+        else
+            o.py = (count % 3) * (size + 4)
+        end
     elseif o.sticky then
         o.start, o.duration = now, 1.7
         -- The lowest free place among the crits still holding
@@ -1025,9 +1052,22 @@ function BT:Animate(now)
                 local p = t / o.duration
                 local x, y, alpha, scale = 0, 0, 1, 1
                 if o.plate then
-                    if t < 0.12 then scale = 1 + 0.5 * (1 - t / 0.12) end
-                    x, y = o.px + (self.db.plateX or 0), o.py + (self.db.plateY or 0) + PLATE_DRIFT * p
-                    if p > 0.6 then alpha = (1 - p) / 0.4 end
+                    local ps = o.plateStyle
+                    if ps == "fountain" then
+                        -- Thrown up from the nameplate, falling away to its side (below where it started)
+                        x = o.px + o.side * PLATE_THROW * o.spread * p
+                        y = o.py + PLATE_ARC * (1.6 * p - 2 * p * p)
+                        if p < 0.06 then alpha = p / 0.06 elseif p > 0.7 then alpha = (1 - p) / 0.3 end
+                    elseif ps == "horizontal" then
+                        x, y = o.px + o.side * PLATE_SLIDE * p, o.py
+                        if p < 0.08 then alpha = p / 0.08 elseif p > 0.75 then alpha = (1 - p) / 0.25 end
+                    else
+                        -- (Scroll and Pop: jump out, drift up a little and fade)
+                        if t < 0.12 then scale = 1 + 0.5 * (1 - t / 0.12) end
+                        x, y = o.px, o.py + (ps == "pop" and 20 or PLATE_DRIFT) * p
+                        if p > 0.6 then alpha = (1 - p) / 0.4 end
+                    end
+                    x, y = x + (self.db.plateX or 0), y + (self.db.plateY or 0)
                 elseif o.sticky then
                     x, y = self:HeldSpot(a, o, h)
                     if t < 0.15 then scale = 1 + 0.7 * (1 - t / 0.15) end
