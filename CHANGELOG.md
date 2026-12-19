@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.66.6
+
+- **Mages: Arcane Missiles no longer names other players' hits.** In a group, another player's Frost crit that landed just as you started Arcane Missiles showed as "Arcane Missiles". Channeled and area spells (Arcane Missiles, Mind Flay, Blizzard, Searing Totem and the like) now only name hits of their own school as you cast them. (GitHub #152)
+
+Thanks for sharing your data!
+
 ## 1.66.5
 
 - **Druids: Faerie Fire, Feral Charge (Cat) and weapon stuns no longer name other hits.** A Shadow or white hit that landed as you cast Faerie Fire showed as "Faerie Fire", a party member's heal as "Feral Charge (Cat)", and a hit on another mob as "Stun". None of these spells do damage, so they now never name a hit. (GitHub #148)

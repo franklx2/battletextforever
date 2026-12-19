@@ -3038,8 +3038,11 @@ function BT:ResolveFrame(seq, first, last)
     -- A spell that flies: its school is known, and a miss is its own only if a spell's
     local castFlight = cast and (self.flights[cast.name or ""] or self.thrownItems[cast.name or ""]
         or self:RangedSpell(cast.id))
+    -- (a channel or area spell's school too: #152, a fire mage in a group, another player's Frost crit
+    -- in Arcane Missiles' cast frame was named Arcane Missiles)
     local function schoolOf(c)
         local f = self.flights[c.name or ""] or self.thrownItems[c.name or ""] or self:RangedSpell(c.id)
+            or self.areaSpells[c.name or ""]
         return (f and f.school) or (self.spellSchool and self.spellSchool[c.id])
     end
     local function flightMiss(h)

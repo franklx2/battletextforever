@@ -13746,6 +13746,20 @@ step("other players' white hits don't take your lines when you aren't swinging; 
     fire("UNIT_SPELLCAST_SUCCEEDED", "player", "Cast-140c", 5143)
     fire("UNIT_COMBAT", "target", "WOUND", "", 70, 64)
     assert(table.concat(lines("outgoing"), " / "):find("Arcane Missiles", 1, true), "Arcane Missiles still names its hit")
+    -- #152 (fire mage, in a group): another player's Frost crit in Arcane Missiles' cast frame was
+    -- named Arcane Missiles. A channel's hits are of its own school (Arcane), with a line or without
+    for _, withLine in ipairs({ false, true }) do
+        clear()
+        BT.recorded = {}
+        Advance(3)
+        if withLine then hidden(1406) end
+        fire("UNIT_SPELLCAST_SUCCEEDED", "player", "Cast-152-" .. tostring(withLine), 5143)
+        fire("UNIT_COMBAT", "target", "WOUND", "CRITICAL", 52, 16)
+        BT:FlushHits(true)
+        said = table.concat(BT.recorded, " / ")
+        assert(said:find("target 52:", 1, true), "(the hit was worked out: " .. said .. ")")
+        assert(not said:find("cast of Arcane Missiles", 1, true), "Arcane Missiles names no Frost hit: " .. said)
+    end
     -- #148 (druid, in a group): Shadow and physical hits named Faerie Fire, a party heal Feral Charge
     -- (Cat), a Shadow hit Stun; #150/#151 (warriors): Rend ticks, with their lines, named Reckless Swings
     STATE.spellNames[770], STATE.spellNames[414924] = "Faerie Fire", "Feral Charge (Cat)"
