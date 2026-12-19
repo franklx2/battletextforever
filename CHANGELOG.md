@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.68.0
+
+- **New: rage and energy from your spells.** With "Power gains" on (Incoming tab), the rage or energy a spell gives you now shows with its name, like "+10 Rage Bloodrage". The game doesn't tell addons about power gains, so BattleText reads your rage and energy bar and gives a rise right after Bloodrage, Charge, Thistle Tea or Shifting Power to that spell. (GitHub #156)
+- **New: "All rage and energy gains" switch** (Incoming tab, beside Damage schools). Turn it on to see every rise of your rage and energy, also from hits and energy ticking back, with no name. Off by default.
+- If the game hides your bar from addons, nothing shows. Mana gains are unchanged.
+
+Thanks for the report!
+
 ## 1.67.0
 
 - **New: choose how numbers move over enemy nameplates.** With "Your hits" or "Your misses" set to Enemy nameplates, the Layout tab now has a Movement list under Enemy nameplates: Scroll (the usual rising column), Pop, Fountain (thrown up and falling to the side) or Horizontal (sliding sideways). It used to be Scroll only. (GitHub #153)

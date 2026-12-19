@@ -102,6 +102,8 @@ L["Low mana!"] = "Мало маны!"
 L["%s over"] = "Избыток исцеления: %s"
 L["Unnamed heal"] = "Неизвестное исцеление"
 L["Thrill of Adventure"] = "Трепет приключений"
+L["Rage"] = ""
+L["Energy"] = ""
 
 -- Alerts.lua
 L["%s ready"] = "%s готово"
@@ -337,6 +339,8 @@ L["A grey \"(blocked)\" after a hit you partly blocked with your shield. The gam
 L["what hits you or what you avoid (only when the game says which spell)"] = "что попадает по вам или чего вы избегаете (только если игра сообщает название заклинания)"
 L["Damage schools"] = "Школы урона"
 L["A magic hit on you in its school's color, with the school's name after the number (\"-120 Shadow\" in purple), so you know when to use a Shadow Ward or a resistance potion. Physical hits stay in the damage color."] = "Магический урон по вам отображается цветом своей школы, а после числа указывается её название (например, «-120 Тьма» фиолетовым цветом). Так вы поймёте, когда использовать защиту от тёмной магии или зелье сопротивления. Физический урон сохраняет обычный цвет урона."
+L["All rage and energy gains"] = ""
+L["Every rise of your rage and energy, also from hits and energy ticking back. Without this, only the rage or energy a spell gives you shows, with its name (\"+10 Rage Bloodrage\")."] = ""
 L["Warnings"] = "Предупреждения"
 L["Pick its sound on the Sounds tab."] = "Выберите звук на вкладке «Звуки»."
 L["Low health goes by the game's red screen edges, at 35% health."] = "Предупреждение о низком здоровье использует красные края экрана игры и срабатывает при 35% здоровья."

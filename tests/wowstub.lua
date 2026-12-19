@@ -393,6 +393,11 @@ function UnitPower(unit, kind)
     if unit ~= "player" then return 0 end
     if kind == 4 then return STATE.comboHidden and Secret(STATE.combo) or STATE.combo end
     if kind == 0 then return STATE.manaHidden and Secret(STATE.mana) or STATE.mana end
+    -- Rage (1) is STATE.rage, energy (3) STATE.energy (50 if unset); STATE.powerHidden hides both
+    if kind == 1 or kind == 3 then
+        local n = (kind == 1 and STATE.rage or STATE.energy) or 50
+        return STATE.powerHidden and Secret(n) or n
+    end
     return 50
 end
 function UnitPowerMax(unit, kind)

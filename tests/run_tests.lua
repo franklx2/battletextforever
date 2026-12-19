@@ -6515,7 +6515,7 @@ for _, f in ipairs(ALL_FRAMES) do
         end
     end
 end
-assertEq(switches, 76, "the switches are there (Ask me to share data, 1.65.0; Show Windfury hits separately, GitHub #89; Low health and Low mana on both Incoming and Sounds, 1.58.0; Show pet name and Pet in its own color, 1.59.0; Show hit notes, GitHub #82)")
+assertEq(switches, 77, "the switches are there (All rage and energy gains, GitHub #156; Ask me to share data, 1.65.0; Show Windfury hits separately, GitHub #89; Low health and Low mana on both Incoming and Sounds, 1.58.0; Show pet name and Pet in its own color, 1.59.0; Show hit notes, GitHub #82)")
 do   -- The two copies of a switch show the same setting
     local copies = {}
     for _, f in ipairs(ALL_FRAMES) do
@@ -13873,6 +13873,119 @@ step("other players' white hits don't take your lines when you aren't swinging; 
     BT.db.debug, BT.recorded = false, nil
     STATE.class, STATE.group = nil, false
     STATE.who = {}
+    clear()
+end)()
+
+---------------------------------------------------------------------------
+step("Rage and energy from your bar: Bloodrage named, other gains only with All rage and energy gains (GitHub #156)")
+;(function()
+    -- The game sends no power event: the bar is read (UNIT_POWER_UPDATE / UNIT_POWER_FREQUENT "RAGE")
+    local function rage(n, freq) STATE.rage = n fire(freq and "UNIT_POWER_FREQUENT" or "UNIT_POWER_UPDATE", "player", "RAGE") end
+    local function cast(id) fire("UNIT_SPELLCAST_SUCCEEDED", "player", "Cast-br-" .. id, id) end
+    STATE.spellNames[2687], STATE.spellNames[100], STATE.spellNames[78] = "Bloodrage", "Charge", "Heroic Strike"
+    local powerWas, allWas = BT.db.inPower, BT.db.inPowerAll
+    BT.db.inPower, BT.db.inPowerAll = true, false
+    BT.powerSpells = nil
+    rage(5)
+    clear()
+    Advance(1)
+    cast(2687)
+    rage(15)
+    Advance(0.5)
+    assertEq(table.concat(lines("incoming"), " / "), "+10 Rage Bloodrage", "Bloodrage's rage, named")
+    clear()
+    -- the same rise twice (UNIT_POWER_FREQUENT and UNIT_POWER_UPDATE) shows once
+    rage(15, true)
+    Advance(0.5)
+    assertEq(#lines("incoming"), 0, "the same bar seen again shows nothing")
+    -- the rage can come in just before the cast's event
+    Advance(5)
+    rage(25)
+    cast(2687)
+    Advance(0.5)
+    assertEq(table.concat(lines("incoming"), " / "), "+10 Rage Bloodrage", "the rise just before the cast")
+    clear()
+    -- a rise long after it (its rage over time, a hit) is not its, and without the switch shows nothing
+    Advance(1.5)
+    rage(26)
+    Advance(0.5)
+    assertEq(#lines("incoming"), 0, "a later rise is not Bloodrage's and the switch is off")
+    -- a spell that gives no rage names nothing
+    Advance(5)
+    cast(78)
+    rage(30)
+    Advance(0.5)
+    assertEq(#lines("incoming"), 0, "Heroic Strike gives no rage")
+    -- rage going down shows nothing
+    Advance(5)
+    cast(2687)
+    rage(20)
+    Advance(0.5)
+    assertEq(#lines("incoming"), 0, "a drop is no gain")
+    rage(30)
+    Advance(0.5)
+    assertEq(table.concat(lines("incoming"), " / "), "+10 Rage Bloodrage", "the first rise after it, even after a drop")
+    clear()
+    -- All rage and energy gains: every other rise shows, unnamed, once
+    BT.db.inPowerAll = true
+    Advance(5)
+    rage(37)
+    Advance(0.5)
+    assertEq(table.concat(lines("incoming"), " / "), "+7 Rage", "any rise with the switch on")
+    clear()
+    -- ...but a rise a cast claims right after shows only named
+    Advance(5)
+    rage(47)
+    cast(2687)
+    Advance(0.5)
+    assertEq(table.concat(lines("incoming"), " / "), "+10 Rage Bloodrage", "claimed by the cast, not shown twice")
+    clear()
+    -- energy too (Charge's rage is a rage spell; energy here from the switch)
+    STATE.energy = 40
+    fire("UNIT_POWER_UPDATE", "player", "ENERGY")
+    Advance(1)
+    STATE.energy = 60
+    fire("UNIT_POWER_UPDATE", "player", "ENERGY")
+    Advance(0.5)
+    assertEq(table.concat(lines("incoming"), " / "), "+20 Energy", "energy with the switch on")
+    clear()
+    -- Power gains off: nothing at all
+    BT.db.inPower = false
+    Advance(5)
+    cast(2687)
+    rage(57)
+    Advance(0.5)
+    assertEq(#lines("incoming"), 0, "Power gains off")
+    BT.db.inPower = true
+    -- hidden bar: nothing, and no error
+    STATE.powerHidden = true
+    Advance(5)
+    cast(2687)
+    rage(67)
+    Advance(0.5)
+    assertEq(#lines("incoming"), 0, "a hidden bar shows nothing")
+    STATE.powerHidden = nil
+    rage(67)
+    -- a spell rule that hides Bloodrage hides its gain
+    BT.db.inPowerAll = false
+    local rule = { name = "Bloodrage", hide = true }
+    table.insert(BT.db.spellRules, rule)
+    BT.rulesByName = nil
+    Advance(5)
+    cast(2687)
+    rage(77)
+    Advance(0.5)
+    assertEq(#lines("incoming"), 0, "hidden on the Spells tab")
+    for i, r in ipairs(BT.db.spellRules) do if r == rule then table.remove(BT.db.spellRules, i) break end end
+    BT.rulesByName = nil
+    -- by the game's own name in another language
+    STATE.locale, STATE.spellNames[2687] = "deDE", "Blutrausch"
+    BT.powerSpells = nil
+    assert(BT:PowerSpell("Blutrausch"), "Bloodrage by its German name")
+    STATE.locale, STATE.spellNames[2687] = "enUS", "Bloodrage"
+    BT.powerSpells = nil
+    BT.db.inPower, BT.db.inPowerAll = powerWas, allWas
+    STATE.rage, STATE.energy = nil, nil
     clear()
 end)()
 

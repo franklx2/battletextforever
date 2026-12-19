@@ -183,6 +183,13 @@ local HEAL_ONLY_SPELLS = {
     -- (#141: a pet's white hit named First Aid, a bandage)
     { 746, "First Aid" },
 }
+-- Casts that give you rage or energy at once (GitHub #156: "no Rage gain shown for Bloodrage"). The game
+-- sends no power event for them (no UNIT_COMBAT ENERGIZE in any share, 7 Bloodrage casts among them), so
+-- the rise of your bar just after the cast is theirs (PowerSpellCast, OnPowerBar). Shifting Power's
+-- energy is in the author's combat log file (SPELL_ENERGIZE). { first rank's ID, English name }
+local POWER_SPELLS = {
+    { 2687, "Bloodrage" }, { 100, "Charge" }, { 7676, "Thistle Tea" }, { 1322605, "Shifting Power" },
+}
 -- Casts that never heal: a heal in their frame is someone else's (#104: a party member's group
 -- heal on three of the party named Sunder Armor)
 local HARM_ONLY_SPELLS = {
@@ -405,6 +412,7 @@ function BT:RemakeSpellLists()
     if not self.listsMissing or self.listsRemade then return end
     self.listsRemade, self.listsMissing = true, nil
     self.periodic, self.seals, self.castCanDo, self.healsYouToo, self.procSpells = nil, nil, nil, nil, nil
+    self.powerSpells = nil
     self:SpellLists()
     self:SealLists()
 end
@@ -736,6 +744,22 @@ function BT:HealsYouToo(name)
         end
     end
     return self.healsYouToo[name] == true
+end
+
+-- Whether a cast gives you rage or energy at once (POWER_SPELLS), by its name (English, and the game's
+-- language)
+function BT:PowerSpell(name)
+    if not name then return false end
+    if not self.powerSpells then
+        local english = IsEnglish()
+        self.powerSpells = {}
+        for _, e in ipairs(POWER_SPELLS) do
+            self.powerSpells[e[2]] = true
+            local own = SpellName(e[1])
+            if own and not english then self.powerSpells[own] = true end
+        end
+    end
+    return self.powerSpells[name] == true
 end
 
 -- A cast the game made for you as a hit of yours landed (PROC_SPELLS), by its name (English, and the

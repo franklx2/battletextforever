@@ -102,6 +102,8 @@ L["Low mana!"] = "法力过低！"
 L["%s over"] = "%s 过量"
 L["Unnamed heal"] = "未命名治疗"
 L["Thrill of Adventure"] = ""
+L["Rage"] = ""
+L["Energy"] = ""
 
 -- Alerts.lua
 L["%s ready"] = "%s 已就绪"
@@ -337,6 +339,8 @@ L["A grey \"(blocked)\" after a hit you partly blocked with your shield. The gam
 L["what hits you or what you avoid (only when the game says which spell)"] = "你受到的攻击或你躲开的攻击（仅在游戏说明是哪个法术时）"
 L["Damage schools"] = "伤害学派"
 L["A magic hit on you in its school's color, with the school's name after the number (\"-120 Shadow\" in purple), so you know when to use a Shadow Ward or a resistance potion. Physical hits stay in the damage color."] = "你受到的魔法伤害以其学派的颜色显示，并在数字后标出学派名称（紫色的“-120 暗影”），方便你判断何时使用防护暗影结界或抗性药水。物理伤害保持伤害颜色。"
+L["All rage and energy gains"] = ""
+L["Every rise of your rage and energy, also from hits and energy ticking back. Without this, only the rage or energy a spell gives you shows, with its name (\"+10 Rage Bloodrage\")."] = ""
 L["Warnings"] = "警告"
 L["Pick its sound on the Sounds tab."] = ""
 L["Low health goes by the game's red screen edges, at 35% health."] = "血量过低依据游戏的红屏边缘提示，阈值为 35% 血量。"

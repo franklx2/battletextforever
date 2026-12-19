@@ -976,13 +976,17 @@ events:SetScript("OnEvent", function(_, event, a1, a2, a3, a4, a5)
     elseif event == "SPELL_ACTIVATION_OVERLAY_SHOW" or event == "SPELL_ACTIVATION_OVERLAY_GLOW_SHOW" then
         BT:OnSpellOverlay(a1, event == "SPELL_ACTIVATION_OVERLAY_GLOW_SHOW")
     elseif event == "UNIT_POWER_FREQUENT" then
-        if Str(a2) == "MANA" then BT:OnMana() end
+        local kind = Str(a2)
+        if kind == "MANA" then BT:OnMana()
+        elseif kind == "RAGE" or kind == "ENERGY" then BT:OnPowerBar(kind) end
     elseif event == "UNIT_POWER_UPDATE" then
         local kind = Str(a2)
         if kind == "COMBO_POINTS" then BT:OnComboPoints()
         elseif kind == "MANA" then
             BT:OnMana()
             BT:CheckLowMana()
+        elseif kind == "RAGE" or kind == "ENERGY" then
+            BT:OnPowerBar(kind)
         end
     elseif event == "PLAYER_REGEN_DISABLED" then
         BT:RemakeSpellLists()

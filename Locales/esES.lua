@@ -102,6 +102,8 @@ L["Low mana!"] = "¡Maná bajo!"
 L["%s over"] = "%s de exceso"
 L["Unnamed heal"] = "Sanación sin nombre"
 L["Thrill of Adventure"] = "Emoción de la aventura"
+L["Rage"] = ""
+L["Energy"] = ""
 
 -- Alerts.lua
 L["%s ready"] = "%s disponible"
@@ -337,6 +339,8 @@ L["A grey \"(blocked)\" after a hit you partly blocked with your shield. The gam
 L["what hits you or what you avoid (only when the game says which spell)"] = "los ataques que recibes o evitas (solo cuando el juego identifica el hechizo)"
 L["Damage schools"] = "Escuelas de daño"
 L["A magic hit on you in its school's color, with the school's name after the number (\"-120 Shadow\" in purple), so you know when to use a Shadow Ward or a resistance potion. Physical hits stay in the damage color."] = "Los golpes mágicos que recibes se muestran con el color de su escuela y el nombre de esta tras la cantidad (\"-120 Sombras\" en morado), para que sepas cuándo usar Resguardo contra las Sombras o una poción de resistencia. Los golpes físicos conservan el color del daño."
+L["All rage and energy gains"] = ""
+L["Every rise of your rage and energy, also from hits and energy ticking back. Without this, only the rage or energy a spell gives you shows, with its name (\"+10 Rage Bloodrage\")."] = ""
 L["Warnings"] = "Avisos"
 L["Pick its sound on the Sounds tab."] = ""
 L["Low health goes by the game's red screen edges, at 35% health."] = "El aviso de salud baja se basa en los bordes rojos de la pantalla del juego, que aparecen al 35% de salud."

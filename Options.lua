@@ -599,6 +599,10 @@ local function BuildIncoming(p, refs)
         L["A magic hit on you in its school's color, with the school's name after the number (\"-120 Shadow\" in "
         .. "purple), so you know when to use a Shadow Ward or a resistance potion. Physical hits stay in the "
         .. "damage color."], function() return BT.db.inDamage end)
+    Setting(card, L["All rage and energy gains"], COL2, -108, "inPowerAll",
+        L["Every rise of your rage and energy, also from hits and energy ticking back. Without this, only the rage "
+        .. "or energy a spell gives you shows, with its name (\"+10 Rage Bloodrage\")."],
+        function() return BT.db.inPower end)
     local warn = Card(p, L["Warnings"], 0, -152, PAGE_W, 106)
     Setting(warn, L["Low health"], 12, -32, "warnHealth", LOW_HEALTH_TIP .. " " .. L["Pick its sound on the Sounds tab."])
     Setting(warn, L["Low mana"], COL2, -32, "warnMana", LOW_MANA_TIP .. " " .. L["Pick its sound on the Sounds tab."])

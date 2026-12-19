@@ -102,6 +102,8 @@ L["Low mana!"] = ""
 L["%s over"] = ""
 L["Unnamed heal"] = ""
 L["Thrill of Adventure"] = ""
+L["Rage"] = ""
+L["Energy"] = ""
 
 -- Alerts.lua
 L["%s ready"] = ""
@@ -337,6 +339,8 @@ L["A grey \"(blocked)\" after a hit you partly blocked with your shield. The gam
 L["what hits you or what you avoid (only when the game says which spell)"] = ""
 L["Damage schools"] = ""
 L["A magic hit on you in its school's color, with the school's name after the number (\"-120 Shadow\" in purple), so you know when to use a Shadow Ward or a resistance potion. Physical hits stay in the damage color."] = ""
+L["All rage and energy gains"] = ""
+L["Every rise of your rage and energy, also from hits and energy ticking back. Without this, only the rage or energy a spell gives you shows, with its name (\"+10 Rage Bloodrage\")."] = ""
 L["Warnings"] = ""
 L["Pick its sound on the Sounds tab."] = ""
 L["Low health goes by the game's red screen edges, at 35% health."] = ""

@@ -1283,6 +1283,84 @@ function BT:ShieldSpecBlock(at)
     end)
 end
 
+-- Rage and energy you gain, read from your bar (GitHub #156: "no Rage gain shown for Bloodrage"; the
+-- player saw it in MSBT, which does the same). The game sends no power event to addons, but your rage
+-- and energy bars can be read (UnitPower is only hidden when the game restricts it: then nothing shows).
+-- A rise from POWER_BEFORE before a POWER_SPELLS cast to POWER_AFTER after it is the cast's, shown
+-- named ("+10 Rage Bloodrage"); with "All rage and energy gains" (db.inPowerAll) every other rise shows
+-- too, POWER_BEFORE late (a cast just after it may claim it). Mana stays with the game's own text,
+-- Life Tap and Shield Specialization.
+local POWER_BAR = { RAGE = { "Rage", 1 }, ENERGY = { "Energy", 3 } }
+local POWER_BEFORE, POWER_AFTER = 0.3, 1.0
+
+local function BarNow(kind)
+    local bar = POWER_BAR[kind]
+    local pt = Enum and Enum.PowerType and Enum.PowerType[bar[1]] or bar[2]
+    local ok, n = pcall(UnitPower, "player", pt)
+    return ok and Num(n) or nil
+end
+
+function BT:ShowPowerGain(gain, kind, cast)
+    if not self.db.inPower or self:LogCovers("power") then return end
+    local after = ""
+    if cast then
+        local rule = cast.name and self:SpellRule(cast.name)
+        if rule and rule.hide then return end
+        after = SpellAfter(self:SpellParts("in", self:IconText(cast.id or cast.name), cast.name))
+    end
+    local word = Str(_G[kind])
+    if not word or word == "" then word = kind == "RAGE" and L["Rage"] or L["Energy"] end
+    self:Emit(self:Area("InPower"), "+" .. Commas(gain) .. " " .. word .. after, self.TEXT_COLORS.power)
+end
+
+function BT:OnPowerBar(kind)
+    if not POWER_BAR[kind] then return end
+    local n = BarNow(kind)
+    self.barSeen = self.barSeen or {}
+    local was = self.barSeen[kind]
+    self.barSeen[kind] = n
+    local at = GetTime()
+    local cast = self.powerCast
+    local near = cast and not cast.done and at - cast.at <= POWER_AFTER
+    if near and self.db.debug and n ~= was then
+        self:Record("POWER " .. kind .. " " .. tostring(was or "?") .. " -> " .. (n and tostring(n) or "hidden"))
+    end
+    if not n or not was or n <= was then return end
+    local gain = n - was
+    if near then
+        cast.done = true
+        return self:ShowPowerGain(gain, kind, cast)
+    end
+    local rise = { at = at, amount = gain, kind = kind }
+    self.barRise = rise
+    if self.db.inPowerAll and C_Timer and C_Timer.After then
+        C_Timer.After(POWER_BEFORE, function()
+            if not rise.taken then BT:ShowPowerGain(rise.amount, rise.kind) end
+        end)
+    end
+end
+
+-- A POWER_SPELLS cast of yours: its rage or energy is the bar's next rise (or one just before it)
+function BT:PowerSpellCast(id, name)
+    local at = GetTime()
+    local cast = { id = id, name = name, at = at }
+    self.powerCast = cast
+    if self.db.debug then
+        local parts = {}
+        for kind in pairs(POWER_BAR) do
+            local n = BarNow(kind)
+            parts[#parts + 1] = kind .. " " .. (n and tostring(n) or "hidden")
+        end
+        table.sort(parts)
+        self:Record("POWER CAST " .. tostring(Str(name)) .. ": " .. table.concat(parts, ", "))
+    end
+    local rise = self.barRise
+    if rise and not rise.taken and at - rise.at <= POWER_BEFORE then
+        rise.taken, cast.done = true, true
+        self:ShowPowerGain(rise.amount, rise.kind, cast)
+    end
+end
+
 function BT:OnUnitCombat(unit, action, flag, amount, school)
     unit = Str(unit)
     if not unit then return end

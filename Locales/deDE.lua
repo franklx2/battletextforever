@@ -102,6 +102,8 @@ L["Low mana!"] = "Wenig Mana!"
 L["%s over"] = "%s Überheilung"
 L["Unnamed heal"] = "Unbenannte Heilung"
 L["Thrill of Adventure"] = "Abenteuerlust"
+L["Rage"] = ""
+L["Energy"] = ""
 
 -- Alerts.lua
 L["%s ready"] = "%s bereit"
@@ -337,6 +339,8 @@ L["A grey \"(blocked)\" after a hit you partly blocked with your shield. The gam
 L["what hits you or what you avoid (only when the game says which spell)"] = "Treffern gegen dich und vermiedenen Angriffen (nur wenn das Spiel den Zauber nennt)"
 L["Damage schools"] = "Schadensarten"
 L["A magic hit on you in its school's color, with the school's name after the number (\"-120 Shadow\" in purple), so you know when to use a Shadow Ward or a resistance potion. Physical hits stay in the damage color."] = "Zeigt magische Treffer gegen dich in der Farbe ihrer Schadensart und mit deren Namen hinter der Zahl an („-120 Schatten“ in Lila), damit du weißt, wann ein Schattenschutz oder Widerstandstrank sinnvoll ist. Körperliche Treffer behalten die normale Schadensfarbe."
+L["All rage and energy gains"] = ""
+L["Every rise of your rage and energy, also from hits and energy ticking back. Without this, only the rage or energy a spell gives you shows, with its name (\"+10 Rage Bloodrage\")."] = ""
 L["Warnings"] = "Warnungen"
 L["Pick its sound on the Sounds tab."] = "Den Sound wählst du auf dem Reiter „Sounds“."
 L["Low health goes by the game's red screen edges, at 35% health."] = "„Wenig Gesundheit“ orientiert sich an den roten Bildschirmrändern des Spiels (bei 35 % Gesundheit)."

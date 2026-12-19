@@ -102,6 +102,8 @@ L["Low mana!"] = "마나 부족!"
 L["%s over"] = "%s 초과"
 L["Unnamed heal"] = "이름 없는 치유"
 L["Thrill of Adventure"] = "모험의 전율"
+L["Rage"] = ""
+L["Energy"] = ""
 
 -- Alerts.lua
 L["%s ready"] = "%s 준비 완료"
@@ -337,6 +339,8 @@ L["A grey \"(blocked)\" after a hit you partly blocked with your shield. The gam
 L["what hits you or what you avoid (only when the game says which spell)"] = "내가 받은 공격 또는 피한 공격의 기술 이름(게임이 알려 주는 경우에만)"
 L["Damage schools"] = "피해 계열"
 L["A magic hit on you in its school's color, with the school's name after the number (\"-120 Shadow\" in purple), so you know when to use a Shadow Ward or a resistance potion. Physical hits stay in the damage color."] = "받는 마법 피해를 해당 계열의 색상으로 표시하고, 수치 뒤에 계열 이름을 붙입니다(예: 보라색 \"-120 암흑\"). 암흑계 수호나 저항 물약을 사용할 시점을 판단하는 데 도움이 됩니다. 물리 피해는 기존 피해 색상을 유지합니다."
+L["All rage and energy gains"] = ""
+L["Every rise of your rage and energy, also from hits and energy ticking back. Without this, only the rage or energy a spell gives you shows, with its name (\"+10 Rage Bloodrage\")."] = ""
 L["Warnings"] = "경고"
 L["Pick its sound on the Sounds tab."] = ""
 L["Low health goes by the game's red screen edges, at 35% health."] = "생명력 부족 경고는 생명력 35%에서 나타나는 게임의 붉은 화면 가장자리를 기준으로 합니다."
