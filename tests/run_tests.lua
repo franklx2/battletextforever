@@ -13631,6 +13631,79 @@ step("Wrath's Immune on a mob immune to Nature (GitHub #159, a druid's /btf debu
     clear()
 end)()
 
+step("a wand's shot, Flametongue Weapon and casts that hurt nothing (GitHub #160, #162)")
+-- tests/real_fight29.txt (GitHub #160, an arcane mage's share in a dungeon): Arcane Blast's hit at 760.920
+-- came in the frame of Head Scratcher area, a hidden dummy aura cast every 3s: two casts, so the
+-- blast's hit went unnamed. real_fight30.txt: the wand's shot line at 1295.559, a party member's white hit
+-- 9ms later took it (and showed as a melee hit of yours), the wand's Arcane hit at 1295.611 was dropped.
+-- real_fight31.txt (GitHub #162, a level 20 shaman's share in a dungeon): Flametongue Weapon's Fire hit
+-- 20-100ms after each swing line, on the 3.2s beat of the Searing Totem (rank 1, 30s) cast at 472.340:
+-- they were named Searing Totem, also after the totem was gone (519-526).
+;(function()
+    local function verdicts(recorded, pattern)
+        local list = {}
+        for _, r in ipairs(recorded) do
+            local t, what = r:match("^%s*([%d%.]+)%s+%S+ %(hidden amount%): (.+)$")
+            if what and (not pattern or what:find(pattern)) then list[#list + 1] = what end
+        end
+        return list
+    end
+    local function count(list, text)
+        local n = 0
+        for _, v in ipairs(list) do if v == text then n = n + 1 end end
+        return n
+    end
+    local namesBefore = {}
+    for id, name in pairs({ [1239700] = "Arcane Blast", [1253106] = "Head Scratcher area", [10212] = "Arcane Missiles",
+            [10274] = "Arcane Missiles", [5019] = "Shoot", [3599] = "Searing Totem", [8052] = "Flame Shock",
+            [8045] = "Earth Shock", [408341] = "Fire Nova", [8024] = "Flametongue Weapon" }) do
+        namesBefore[id] = rawget(STATE.spellNames, id) or false
+        STATE.spellNames[id] = name
+    end
+    BT.listsMissing, BT.listsRemade, BT.castCanDo = true, nil, nil
+    BT:RemakeSpellLists()
+    local function run(file, class)
+        freshFight()
+        STATE.class, STATE.group = class, true
+        BT.flying, BT.swings, BT.dots, BT.areaOn, BT.imbueSwings, BT.imbue = nil, nil, nil, nil, nil, nil
+        BT.db.debug, BT.recorded, BT.hiddenSeen = true, {}, true
+        replay(file)
+        local rec = BT.recorded
+        BT.db.debug, BT.recorded = false, nil
+        return rec
+    end
+    local rec = run("real_fight29.txt", "MAGE")
+    assertEq(count(verdicts(rec), "cast of Arcane Blast"), 3, "Arcane Blast named in all 3 of its frames, Head Scratcher's too")
+    assertEq(count(verdicts(rec), "cast of Head Scratcher area"), 0, "Head Scratcher area names nothing")
+    rec = run("real_fight30.txt", "MAGE")
+    local list = verdicts(rec)
+    assertEq(count(list, "cast of Shoot"), 1, "the wand's Arcane hit is the shot's")
+    assertEq(list[#list - 2], "no line of yours with it", "the party member's white hit doesn't take the wand's line")
+    rec = run("real_fight31.txt", "SHAMAN")
+    list = verdicts(rec)
+    assertEq(count(list, "tick of Searing Totem") <= 3, true, "Flametongue's hits aren't Searing Totem's: "
+        .. count(list, "tick of Searing Totem"))
+    assertEq(count(list, "proc of Flametongue Weapon") >= 8, true, "Flametongue Weapon named after 4 of 6 swings: "
+        .. count(list, "proc of Flametongue Weapon"))
+    -- Searing Totem lasts by its rank (Wowhead Forever): rank 1 30s, rank 6 55s
+    BT.areaOn = nil
+    BT:StartArea("Searing Totem", 3599)
+    local lasts = BT.areaOn["Searing Totem"].ends - BT.areaOn["Searing Totem"].at
+    assertEq(lasts > 29 and lasts < 34, true, "rank 1 Searing Totem lasts 30s: " .. lasts)
+    BT.areaOn = nil
+    BT:StartArea("Searing Totem", 10438)
+    lasts = BT.areaOn["Searing Totem"].ends - BT.areaOn["Searing Totem"].at
+    assertEq(lasts > 54 and lasts < 59, true, "rank 6 lasts 55s: " .. lasts)
+    STATE.group = false
+    for id, name in pairs(namesBefore) do STATE.spellNames[id] = name or nil end
+    BT.listsMissing, BT.listsRemade, BT.castCanDo = true, nil, nil
+    BT:RemakeSpellLists()
+    BT.flying, BT.dots, BT.swings, BT.areaOn, BT.imbueSwings, BT.imbue = nil, nil, nil, nil, nil, nil
+    BT.flushing = nil
+    STATE.who = {}
+    clear()
+end)()
+
 step("Victory Rush's heal on you is named after it (GitHub #119: shared data)")
 -- GitHub #119 (a warrior's share): Victory Rush heals you as it hits, its heal on you in the cast's very
 -- frame, just before the cast. It had no name, and in the open world Thrill of Adventure took it

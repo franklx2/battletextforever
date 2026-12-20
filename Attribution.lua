@@ -1002,6 +1002,7 @@ function BT:OnSwing(duration, swingType)
         end
     end
     self.swungAt = now
+    if Num(swingType) == 0 and self.wandCastAt ~= now and self.rangedCastAt ~= now then self:ImbueSwing(now) end
     self.actedInFight = true
     self:NoteAction(now)
     -- Which hand (issue #15: off hand swings showed the main hand's icon). Ranged swings aren't kept,
@@ -1181,6 +1182,9 @@ end
 -- white hit of yours is vouched for by your swing: ClaimSwing; an extra attack by its blow: ClaimExtra),
 -- and for a miss: "My actions" sends no line for a miss unless misses are ticked (#128: someone's
 -- IMMUNE, school 1, took the bolt's line and the bolt's name, and the bolt was dropped).
+-- Your wand's shot counts too (its bolt is never physical). GitHub #160, a mage's share in a dungeon:
+-- the shot's line came, a party member's white hit 9ms later took it and showed as a melee hit of
+-- yours, and the wand's own Arcane hit 43ms after that was dropped ("wand attacks show as melee").
 function BT:FlightLineFor(h)
     if (h.kind ~= "damage" and h.kind ~= "miss") or not h.key or not self.flying then return nil end
     local mask = Num(h.school)
@@ -1188,7 +1192,7 @@ function BT:FlightLineFor(h)
     if not miss and (not mask or self:FlightFor(h) or (mask ~= 1 and self:SpellsOfSchool(mask))) then return nil end
     local newest
     for _, f in ipairs(self.flying) do
-        if f.key == h.key and not f.auto and h.time > f.at and h.time - f.at <= FLIGHT_TIME
+        if f.key == h.key and (not f.auto or f.wand) and h.time > f.at and h.time - f.at <= FLIGHT_TIME
                 and (miss or not FlightSchool(f, mask)) then
             newest = math.max(newest or f.at, f.at)
         end
@@ -1395,6 +1399,7 @@ function BT:OnSpellcast(spellId)
     if not name then return end
     self:NoteFrenzied(id, name)
     self:NoteEmbrace(id, name)
+    self:NoteImbue(name)
     local periodic, shields = self:SpellLists()
     -- A spell that flies is on its way to your target: its hit comes later (FlightFor)
     local flight = self.flights[name] or self:RangedSpell(id)
@@ -2301,6 +2306,10 @@ end
 -- (Wild Growth, Forever 408120: on every group member, a tick each second from the cast, seven
 -- in all: the author's healer log, tests/real_fight19.txt)
 local AREA_BEATS = { [26573] = 1, [408120] = 1 }
+-- How long an area spell lasts, by the rank cast (its own spell ID), where ranks differ. Searing Totem
+-- (Wowhead Forever: 3599 30s, 6363 35s, 6364 40s, 6365 45s, 10437 50s, 10438 55s): every rank was
+-- taken to last 55s, so a level 20 shaman's rank 1 totem "hit" for 25s after it was gone (GitHub #162)
+local AREA_RANK_LASTS = { [3599] = 30, [6363] = 35, [6364] = 40, [6365] = 45, [10437] = 50, [10438] = 55 }
 local BEAT_SLACK = 0.12
 -- Whether a hit at this time can be the area spell's tick, by its beat (no beat known: any time)
 local function OnAreaBeat(a, at)
@@ -2313,7 +2322,7 @@ function BT:StartArea(name, id)
     local spell = self.areaSpells[name]
     if not spell then return end
     local now = GetTime()
-    local ends = now + spell.time
+    local ends = now + (id and AREA_RANK_LASTS[id] or spell.time)
     local old = self.areaOn and self.areaOn[name]
     if old and now - old.at < 0.5 then return end   -- the channel's start and its cast: one
     if spell.how and UnitChannelInfo then
@@ -2458,6 +2467,68 @@ function BT:AreaFor(h, splash)
         end
     end
     return best
+end
+
+-- A shaman's Flametongue Weapon (Wowhead Forever 8027: "Each hit causes ... additional Fire damage.
+-- Lasts for 60 minutes"). Its Fire hit comes with its own line 20-100ms after your swing's line
+-- (PLAYER_SWING), and the swing's own hit 0.2-0.5s after that. GitHub #162, a level 20 shaman's share:
+-- 98 of 123 swings had one; with a 3.2s weapon they fell on the beat of the Searing Totem the player had
+-- down and 79 of them were named Searing Totem, also long after the totem was gone ("Searing Totem in
+-- the crits line even though my totem isn't active").
+-- Which imbue is on the weapon can't be read (an imbue put on before you logged in isn't seen as a cast),
+-- and a Searing Totem's tick can land just after a swing too: #131's shaman, on Rockbiter, had 15 of 293
+-- swings with one. So it's Flametongue's after your cast of it (for its 60 minutes), or when at least
+-- IMBUE_LEAST of your last IMBUE_SWINGS main hand swings had a Fire hit on your target just after them.
+-- Another imbue cast (Rockbiter, Frostbrand, Windfury) replaces it.
+local IMBUE_AFTER_SWING = 0.12
+local IMBUE_SWINGS, IMBUE_LEAST = 6, 4
+local IMBUE_LASTS = 3600
+local FLAMETONGUE = { 8024, "Flametongue Weapon", 4 }
+local OTHER_IMBUES = { { 8017, "Rockbiter Weapon" }, { 8033, "Frostbrand Weapon" }, { 8232, "Windfury Weapon" } }
+function BT:NoteImbue(name)
+    if name == FLAMETONGUE[2] or name == SpellName(FLAMETONGUE[1]) then
+        self.imbue, self.imbueAt = "flametongue", GetTime()
+        return
+    end
+    for _, e in ipairs(OTHER_IMBUES) do
+        if name == e[2] or name == SpellName(e[1]) then
+            self.imbue, self.imbueAt, self.imbueSwings = "other", GetTime(), nil
+            return
+        end
+    end
+end
+-- A main hand swing of yours (OnSwing): whether a Fire hit follows it is noted by ImbueFor
+function BT:ImbueSwing(at)
+    local list = self.imbueSwings or {}
+    self.imbueSwings = list
+    list[#list + 1] = { at = at }
+    while #list > IMBUE_SWINGS do table.remove(list, 1) end
+end
+function BT:ImbueFor(h)
+    if h.kind ~= "damage" or Num(h.school) ~= FLAMETONGUE[3] then return nil end
+    local list = self.imbueSwings
+    if not list then return nil end
+    local swing
+    for i = #list, 1, -1 do
+        if list[i].at <= h.time then
+            if h.time - list[i].at <= IMBUE_AFTER_SWING then swing = list[i] end
+            break
+        end
+    end
+    if not swing or swing.fire then return nil end   -- (one a swing)
+    -- (your swings only go at your target)
+    if not (Flag(UnitIsUnit, h.unit, "target") or (h.key and h.key == UnitKey("target"))) then return nil end
+    local ok, _, class = false, nil, nil
+    if UnitClass then ok, _, class = pcall(UnitClass, "player") end
+    if not ok or Str(class) ~= "SHAMAN" then return nil end
+    swing.fire = true
+    local cast = self.imbue == "flametongue" and self.imbueAt and h.time - self.imbueAt <= IMBUE_LASTS
+    if not cast then
+        local fires = 0
+        for _, e in ipairs(list) do if e.fire then fires = fires + 1 end end
+        if fires < IMBUE_LEAST then return nil end
+    end
+    return { id = FLAMETONGUE[1], name = SpellName(FLAMETONGUE[1]) or FLAMETONGUE[2] }
 end
 
 -- Your weapons' and gear's "Chance on hit" (self.itemProcs, read from the tooltips with the
@@ -3036,7 +3107,11 @@ function BT:ResolveFrame(seq, first, last)
         -- (a proc the game cast for you, Corpse Eater, isn't a cast of yours: it names its own hit below)
         if c.cast and self:ProcSpell(c.name) then
             procs[#procs + 1] = { cast = c, at = i, school = self:ProcSpell(c.name).school }
-        elseif c.cast and not (cast and c.name and cast.name == c.name) then cast, castAt, casts = c, i, casts + 1 end
+        -- (nor a cast that hurts and heals nothing (NO_HIT_SPELLS): it doesn't make the frame's real
+        -- cast one of two. GitHub #160: Head Scratcher area, cast every 3s, left Arcane Blast's hits unnamed)
+        elseif c.cast and not (cast and c.name and cast.name == c.name) and self:CastCanDo(c.name) ~= "none" then
+            cast, castAt, casts = c, i, casts + 1
+        end
     end
     -- Each proc's hit: the first hit of its school in the frame (after it, else before it), one each
     local procHit = {}
@@ -3447,6 +3522,11 @@ function BT:ResolveFrame(seq, first, last)
                         dot.last = h.time   -- its beat from now on (and it won't tick again on this one)
                     end
                 end
+            end
+            -- (your Flametongue Weapon's hit, just after your swing: before an area spell's beat)
+            if not spell and claimed and not hintSwing and not hintTick and not hintShield then
+                local imbue = self:ImbueFor(h)
+                if imbue then what, spell = "proc", imbue end
             end
             if not spell and not hintSwing and not hintTick and not hintDirect then
                 local shield = self:ShieldFor(h, lineInFrame)

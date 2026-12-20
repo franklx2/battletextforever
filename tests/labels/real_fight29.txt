@@ -1,0 +1,11 @@
+756.035 nameplate1 (hidden amount): no line of yours with it
+756.597 nameplate1 (hidden amount): no line of yours with it
+757.557 nameplate1 (hidden amount): cast of Arcane Blast
+757.665 nameplate1 (hidden amount): no line of yours with it
+757.856 nameplate1 (hidden amount): no line of yours with it
+759.234 nameplate1 (hidden amount): no line of yours with it
+759.381 nameplate1 (hidden amount): cast of Arcane Blast
+759.381 nameplate1 (hidden amount): shown
+759.381 player heal: no cast of yours with it
+760.712 nameplate1 (hidden amount): no line of yours with it
+760.920 nameplate1 (hidden amount): cast of Arcane Blast

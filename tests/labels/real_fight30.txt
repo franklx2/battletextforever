@@ -1,0 +1,7 @@
+1293.969 nameplate1 (hidden amount): no line of yours with it
+1294.124 nameplate1 (hidden amount): shown
+1294.842 nameplate1 (hidden amount): no line of yours with it
+1295.115 nameplate1 (hidden amount): no line of yours with it
+1295.568 nameplate1 (hidden amount): no line of yours with it
+1295.611 nameplate1 (hidden amount): cast of Shoot
+1295.985 nameplate1 (hidden amount): no line of yours with it

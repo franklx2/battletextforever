@@ -1,0 +1,305 @@
+472.287 nameplate1 (hidden amount): no line of yours with it
+472.547 nameplate2 (hidden amount): no line of yours with it
+472.547 nameplate4 (hidden amount): waiting: its line may come late
+472.547 nameplate3 (hidden amount): waiting: its line may come late
+472.547 nameplate1 (hidden amount): waiting: its line may come late
+472.547 nameplate5 (hidden amount): waiting: its line may come late
+472.607 nameplate2 (hidden amount): tick of Searing Totem
+472.547 nameplate4 (hidden amount): no line of yours with it
+472.547 nameplate3 (hidden amount): no line of yours with it
+472.547 nameplate1 (hidden amount): no line of yours with it
+472.547 nameplate5 (hidden amount): no line of yours with it
+473.059 party4 (hidden amount): no heal of yours with it
+473.071 nameplate2 (hidden amount): shown
+473.229 nameplate2 (hidden amount): no line of yours with it
+473.393 nameplate2 (hidden amount): no line of yours with it
+473.734 nameplate2 (hidden amount): shown
+474.102 nameplate1 (hidden amount): cast of Flame Shock
+474.321 nameplate2 (hidden amount): waiting: its line may come late
+474.562 nameplate2 (hidden amount): waiting: its line may come late
+474.562 nameplate5 (hidden amount): waiting: its line may come late
+474.562 nameplate3 (hidden amount): waiting: its line may come late
+474.562 nameplate4 (hidden amount): waiting: its line may come late
+474.562 nameplate1 (hidden amount): waiting: its line may come late
+474.592 nameplate4 (hidden amount): waiting: its line may come late
+474.592 nameplate3 (hidden amount): waiting: its line may come late
+474.592 nameplate1 (hidden amount): waiting: its line may come late
+474.635 nameplate2 (hidden amount): waiting: its line may come late
+474.690 nameplate2 (hidden amount): no line of yours with it
+474.321 nameplate2 (hidden amount): no line of yours with it
+474.562 nameplate2 (hidden amount): no line of yours with it
+474.562 nameplate5 (hidden amount): no line of yours with it
+474.562 nameplate3 (hidden amount): no line of yours with it
+474.562 nameplate4 (hidden amount): no line of yours with it
+474.562 nameplate1 (hidden amount): no line of yours with it
+474.592 nameplate4 (hidden amount): no line of yours with it
+474.592 nameplate3 (hidden amount): no line of yours with it
+474.592 nameplate1 (hidden amount): no line of yours with it
+474.635 nameplate2 (hidden amount): no line of yours with it
+475.349 nameplate2 (hidden amount): shown
+475.408 nameplate2 (hidden amount): no line of yours with it
+475.957 nameplate2 (hidden amount): no line of yours with it
+476.300 nameplate3 (hidden amount): cast of Fire Nova
+476.300 nameplate5 (hidden amount): cast of Fire Nova
+476.300 nameplate1 (hidden amount): cast of Fire Nova
+476.300 nameplate2 (hidden amount): cast of Fire Nova
+476.300 nameplate4 (hidden amount): cast of Fire Nova
+476.368 nameplate2 (hidden amount): shown
+476.556 nameplate2 (hidden amount): waiting: its line may come late
+476.556 nameplate1 (hidden amount): waiting: its line may come late
+476.556 nameplate3 (hidden amount): waiting: its line may come late
+476.556 nameplate5 (hidden amount): waiting: its line may come late
+476.577 nameplate2 (hidden amount): shown
+476.577 nameplate1 (hidden amount): shown
+476.577 nameplate5 (hidden amount): no line of yours with it
+476.577 nameplate3 (hidden amount): no line of yours with it
+476.601 nameplate3 (hidden amount): waiting: its line may come late
+476.601 nameplate1 (hidden amount): waiting: its line may come late
+476.617 nameplate1 (hidden amount): tick of Searing Totem
+476.927 nameplate1 (hidden amount): no line of yours with it
+476.556 nameplate2 (hidden amount): no line of yours with it
+476.556 nameplate1 (hidden amount): no line of yours with it
+476.556 nameplate3 (hidden amount): no line of yours with it
+476.556 nameplate5 (hidden amount): no line of yours with it
+476.601 nameplate3 (hidden amount): no line of yours with it
+476.601 nameplate1 (hidden amount): no line of yours with it
+477.119 nameplate1 (hidden amount): tick of Flame Shock
+477.250 nameplate2 (hidden amount): waiting: its line may come late
+477.341 nameplate2 (hidden amount): waiting: its line may come late
+477.451 nameplate2 (hidden amount): no line of yours with it
+477.531 nameplate3 (hidden amount): no line of yours with it
+477.250 nameplate2 (hidden amount): no line of yours with it
+477.341 nameplate2 (hidden amount): no line of yours with it
+477.755 party4 (hidden amount): no heal of yours with it
+478.365 nameplate3 (hidden amount): waiting: its line may come late
+478.365 nameplate5 (hidden amount): waiting: its line may come late
+478.365 nameplate1 (hidden amount): waiting: its line may come late
+478.365 nameplate2 (hidden amount): waiting: its line may come late
+478.476 nameplate2 (hidden amount): no line of yours with it
+478.617 nameplate1 (hidden amount): waiting: its line may come late
+478.617 nameplate2 (hidden amount): waiting: its line may come late
+478.682 nameplate2 (hidden amount): no line of yours with it
+478.365 nameplate3 (hidden amount): no line of yours with it
+478.365 nameplate5 (hidden amount): no line of yours with it
+478.365 nameplate1 (hidden amount): no line of yours with it
+478.365 nameplate2 (hidden amount): no line of yours with it
+478.617 nameplate1 (hidden amount): no line of yours with it
+478.617 nameplate2 (hidden amount): no line of yours with it
+479.345 nameplate5 (hidden amount): no line of yours with it
+479.444 nameplate2 (hidden amount): no line of yours with it
+479.680 nameplate2 (hidden amount): waiting: its line may come late
+479.798 nameplate2 (hidden amount): no line of yours with it
+479.798 nameplate1 (hidden amount): no line of yours with it
+479.798 nameplate3 (hidden amount): no line of yours with it
+479.798 nameplate5 (hidden amount): no line of yours with it
+480.007 nameplate1 (hidden amount): tick of Searing Totem
+479.680 nameplate2 (hidden amount): no line of yours with it
+480.112 nameplate1 (hidden amount): tick of Flame Shock
+480.138 nameplate1 (hidden amount): shown
+479.941 player heal: no cast of yours with it
+480.328 nameplate2 (hidden amount): waiting: its line may come late
+480.392 nameplate3 (hidden amount): waiting: its line may come late
+480.392 nameplate2 (hidden amount): waiting: its line may come late
+480.392 nameplate5 (hidden amount): waiting: its line may come late
+480.392 nameplate1 (hidden amount): waiting: its line may come late
+480.474 nameplate1 (hidden amount): no line of yours with it
+480.613 nameplate1 (hidden amount): waiting: its line may come late
+480.613 nameplate2 (hidden amount): waiting: its line may come late
+480.328 nameplate2 (hidden amount): no line of yours with it
+480.759 party4 (hidden amount): no heal of yours with it
+480.392 nameplate3 (hidden amount): no line of yours with it
+480.392 nameplate2 (hidden amount): no line of yours with it
+480.392 nameplate5 (hidden amount): no line of yours with it
+480.392 nameplate1 (hidden amount): no line of yours with it
+480.613 nameplate1 (hidden amount): no line of yours with it
+480.613 nameplate2 (hidden amount): no line of yours with it
+481.033 nameplate2 (hidden amount): shown
+481.184 nameplate2 (hidden amount): no line of yours with it
+481.184 nameplate3 (hidden amount): no line of yours with it
+481.184 nameplate1 (hidden amount): no line of yours with it
+481.184 nameplate5 (hidden amount): no line of yours with it
+481.398 nameplate2 (hidden amount): no line of yours with it
+482.345 nameplate5 (hidden amount): no line of yours with it
+482.381 nameplate5 (hidden amount): waiting: its line may come late
+482.381 nameplate3 (hidden amount): waiting: its line may come late
+482.381 nameplate1 (hidden amount): waiting: its line may come late
+482.429 nameplate2 (hidden amount): no line of yours with it
+482.447 nameplate1 (hidden amount): no line of yours with it
+482.447 nameplate5 (hidden amount): no line of yours with it
+482.447 nameplate3 (hidden amount): no line of yours with it
+482.447 nameplate2 (hidden amount): no line of yours with it
+482.623 nameplate2 (hidden amount): waiting: its line may come late
+482.381 nameplate5 (hidden amount): no line of yours with it
+482.381 nameplate3 (hidden amount): no line of yours with it
+482.381 nameplate1 (hidden amount): no line of yours with it
+482.623 nameplate2 (hidden amount): no line of yours with it
+483.113 nameplate1 (hidden amount): tick of Flame Shock
+483.208 nameplate2 (hidden amount): proc of Flametongue Weapon
+483.315 nameplate2 (hidden amount): waiting: its line may come late
+483.686 nameplate2 (hidden amount): shown
+483.713 nameplate3 (hidden amount): shown
+483.315 nameplate2 (hidden amount): no line of yours with it
+483.731 nameplate3 (hidden amount): no line of yours with it
+483.731 nameplate4 (hidden amount): no line of yours with it
+483.731 nameplate1 (hidden amount): no line of yours with it
+483.731 nameplate2 (hidden amount): no line of yours with it
+483.750 party4 (hidden amount): no heal of yours with it
+484.118 nameplate2 (hidden amount): no line of yours with it
+484.156 party2 (hidden amount): no heal of yours with it
+484.390 nameplate1 (hidden amount): waiting: its line may come late
+484.390 nameplate3 (hidden amount): waiting: its line may come late
+484.390 nameplate4 (hidden amount): waiting: its line may come late
+484.427 nameplate3 (hidden amount): waiting: its line may come late
+484.660 nameplate2 (hidden amount): no line of yours with it
+484.784 nameplate2 (hidden amount): shown
+484.390 nameplate1 (hidden amount): no line of yours with it
+484.390 nameplate3 (hidden amount): no line of yours with it
+484.390 nameplate4 (hidden amount): no line of yours with it
+484.427 nameplate3 (hidden amount): no line of yours with it
+485.014 nameplate2 (hidden amount): no line of yours with it
+485.014 nameplate3 (hidden amount): no line of yours with it
+485.014 nameplate4 (hidden amount): no line of yours with it
+485.014 nameplate1 (hidden amount): no line of yours with it
+485.057 nameplate2 (hidden amount): waiting: its line may come late
+485.133 nameplate2 (hidden amount): no line of yours with it
+485.354 nameplate4 (hidden amount): no line of yours with it
+485.057 nameplate2 (hidden amount): no line of yours with it
+485.584 nameplate2 (hidden amount): cast of Earth Shock
+486.105 nameplate1 (hidden amount): tick of Flame Shock
+486.229 nameplate1 (hidden amount): no line of yours with it
+486.290 nameplate2 (hidden amount): no line of yours with it
+486.290 nameplate3 (hidden amount): no line of yours with it
+486.290 nameplate1 (hidden amount): no line of yours with it
+486.290 nameplate4 (hidden amount): no line of yours with it
+486.316 nameplate2 (hidden amount): waiting: its line may come late
+486.378 nameplate4 (hidden amount): waiting: its line may come late
+486.378 nameplate1 (hidden amount): waiting: its line may come late
+486.378 nameplate3 (hidden amount): waiting: its line may come late
+486.431 nameplate3 (hidden amount): waiting: its line may come late
+486.316 nameplate2 (hidden amount): no line of yours with it
+486.754 party4 (hidden amount): no heal of yours with it
+486.378 nameplate4 (hidden amount): no line of yours with it
+486.378 nameplate1 (hidden amount): no line of yours with it
+486.378 nameplate3 (hidden amount): no line of yours with it
+486.827 nameplate2 (hidden amount): no line of yours with it
+486.431 nameplate3 (hidden amount): no line of yours with it
+487.565 nameplate1 (hidden amount): no line of yours with it
+487.565 nameplate4 (hidden amount): no line of yours with it
+487.565 nameplate3 (hidden amount): no line of yours with it
+488.330 nameplate1 (hidden amount): shown
+488.346 nameplate4 (hidden amount): no line of yours with it
+488.404 nameplate1 (hidden amount): no line of yours with it
+488.842 nameplate3 (hidden amount): no line of yours with it
+488.842 nameplate1 (hidden amount): no line of yours with it
+488.842 nameplate4 (hidden amount): no line of yours with it
+489.163 nameplate3 (hidden amount): no line of yours with it
+489.325 nameplate1 (hidden amount): no line of yours with it
+489.551 party2 (hidden amount): no heal of yours with it
+489.722 nameplate1 (hidden amount): no line of yours with it
+489.749 party4 (hidden amount): no heal of yours with it
+490.012 party2 (hidden amount): no heal of yours with it
+490.631 nameplate3 (hidden amount): proc of Flametongue Weapon
+490.717 nameplate1 (hidden amount): shown
+490.770 nameplate1 (hidden amount): no line of yours with it
+490.770 nameplate1 (hidden amount): no line of yours with it
+491.078 nameplate1 (hidden amount): no line of yours with it
+491.087 nameplate4 (hidden amount): waiting: its line may come late
+491.096 nameplate3 (hidden amount): shown
+491.343 nameplate1 (hidden amount): no line of yours with it
+491.352 nameplate4 (hidden amount): no line of yours with it
+491.087 nameplate4 (hidden amount): no line of yours with it
+491.569 nameplate1 (hidden amount): no line of yours with it
+491.928 nameplate1 (hidden amount): no line of yours with it
+492.546 party2 (hidden amount): no heal of yours with it
+492.799 nameplate3 (hidden amount): cast of Flame Shock
+493.448 nameplate4 (hidden amount): waiting: its line may come late
+493.473 nameplate4 (hidden amount): no line of yours with it
+493.792 nameplate3 (hidden amount): no line of yours with it
+493.831 nameplate3 (hidden amount): proc of Flametongue Weapon
+493.448 nameplate4 (hidden amount): no line of yours with it
+494.020 nameplate3 (hidden amount): shown
+494.165 nameplate3 (hidden amount): no line of yours with it
+494.348 nameplate4 (hidden amount): no line of yours with it
+494.607 nameplate3 (hidden amount): no line of yours with it
+494.937 nameplate3 (hidden amount): no line of yours with it
+495.427 nameplate4 (hidden amount): waiting: its line may come late
+495.427 nameplate3 (hidden amount): waiting: its line may come late
+495.529 party2 (hidden amount): no heal of yours with it
+495.537 party2 (hidden amount): no heal of yours with it
+495.796 nameplate3 (hidden amount): tick of Flame Shock
+495.427 nameplate4 (hidden amount): no line of yours with it
+495.427 nameplate3 (hidden amount): no line of yours with it
+495.905 nameplate4 (hidden amount): waiting: its line may come late
+496.094 nameplate3 (hidden amount): no line of yours with it
+495.905 nameplate4 (hidden amount): no line of yours with it
+496.423 nameplate3 (hidden amount): no line of yours with it
+496.678 nameplate3 (hidden amount): no line of yours with it
+497.026 nameplate3 (hidden amount): no line of yours with it
+497.026 nameplate4 (hidden amount): no line of yours with it
+497.040 nameplate3 (hidden amount): proc of Flametongue Weapon
+497.119 nameplate3 (hidden amount): shown
+497.435 nameplate4 (hidden amount): waiting: its line may come late
+497.435 nameplate4 (hidden amount): no line of yours with it
+498.294 nameplate4 (hidden amount): no line of yours with it
+498.294 nameplate4 (hidden amount): no line of yours with it
+498.344 nameplate4 (hidden amount): no line of yours with it
+498.344 nameplate4 (hidden amount): no line of yours with it
+498.386 nameplate4 (hidden amount): waiting: its line may come late
+498.529 nameplate4 (hidden amount): no line of yours with it
+498.538 party2 (hidden amount): no heal of yours with it
+498.386 nameplate4 (hidden amount): no line of yours with it
+498.851 nameplate4 (hidden amount): no line of yours with it
+499.088 nameplate4 (hidden amount): no line of yours with it
+499.486 nameplate4 (hidden amount): waiting: its line may come late
+499.486 nameplate4 (hidden amount): no line of yours with it
+500.255 nameplate4 (hidden amount): shown
+500.271 nameplate4 (hidden amount): shown
+500.446 nameplate4 (hidden amount): no line of yours with it
+501.533 party2 (hidden amount): no heal of yours with it
+515.072 nameplate1 (hidden amount): no line of yours with it
+517.130 nameplate1 (hidden amount): no line of yours with it
+517.601 nameplate1 (hidden amount): no line of yours with it
+519.142 nameplate1 (hidden amount): cast of Flame Shock
+519.196 nameplate1 (hidden amount): proc of Flametongue Weapon
+519.644 nameplate1 (hidden amount): shown
+519.967 nameplate1 (hidden amount): no line of yours with it
+521.230 nameplate1 (hidden amount): no line of yours with it
+521.839 nameplate1 (hidden amount): no line of yours with it
+521.839 nameplate1 (hidden amount): no line of yours with it
+522.151 nameplate1 (hidden amount): tick of Flame Shock
+522.371 nameplate1 (hidden amount): shown
+522.406 nameplate1 (hidden amount): proc of Flametongue Weapon
+522.475 nameplate1 (hidden amount): shown
+522.631 nameplate1 (hidden amount): no line of yours with it
+522.720 nameplate1 (hidden amount): no line of yours with it
+522.736 nameplate1 (hidden amount): no line of yours with it
+523.423 nameplate1 (hidden amount): no line of yours with it
+523.951 nameplate1 (hidden amount): no line of yours with it
+524.271 nameplate1 (hidden amount): no line of yours with it
+524.770 nameplate1 (hidden amount): no line of yours with it
+524.980 nameplate1 (hidden amount): no line of yours with it
+525.149 nameplate1 (hidden amount): tick of Flame Shock
+525.173 nameplate1 (hidden amount): no line of yours with it
+525.607 nameplate1 (hidden amount): proc of Flametongue Weapon
+525.631 nameplate1 (hidden amount): no line of yours with it
+525.943 nameplate1 (hidden amount): shown
+526.068 nameplate1 (hidden amount): no line of yours with it
+526.138 nameplate1 (hidden amount): no line of yours with it
+526.232 nameplate1 (hidden amount): no line of yours with it
+526.467 nameplate1 (hidden amount): no line of yours with it
+526.915 nameplate1 (hidden amount): no line of yours with it
+526.939 nameplate1 (hidden amount): no line of yours with it
+527.276 nameplate1 (hidden amount): no line of yours with it
+527.973 nameplate1 (hidden amount): no line of yours with it
+528.063 nameplate1 (hidden amount): no line of yours with it
+528.088 nameplate1 (hidden amount): no line of yours with it
+528.155 nameplate1 (hidden amount): tick of Flame Shock
+528.636 nameplate1 (hidden amount): no line of yours with it
+528.652 nameplate1 (hidden amount): no line of yours with it
+528.800 nameplate1 (hidden amount): proc of Flametongue Weapon
+528.938 nameplate1 (hidden amount): shown
+529.167 nameplate1 (hidden amount): no line of yours with it
+529.272 nameplate1 (hidden amount): no line of yours with it
+529.466 nameplate1 (hidden amount): no line of yours with it
+529.671 nameplate1 (hidden amount): no line of yours with it
+529.866 nameplate1 (hidden amount): no line of yours with it

@@ -1,0 +1,61 @@
+ 755.400  NOTE swings recorded (an Undead arcane mage's share, GitHub #160, 1.67.0, in a dungeon)
+  756.035  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 1
+  756.035  UNIT_COMBAT target WOUND  (hidden amount) school 1: same hit, under another name
+  756.035  UNIT_COMBAT softenemy WOUND  (hidden amount) school 1: same hit, under another name
+  756.035    nameplate1 (hidden amount): no line of yours with it
+  756.130  SENT 1239700 to target [sent a name-realm with a space]
+  756.597  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 1
+  756.597  UNIT_COMBAT target WOUND  (hidden amount) school 1: same hit, under another name
+  756.597  UNIT_COMBAT softenemy WOUND  (hidden amount) school 1: same hit, under another name
+  756.597    nameplate1 (hidden amount): no line of yours with it
+  757.557  CAST 1239700 Arcane Blast
+  757.557  hidden  |Ky3618|k color 1.000 0.851 0.251 (direct)
+  757.557  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 64
+  757.557  UNIT_COMBAT target WOUND  (hidden amount) school 64: same hit, under another name
+  757.557  UNIT_COMBAT softenemy WOUND  (hidden amount) school 64: same hit, under another name
+  757.557    nameplate1 (hidden amount): cast of Arcane Blast
+  757.581  UNIT_COMBAT party1 WOUND  (hidden amount) school 1: not an enemy
+  757.581  UNIT_COMBAT targettarget WOUND  (hidden amount) school 1: not an enemy
+  757.665  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 4
+  757.665  UNIT_COMBAT target WOUND  (hidden amount) school 4: same hit, under another name
+  757.665  UNIT_COMBAT softenemy WOUND  (hidden amount) school 4: same hit, under another name
+  757.665    nameplate1 (hidden amount): no line of yours with it
+  757.856  SENT 1239700 to target [sent a name-realm with a space]
+  757.856  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 8
+  757.856  UNIT_COMBAT target WOUND  (hidden amount) school 8: same hit, under another name
+  757.856  UNIT_COMBAT softenemy WOUND  (hidden amount) school 8: same hit, under another name
+  757.856    nameplate1 (hidden amount): no line of yours with it
+  758.226  UNIT_COMBAT party1 WOUND  (hidden amount) school 8: not an enemy
+  758.226  UNIT_COMBAT targettarget WOUND  (hidden amount) school 8: not an enemy
+  759.234  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 1
+  759.234  UNIT_COMBAT target WOUND  (hidden amount) school 1: same hit, under another name
+  759.234  UNIT_COMBAT softenemy WOUND  (hidden amount) school 1: same hit, under another name
+  759.234    nameplate1 (hidden amount): no line of yours with it
+  759.381  CAST 1239700 Arcane Blast
+  759.381  hidden  |Ky3619|k color 1.000 0.851 0.251 (direct)
+  759.381  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 64
+  759.381  UNIT_COMBAT target WOUND  (hidden amount) school 64: same hit, under another name
+  759.381  UNIT_COMBAT softenemy WOUND  (hidden amount) school 64: same hit, under another name
+  759.381  hidden  |Ky3620|k color 1.000 0.851 0.251 (direct)
+  759.381  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 32
+  759.381  UNIT_COMBAT target WOUND  (hidden amount) school 32: same hit, under another name
+  759.381  UNIT_COMBAT softenemy WOUND  (hidden amount) school 32: same hit, under another name
+  759.381  SENT 1239700 to target [sent a name-realm with a space]
+  759.381  UNIT_COMBAT player HEAL  (hidden amount) school 1
+  759.381  hidden  |Ky3445|k color 0.302 1.000 0.400 (heal)
+  759.381    nameplate1 (hidden amount): cast of Arcane Blast
+  759.381    nameplate1 (hidden amount): proc of Touch of the Grave
+  759.623  UNIT_COMBAT party1 WOUND  (hidden amount) school 1: not an enemy
+  759.623  UNIT_COMBAT targettarget WOUND  (hidden amount) school 1: not an enemy
+  759.381    player heal: named Touch of the Grave
+  760.712  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 4
+  760.712  UNIT_COMBAT target WOUND  (hidden amount) school 4: same hit, under another name
+  760.712  UNIT_COMBAT softenemy WOUND  (hidden amount) school 4: same hit, under another name
+  760.712    nameplate1 (hidden amount): no line of yours with it
+  760.920  CAST 1239700 Arcane Blast
+  760.920  hidden  |Ky3621|k color 1.000 0.851 0.251 (direct)
+  760.920  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 64
+  760.920  UNIT_COMBAT target WOUND  (hidden amount) school 64: same hit, under another name
+  760.920  UNIT_COMBAT softenemy WOUND  (hidden amount) school 64: same hit, under another name
+  760.920  CAST 1253106 Head Scratcher area
+  760.920    nameplate1 (hidden amount): shown

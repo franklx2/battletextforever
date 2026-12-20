@@ -1,0 +1,792 @@
+ 472.000  NOTE swings recorded (a Dwarf shaman's share, GitHub #162, 1.68.1, in a dungeon)
+  472.287  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 1: not your fight, unless a hit of yours lands with it
+  472.287    nameplate1 (hidden amount): not your fight
+  472.340  SENT 3599 to mouseover
+  472.340  CAST 3599 Searing Totem
+  472.547  UNIT_COMBAT nameplate2 MISS  (hidden amount) school 1: same hit, under another name
+  472.547  UNIT_COMBAT target MISS  (hidden amount) school 1
+  472.547  UNIT_COMBAT nameplate4 WOUND CRITICAL (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  472.547  UNIT_COMBAT nameplate3 WOUND CRITICAL (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  472.547  UNIT_COMBAT nameplate1 WOUND CRITICAL (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  472.547  UNIT_COMBAT nameplate5 WOUND  (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  472.547    target (hidden amount): no line of yours with it
+  472.547    nameplate4 (hidden amount): no line of yours with it
+  472.547    nameplate3 (hidden amount): no line of yours with it
+  472.547    nameplate1 (hidden amount): no line of yours with it
+  472.547    nameplate5 (hidden amount): no line of yours with it
+  472.570  SWING 0
+  472.570  hidden  |Ky910|k color 0.702 0.702 0.702
+  472.607  hidden  |Ky911|k color 0.702 0.702 0.702
+  472.607  UNIT_COMBAT nameplate2 WOUND  (hidden amount) school 4: same hit, under another name
+  472.607  UNIT_COMBAT target WOUND  (hidden amount) school 4
+  472.607    target (hidden amount): tick of Searing Totem
+  472.991  UNIT_COMBAT party4 WOUND  (hidden amount) school 1: not an enemy
+  473.051  UNIT_COMBAT party4 WOUND  (hidden amount) school 1: not an enemy
+  473.059  UNIT_COMBAT party4 HEAL CRITICAL (hidden amount) school 1
+  473.059    party4 (hidden amount): no heal of yours with it
+  473.071  UNIT_COMBAT nameplate2 WOUND GLANCING (hidden amount) school 1: same hit, under another name
+  473.071  UNIT_COMBAT target WOUND GLANCING (hidden amount) school 1
+  473.071  UNIT_COMBAT party4 WOUND  (hidden amount) school 1: not an enemy
+  473.071    target (hidden amount): shown
+  473.229  UNIT_COMBAT nameplate2 WOUND  (hidden amount) school 1: same hit, under another name
+  473.229  UNIT_COMBAT target WOUND  (hidden amount) school 1
+  473.229    target (hidden amount): no line of yours with it
+  473.393  UNIT_COMBAT nameplate2 DODGE  (hidden amount) school 1: same hit, under another name
+  473.393  UNIT_COMBAT target DODGE  (hidden amount) school 1
+  473.393    target (hidden amount): no line of yours with it
+  473.581  UNIT_COMBAT party4 DODGE  (hidden amount) school 1: not an enemy
+  473.581  UNIT_COMBAT targettarget DODGE  (hidden amount) school 1: not an enemy
+  473.734  UNIT_COMBAT nameplate2 WOUND GLANCING (hidden amount) school 1
+  473.734    nameplate2 (hidden amount): shown
+  473.834  UNIT_COMBAT player WOUND  (hidden amount) school 1
+  474.038  UNIT_COMBAT party4 WOUND  (hidden amount) school 1: not an enemy
+  474.038  UNIT_COMBAT targettarget WOUND  (hidden amount) school 1: not an enemy
+  474.102  SENT 8052 to ? (names hidden, mouse not on a friend, target not a friend) [sent hidden]
+  474.102  CAST 8052 Flame Shock
+  474.102  hidden  |Ky912|k color 0.702 0.702 0.702
+  474.102  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 4: same hit, under another name
+  474.102  UNIT_COMBAT target WOUND  (hidden amount) school 4
+  474.102    target (hidden amount): cast of Flame Shock
+  474.321  UNIT_COMBAT nameplate2 WOUND  (hidden amount) school 4
+  474.321    nameplate2 (hidden amount): waiting: its line may come late
+  474.562  UNIT_COMBAT nameplate2 WOUND  (hidden amount) school 4
+  474.562  UNIT_COMBAT nameplate5 WOUND  (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  474.562  UNIT_COMBAT nameplate3 WOUND  (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  474.562  UNIT_COMBAT nameplate4 WOUND  (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  474.562  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 4: same hit, under another name
+  474.562  UNIT_COMBAT target WOUND  (hidden amount) school 4
+  474.562    nameplate2 (hidden amount): waiting: its line may come late
+  474.562    target (hidden amount): waiting: its line may come late
+  474.562    nameplate5 (hidden amount): no line of yours with it
+  474.562    nameplate3 (hidden amount): no line of yours with it
+  474.562    nameplate4 (hidden amount): no line of yours with it
+  474.592  UNIT_COMBAT nameplate4 WOUND  (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  474.592  UNIT_COMBAT nameplate3 WOUND  (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  474.592  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 4: same hit, under another name
+  474.592  UNIT_COMBAT target WOUND  (hidden amount) school 4
+  474.592    target (hidden amount): waiting: its line may come late
+  474.592    nameplate4 (hidden amount): no line of yours with it
+  474.592    nameplate3 (hidden amount): no line of yours with it
+  474.635  UNIT_COMBAT nameplate2 WOUND  (hidden amount) school 4
+  474.635    nameplate2 (hidden amount): waiting: its line may come late
+  474.690  UNIT_COMBAT nameplate2 DODGE  (hidden amount) school 1
+  474.690    nameplate2 (hidden amount): no line of yours with it
+  474.321    nameplate2 (hidden amount): no line of yours with it
+  474.921  UNIT_COMBAT party2 WOUND  (hidden amount) school 1: not an enemy
+  474.937  UNIT_COMBAT party4 WOUND ABSORB (hidden amount) school 1: not an enemy
+  474.937  UNIT_COMBAT targettarget WOUND ABSORB (hidden amount) school 1: not an enemy
+  474.562    target (hidden amount): no line of yours with it
+  474.562    nameplate2 (hidden amount): no line of yours with it
+  474.592    target (hidden amount): no line of yours with it
+  474.635    nameplate2 (hidden amount): no line of yours with it
+  475.220  UNIT_COMBAT party2 MISS  (hidden amount) school 1: not an enemy
+  475.349  hidden  |Ky909|k color 0.702 0.702 0.702
+  475.349  UNIT_COMBAT nameplate2 WOUND  (hidden amount) school 8
+  475.349    nameplate2 (hidden amount): waiting: your seal's, your shield's or your gear's?
+  475.408  UNIT_COMBAT nameplate2 MISS  (hidden amount) school 1
+  475.408    nameplate2 (hidden amount): no line of yours with it
+  475.535  UNIT_COMBAT party2 WOUND  (hidden amount) school 1: not an enemy
+  475.841  UNIT_COMBAT player WOUND  (hidden amount) school 1
+  475.349    nameplate2 (hidden amount): shield of Lightning Shield
+  475.957  UNIT_COMBAT nameplate2 WOUND GLANCING (hidden amount) school 1
+  475.957    nameplate2 (hidden amount): no line of yours with it
+  476.180  UNIT_COMBAT player WOUND  (hidden amount) school 4
+  476.300  SENT 408341 to mouseover
+  476.300  CAST 408341 Fire Nova
+  476.300  hidden  |Ky913|k color 0.702 0.702 0.702
+  476.300  UNIT_COMBAT nameplate3 WOUND  (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  476.300  hidden  |Ky914|k color 0.702 0.702 0.702
+  476.300  UNIT_COMBAT nameplate5 WOUND  (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  476.300  hidden  |Ky915|k color 0.702 0.702 0.702
+  476.300  UNIT_COMBAT nameplate1 WOUND CRITICAL (hidden amount) school 4: same hit, under another name
+  476.300  UNIT_COMBAT target WOUND CRITICAL (hidden amount) school 4
+  476.300  hidden  |Ky916|k color 0.702 0.702 0.702
+  476.300  UNIT_COMBAT nameplate2 WOUND  (hidden amount) school 4
+  476.300  hidden  |Ky917|k color 1.000 1.000 1.000
+  476.300  UNIT_COMBAT party2 WOUND  (hidden amount) school 1: not an enemy
+  476.300  hidden  |Ky918|k color 0.702 0.702 0.702
+  476.300  UNIT_COMBAT nameplate4 WOUND  (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  476.300    target (hidden amount): cast of Fire Nova
+  476.300    nameplate2 (hidden amount): cast of Fire Nova
+  476.300    nameplate3 (hidden amount): with your hit of Fire Nova
+  476.300    nameplate5 (hidden amount): with your hit of Fire Nova
+  476.300    nameplate4 (hidden amount): with your hit of Fire Nova
+  476.368  UNIT_COMBAT nameplate2 DODGE  (hidden amount) school 1
+  476.368    nameplate2 (hidden amount): shown
+  476.556  UNIT_COMBAT nameplate2 WOUND CRITICAL (hidden amount) school 4
+  476.556  UNIT_COMBAT nameplate1 WOUND CRITICAL (hidden amount) school 4: same hit, under another name
+  476.556  UNIT_COMBAT target WOUND CRITICAL (hidden amount) school 4
+  476.556  UNIT_COMBAT nameplate3 WOUND  (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  476.556  UNIT_COMBAT nameplate5 WOUND  (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  476.566  SWING 0
+  476.566  hidden  |Ky919|k color 0.702 0.702 0.702
+  476.556    nameplate2 (hidden amount): waiting: its line may come late
+  476.556    target (hidden amount): waiting: its line may come late
+  476.556    nameplate3 (hidden amount): no line of yours with it
+  476.556    nameplate5 (hidden amount): no line of yours with it
+  476.577  UNIT_COMBAT nameplate2 WOUND  (hidden amount) school 1
+  476.577  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 1: same hit, under another name
+  476.577  UNIT_COMBAT target WOUND  (hidden amount) school 1
+  476.577  UNIT_COMBAT nameplate5 WOUND  (hidden amount) school 1: not your fight, unless a hit of yours lands with it
+  476.577  UNIT_COMBAT nameplate3 WOUND  (hidden amount) school 1: not your fight, unless a hit of yours lands with it
+  476.577    nameplate2 (hidden amount): shown
+  476.577    target (hidden amount): shown
+  476.577    nameplate5 (hidden amount): no line of yours with it
+  476.577    nameplate3 (hidden amount): no line of yours with it
+  476.601  UNIT_COMBAT nameplate3 WOUND  (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  476.601  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 4: same hit, under another name
+  476.601  UNIT_COMBAT target WOUND  (hidden amount) school 4
+  476.617  hidden  |Ky920|k color 0.702 0.702 0.702
+  476.617  UNIT_COMBAT nameplate1 WOUND CRITICAL (hidden amount) school 4: same hit, under another name
+  476.617  UNIT_COMBAT target WOUND CRITICAL (hidden amount) school 4
+  476.601    target (hidden amount): waiting: its line may come late
+  476.601    nameplate3 (hidden amount): no line of yours with it
+  476.617    target (hidden amount): tick of Searing Totem
+  476.927  UNIT_COMBAT nameplate1 WOUND GLANCING (hidden amount) school 1: same hit, under another name
+  476.927  UNIT_COMBAT target WOUND GLANCING (hidden amount) school 1
+  476.927    target (hidden amount): no line of yours with it
+  476.937  UNIT_COMBAT party2 WOUND  (hidden amount) school 1: not an enemy
+  476.556    nameplate2 (hidden amount): no line of yours with it
+  476.556    target (hidden amount): no line of yours with it
+  476.957  UNIT_COMBAT party4 WOUND ABSORB (hidden amount) school 1: not an enemy
+  476.957  UNIT_COMBAT targettarget WOUND ABSORB (hidden amount) school 1: not an enemy
+  476.601    target (hidden amount): no line of yours with it
+  477.005  UNIT_COMBAT party2 WOUND  (hidden amount) school 1: not an enemy
+  477.119  UNIT_COMBAT nameplate1 WOUND CRITICAL (hidden amount) school 4: same hit, under another name
+  477.119  UNIT_COMBAT target WOUND CRITICAL (hidden amount) school 4
+  477.119  hidden  |Ky921|k color 0.702 0.702 0.702
+  477.119    target (hidden amount): tick of Flame Shock
+  477.250  UNIT_COMBAT nameplate2 WOUND  (hidden amount) school 4
+  477.250    nameplate2 (hidden amount): waiting: its line may come late
+  477.341  UNIT_COMBAT nameplate2 WOUND CRITICAL (hidden amount) school 4
+  477.341    nameplate2 (hidden amount): waiting: its line may come late
+  477.451  UNIT_COMBAT nameplate2 MISS  (hidden amount) school 1
+  477.451    nameplate2 (hidden amount): no line of yours with it
+  477.531  UNIT_COMBAT nameplate3 WOUND  (hidden amount) school 1: not your fight, unless a hit of yours lands with it
+  477.531    nameplate3 (hidden amount): not your fight
+  477.250    nameplate2 (hidden amount): no line of yours with it
+  477.341    nameplate2 (hidden amount): no line of yours with it
+  477.755  UNIT_COMBAT party4 HEAL  (hidden amount) school 1
+  477.755  UNIT_COMBAT targettarget HEAL  (hidden amount) school 1: same hit, under another name
+  477.755    party4 (hidden amount): no heal of yours with it
+  478.365  UNIT_COMBAT nameplate3 WOUND  (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  478.365  UNIT_COMBAT nameplate5 WOUND  (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  478.365  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 4: same hit, under another name
+  478.365  UNIT_COMBAT target WOUND  (hidden amount) school 4
+  478.365  UNIT_COMBAT nameplate2 WOUND  (hidden amount) school 4
+  478.365    target (hidden amount): waiting: its line may come late
+  478.365    nameplate2 (hidden amount): waiting: its line may come late
+  478.365    nameplate3 (hidden amount): no line of yours with it
+  478.365    nameplate5 (hidden amount): no line of yours with it
+  478.476  UNIT_COMBAT nameplate2 WOUND  (hidden amount) school 1
+  478.476    nameplate2 (hidden amount): no line of yours with it
+  478.617  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 4: same hit, under another name
+  478.617  UNIT_COMBAT target WOUND  (hidden amount) school 4
+  478.617  UNIT_COMBAT nameplate2 WOUND  (hidden amount) school 4
+  478.617    target (hidden amount): waiting: its line may come late
+  478.617    nameplate2 (hidden amount): waiting: its line may come late
+  478.682  UNIT_COMBAT nameplate2 WOUND  (hidden amount) school 1
+  478.682    nameplate2 (hidden amount): no line of yours with it
+  478.365    target (hidden amount): no line of yours with it
+  478.365    nameplate2 (hidden amount): no line of yours with it
+  478.617    target (hidden amount): no line of yours with it
+  478.617    nameplate2 (hidden amount): no line of yours with it
+  479.054  UNIT_COMBAT player WOUND  (hidden amount) school 1
+  479.345  UNIT_COMBAT nameplate5 WOUND CRITICAL (hidden amount) school 32: not your fight, unless a hit of yours lands with it
+  479.345    nameplate5 (hidden amount): not your fight
+  479.444  UNIT_COMBAT nameplate2 WOUND  (hidden amount) school 1: not your fight, unless a hit of yours lands with it
+  479.444    nameplate2 (hidden amount): not your fight
+  479.461  UNIT_COMBAT party4 WOUND ABSORB (hidden amount) school 1: not an enemy
+  479.461  UNIT_COMBAT targettarget WOUND ABSORB (hidden amount) school 1: not an enemy
+  479.488  UNIT_COMBAT party4 WOUND ABSORB (hidden amount) school 1: not an enemy
+  479.488  UNIT_COMBAT targettarget WOUND ABSORB (hidden amount) school 1: not an enemy
+  479.635  UNIT_COMBAT party2 WOUND  (hidden amount) school 1: not an enemy
+  479.680  UNIT_COMBAT nameplate2 WOUND  (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  479.680    nameplate2 (hidden amount): no line of yours with it
+  479.798  UNIT_COMBAT nameplate2 MISS  (hidden amount) school 1: not your fight
+  479.798  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 16: same hit, under another name
+  479.798  UNIT_COMBAT target WOUND  (hidden amount) school 16
+  479.798  UNIT_COMBAT nameplate3 WOUND  (hidden amount) school 16: not your fight, unless a hit of yours lands with it
+  479.798  UNIT_COMBAT nameplate5 WOUND CRITICAL (hidden amount) school 16: not your fight, unless a hit of yours lands with it
+  479.798    target (hidden amount): no line of yours with it
+  479.798    nameplate3 (hidden amount): not your fight
+  479.798    nameplate5 (hidden amount): not your fight
+  479.941  UNIT_COMBAT player HEAL  (hidden amount) school 1
+  479.977  SWING 0
+  479.977  hidden  |Ky922|k color 0.702 0.702 0.702
+  480.007  hidden  |Ky923|k color 0.702 0.702 0.702
+  480.007  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 4: same hit, under another name
+  480.007  UNIT_COMBAT target WOUND  (hidden amount) school 4
+  480.007    target (hidden amount): tick of Searing Totem
+  480.112  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 4: same hit, under another name
+  480.112  UNIT_COMBAT target WOUND  (hidden amount) school 4
+  480.112  hidden  |Ky924|k color 0.702 0.702 0.702
+  480.112    target (hidden amount): tick of Flame Shock
+  480.138  UNIT_COMBAT nameplate1 WOUND CRITICAL (hidden amount) school 1: same hit, under another name
+  480.138  UNIT_COMBAT target WOUND CRITICAL (hidden amount) school 1
+  480.138    target (hidden amount): shown
+  479.941    player heal: no cast of yours with it
+  480.328  UNIT_COMBAT nameplate2 WOUND  (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  480.328    nameplate2 (hidden amount): no line of yours with it
+  480.392  UNIT_COMBAT nameplate3 WOUND  (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  480.392  UNIT_COMBAT nameplate2 WOUND  (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  480.392  UNIT_COMBAT nameplate5 WOUND  (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  480.392  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 4: same hit, under another name
+  480.392  UNIT_COMBAT target WOUND  (hidden amount) school 4
+  480.392    target (hidden amount): waiting: its line may come late
+  480.392    nameplate3 (hidden amount): no line of yours with it
+  480.392    nameplate2 (hidden amount): no line of yours with it
+  480.392    nameplate5 (hidden amount): no line of yours with it
+  480.474  UNIT_COMBAT nameplate1 WOUND GLANCING (hidden amount) school 1: same hit, under another name
+  480.474  UNIT_COMBAT target WOUND GLANCING (hidden amount) school 1
+  480.474    target (hidden amount): no line of yours with it
+  480.613  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 4: same hit, under another name
+  480.613  UNIT_COMBAT target WOUND  (hidden amount) school 4
+  480.613  UNIT_COMBAT nameplate2 WOUND  (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  480.613    target (hidden amount): waiting: its line may come late
+  480.613    nameplate2 (hidden amount): no line of yours with it
+  480.759  UNIT_COMBAT party4 HEAL CRITICAL (hidden amount) school 1
+  480.759  UNIT_COMBAT targettarget HEAL CRITICAL (hidden amount) school 1: same hit, under another name
+  480.759    party4 (hidden amount): no heal of yours with it
+  480.392    target (hidden amount): no line of yours with it
+  480.613    target (hidden amount): no line of yours with it
+  481.033  UNIT_COMBAT nameplate2 WOUND  (hidden amount) school 1: not your fight, unless a hit of yours lands with it
+  481.033    nameplate2 (hidden amount): not your fight
+  481.184  UNIT_COMBAT nameplate2 WOUND  (hidden amount) school 64: not your fight, unless a hit of yours lands with it
+  481.184  UNIT_COMBAT nameplate3 WOUND  (hidden amount) school 64: not your fight, unless a hit of yours lands with it
+  481.184  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 64: same hit, under another name
+  481.184  UNIT_COMBAT target WOUND  (hidden amount) school 64
+  481.184  UNIT_COMBAT nameplate5 WOUND  (hidden amount) school 64: not your fight, unless a hit of yours lands with it
+  481.184    target (hidden amount): no line of yours with it
+  481.184    nameplate2 (hidden amount): not your fight
+  481.184    nameplate3 (hidden amount): not your fight
+  481.184    nameplate5 (hidden amount): not your fight
+  481.398  UNIT_COMBAT nameplate2 PARRY  (hidden amount) school 1: not your fight
+  481.462  UNIT_COMBAT party3 WOUND  (hidden amount) school 1: not an enemy
+  481.930  UNIT_COMBAT party4 WOUND  (hidden amount) school 1: not an enemy
+  481.930  UNIT_COMBAT targettarget WOUND  (hidden amount) school 1: not an enemy
+  481.930  UNIT_COMBAT party2 WOUND CRITICAL (hidden amount) school 1: not an enemy
+  482.028  UNIT_COMBAT party2 WOUND  (hidden amount) school 1: not an enemy
+  482.345  UNIT_COMBAT nameplate5 WOUND  (hidden amount) school 32: not your fight, unless a hit of yours lands with it
+  482.345    nameplate5 (hidden amount): not your fight
+  482.381  UNIT_COMBAT nameplate5 WOUND  (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  482.381  UNIT_COMBAT nameplate3 WOUND CRITICAL (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  482.381  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  482.381    nameplate5 (hidden amount): no line of yours with it
+  482.381    nameplate3 (hidden amount): no line of yours with it
+  482.381    nameplate1 (hidden amount): no line of yours with it
+  482.429  UNIT_COMBAT nameplate2 WOUND  (hidden amount) school 1: not your fight, unless a hit of yours lands with it
+  482.429  UNIT_COMBAT targettarget WOUND  (hidden amount) school 1: same hit, under another name
+  482.429    nameplate2 (hidden amount): not your fight
+  482.447  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 64: not your fight, unless a hit of yours lands with it
+  482.447  UNIT_COMBAT nameplate5 WOUND  (hidden amount) school 64: not your fight, unless a hit of yours lands with it
+  482.447  UNIT_COMBAT nameplate3 WOUND  (hidden amount) school 64: not your fight, unless a hit of yours lands with it
+  482.447  UNIT_COMBAT nameplate2 WOUND  (hidden amount) school 64: not your fight, unless a hit of yours lands with it
+  482.447  UNIT_COMBAT targettarget WOUND  (hidden amount) school 64: same hit, under another name
+  482.447    nameplate1 (hidden amount): not your fight
+  482.447    nameplate5 (hidden amount): not your fight
+  482.447    nameplate3 (hidden amount): not your fight
+  482.447    nameplate2 (hidden amount): not your fight
+  482.623  UNIT_COMBAT nameplate2 WOUND  (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  482.623  UNIT_COMBAT targettarget WOUND  (hidden amount) school 4: same hit, under another name
+  482.623    nameplate2 (hidden amount): no line of yours with it
+  482.905  UNIT_COMBAT party3 WOUND  (hidden amount) school 1: not an enemy
+  482.905  UNIT_COMBAT targettarget WOUND  (hidden amount) school 1: not an enemy
+  483.113  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  483.113  hidden  |Ky924|k color 0.702 0.702 0.702
+  483.113    nameplate1 (hidden amount): with your hit of Searing Totem
+  483.190  SWING 0
+  483.190  hidden  |Ky925|k color 0.702 0.702 0.702
+  483.208  hidden  |Ky926|k color 0.702 0.702 0.702
+  483.208  UNIT_COMBAT nameplate2 WOUND CRITICAL (hidden amount) school 4: same hit, under another name
+  483.208  UNIT_COMBAT target WOUND CRITICAL (hidden amount) school 4
+  483.208    target (hidden amount): tick of Searing Totem
+  483.315  UNIT_COMBAT nameplate2 WOUND  (hidden amount) school 4: same hit, under another name
+  483.315  UNIT_COMBAT target WOUND  (hidden amount) school 4
+  483.315    target (hidden amount): waiting: its line may come late
+  483.686  UNIT_COMBAT nameplate2 WOUND  (hidden amount) school 1: same hit, under another name
+  483.686  UNIT_COMBAT target WOUND  (hidden amount) school 1
+  483.686    target (hidden amount): shown
+  483.713  UNIT_COMBAT nameplate3 WOUND  (hidden amount) school 1: not your fight, unless a hit of yours lands with it
+  483.713    nameplate3 (hidden amount): not your fight
+  483.315    target (hidden amount): no line of yours with it
+  483.731  UNIT_COMBAT nameplate3 WOUND  (hidden amount) school 64: not your fight, unless a hit of yours lands with it
+  483.731  UNIT_COMBAT nameplate4 WOUND CRITICAL (hidden amount) school 64: not your fight, unless a hit of yours lands with it
+  483.731  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 64: not your fight, unless a hit of yours lands with it
+  483.731  UNIT_COMBAT nameplate2 WOUND CRITICAL (hidden amount) school 64: same hit, under another name
+  483.731  UNIT_COMBAT target WOUND CRITICAL (hidden amount) school 64
+  483.731    target (hidden amount): no line of yours with it
+  483.731    nameplate3 (hidden amount): not your fight
+  483.731    nameplate4 (hidden amount): not your fight
+  483.731    nameplate1 (hidden amount): not your fight
+  483.750  UNIT_COMBAT party4 HEAL  (hidden amount) school 1
+  483.750    party4 (hidden amount): no heal of yours with it
+  484.118  UNIT_COMBAT nameplate2 WOUND  (hidden amount) school 1: same hit, under another name
+  484.118  UNIT_COMBAT target WOUND  (hidden amount) school 1
+  484.118    target (hidden amount): no line of yours with it
+  484.156  UNIT_COMBAT party2 HEAL  (hidden amount) school 1
+  484.156    party2 (hidden amount): no heal of yours with it
+  484.202  UNIT_COMBAT party4 WOUND  (hidden amount) school 1: not an enemy
+  484.328  UNIT_COMBAT party2 WOUND CRITICAL (hidden amount) school 1: not an enemy
+  484.390  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  484.390  UNIT_COMBAT nameplate3 WOUND  (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  484.390  UNIT_COMBAT nameplate4 WOUND  (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  484.390    nameplate1 (hidden amount): no line of yours with it
+  484.390    nameplate3 (hidden amount): no line of yours with it
+  484.390    nameplate4 (hidden amount): no line of yours with it
+  484.427  UNIT_COMBAT nameplate3 WOUND  (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  484.427    nameplate3 (hidden amount): no line of yours with it
+  484.660  UNIT_COMBAT nameplate2 WOUND CRITICAL (hidden amount) school 1: same hit, under another name
+  484.660  UNIT_COMBAT target WOUND CRITICAL (hidden amount) school 1
+  484.660    target (hidden amount): no line of yours with it
+  484.784  hidden  |Ky909|k color 0.702 0.702 0.702
+  484.784  UNIT_COMBAT nameplate2 WOUND  (hidden amount) school 8: same hit, under another name
+  484.784  UNIT_COMBAT target WOUND  (hidden amount) school 8
+  484.784    target (hidden amount): waiting: your seal's, your shield's or your gear's?
+  485.014  UNIT_COMBAT nameplate2 WOUND  (hidden amount) school 64: same hit, under another name
+  485.014  UNIT_COMBAT target WOUND  (hidden amount) school 64
+  485.014  UNIT_COMBAT nameplate3 WOUND CRITICAL (hidden amount) school 64: not your fight, unless a hit of yours lands with it
+  485.014  UNIT_COMBAT nameplate4 WOUND  (hidden amount) school 64: not your fight, unless a hit of yours lands with it
+  485.014  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 64: not your fight, unless a hit of yours lands with it
+  485.014    target (hidden amount): no line of yours with it
+  485.014    nameplate3 (hidden amount): not your fight
+  485.014    nameplate4 (hidden amount): not your fight
+  485.014    nameplate1 (hidden amount): not your fight
+  485.057  UNIT_COMBAT nameplate2 WOUND  (hidden amount) school 4: same hit, under another name
+  485.057  UNIT_COMBAT target WOUND  (hidden amount) school 4
+  485.057    target (hidden amount): waiting: its line may come late
+  485.133  UNIT_COMBAT nameplate2 MISS  (hidden amount) school 1: same hit, under another name
+  485.133  UNIT_COMBAT target MISS  (hidden amount) school 1
+  485.133    target (hidden amount): no line of yours with it
+  485.354  UNIT_COMBAT nameplate4 WOUND  (hidden amount) school 32: not your fight, unless a hit of yours lands with it
+  485.354    nameplate4 (hidden amount): not your fight
+  485.448  UNIT_COMBAT player WOUND ABSORB (hidden amount) school 1
+  484.784    target (hidden amount): shield of Lightning Shield
+  485.448  UNIT_COMBAT targettarget WOUND ABSORB (hidden amount) school 1: not an enemy
+  485.057    target (hidden amount): no line of yours with it
+  485.584  SENT 8045 to ? (names hidden, mouse not on a friend, target not a friend) [sent hidden]
+  485.584  CAST 8045 Earth Shock
+  485.584  hidden  |Ky927|k color 0.702 0.702 0.702
+  485.584  UNIT_COMBAT nameplate2 WOUND CRITICAL (hidden amount) school 8: same hit, under another name
+  485.584  UNIT_COMBAT target WOUND CRITICAL (hidden amount) school 8
+  485.584    target (hidden amount): cast of Earth Shock
+  486.105  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  486.105  hidden  |Ky924|k color 0.702 0.702 0.702
+  486.105    nameplate1 (hidden amount): with your hit of Searing Totem
+  486.229  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 1: not your fight, unless a hit of yours lands with it
+  486.229    nameplate1 (hidden amount): not your fight
+  486.290  UNIT_COMBAT nameplate2 WOUND  (hidden amount) school 64: same hit, under another name
+  486.290  UNIT_COMBAT target WOUND  (hidden amount) school 64
+  486.290  UNIT_COMBAT nameplate3 WOUND  (hidden amount) school 64: not your fight, unless a hit of yours lands with it
+  486.290  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 64: not your fight, unless a hit of yours lands with it
+  486.290  UNIT_COMBAT nameplate4 WOUND  (hidden amount) school 64: not your fight, unless a hit of yours lands with it
+  486.290    target (hidden amount): no line of yours with it
+  486.290    nameplate3 (hidden amount): not your fight
+  486.290    nameplate1 (hidden amount): not your fight
+  486.290    nameplate4 (hidden amount): not your fight
+  486.316  UNIT_COMBAT nameplate2 WOUND  (hidden amount) school 4: same hit, under another name
+  486.316  UNIT_COMBAT target WOUND  (hidden amount) school 4
+  486.316    target (hidden amount): waiting: its line may come late
+  486.378  UNIT_COMBAT nameplate4 WOUND  (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  486.378  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  486.378  UNIT_COMBAT nameplate3 WOUND  (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  486.378    nameplate4 (hidden amount): no line of yours with it
+  486.378    nameplate1 (hidden amount): no line of yours with it
+  486.378    nameplate3 (hidden amount): no line of yours with it
+  486.431  UNIT_COMBAT nameplate3 WOUND  (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  486.431    nameplate3 (hidden amount): no line of yours with it
+  486.599  UNIT_COMBAT party2 WOUND  (hidden amount) school 1: not an enemy
+  486.316    target (hidden amount): no line of yours with it
+  486.727  UNIT_COMBAT party4 WOUND BLOCK_REDUCED (hidden amount) school 1: not an enemy
+  486.754  UNIT_COMBAT party4 HEAL  (hidden amount) school 1
+  486.754    party4 (hidden amount): no heal of yours with it
+  486.818  UNIT_COMBAT party2 WOUND  (hidden amount) school 1: not an enemy
+  486.827  UNIT_COMBAT nameplate2 WOUND  (hidden amount) school 1: same hit, under another name
+  486.827  UNIT_COMBAT target WOUND  (hidden amount) school 1
+  486.827    target (hidden amount): no line of yours with it
+  487.188  SWING 0
+  487.188  hidden  |Ky928|k color 0.702 0.702 0.702
+  487.188  hidden  |Ky929|k color 1.000 1.000 1.000
+  487.565  UNIT_COMBAT nameplate1 WOUND CRITICAL (hidden amount) school 64: not your fight, unless a hit of yours lands with it
+  487.565  UNIT_COMBAT nameplate4 WOUND  (hidden amount) school 64: not your fight, unless a hit of yours lands with it
+  487.565  UNIT_COMBAT nameplate3 WOUND  (hidden amount) school 64: not your fight, unless a hit of yours lands with it
+  487.565    nameplate1 (hidden amount): not your fight
+  487.565    nameplate4 (hidden amount): not your fight
+  487.565    nameplate3 (hidden amount): not your fight
+  488.330  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 1: not your fight, unless a hit of yours lands with it
+  488.330    nameplate1 (hidden amount): not your fight
+  488.346  UNIT_COMBAT nameplate4 WOUND  (hidden amount) school 32: not your fight, unless a hit of yours lands with it
+  488.346    nameplate4 (hidden amount): not your fight
+  488.404  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 1: not your fight, unless a hit of yours lands with it
+  488.404    nameplate1 (hidden amount): not your fight
+  488.670  UNIT_COMBAT party2 WOUND  (hidden amount) school 1: not an enemy
+  488.670  UNIT_COMBAT targettarget WOUND  (hidden amount) school 1: not an enemy
+  488.807  UNIT_COMBAT party4 WOUND  (hidden amount) school 1: not an enemy
+  488.842  UNIT_COMBAT nameplate3 WOUND  (hidden amount) school 64: same hit, under another name
+  488.842  UNIT_COMBAT target WOUND  (hidden amount) school 64
+  488.842  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 64: not your fight, unless a hit of yours lands with it
+  488.842  UNIT_COMBAT nameplate4 WOUND  (hidden amount) school 64: not your fight, unless a hit of yours lands with it
+  488.842    target (hidden amount): no line of yours with it
+  488.842    nameplate1 (hidden amount): not your fight
+  488.842    nameplate4 (hidden amount): not your fight
+  488.851  UNIT_COMBAT party2 WOUND  (hidden amount) school 1: not an enemy
+  488.851  UNIT_COMBAT targettarget WOUND  (hidden amount) school 1: not an enemy
+  489.163  UNIT_COMBAT nameplate3 PARRY  (hidden amount) school 1: same hit, under another name
+  489.163  UNIT_COMBAT target PARRY  (hidden amount) school 1
+  489.163    target (hidden amount): no line of yours with it
+  489.325  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 1: not your fight, unless a hit of yours lands with it
+  489.325    nameplate1 (hidden amount): not your fight
+  489.551  UNIT_COMBAT party2 HEAL  (hidden amount) school 1
+  489.551  UNIT_COMBAT targettarget HEAL  (hidden amount) school 1: same hit, under another name
+  489.551    party2 (hidden amount): no heal of yours with it
+  489.722  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 1: not your fight, unless a hit of yours lands with it
+  489.722    nameplate1 (hidden amount): not your fight
+  489.749  UNIT_COMBAT party4 HEAL  (hidden amount) school 1
+  489.749    party4 (hidden amount): no heal of yours with it
+  490.012  UNIT_COMBAT party2 HEAL  (hidden amount) school 1
+  490.012  UNIT_COMBAT targettarget HEAL  (hidden amount) school 1: same hit, under another name
+  490.012    party2 (hidden amount): no heal of yours with it
+  490.375  UNIT_COMBAT party2 MISS  (hidden amount) school 1: not an enemy
+  490.375  UNIT_COMBAT targettarget MISS  (hidden amount) school 1: not an enemy
+  490.599  SWING 0
+  490.599  hidden  |Ky930|k color 0.702 0.702 0.702
+  490.631  hidden  |Ky931|k color 0.702 0.702 0.702
+  490.631  UNIT_COMBAT nameplate3 WOUND  (hidden amount) school 4: same hit, under another name
+  490.631  UNIT_COMBAT target WOUND  (hidden amount) school 4
+  490.631    target (hidden amount): tick of Searing Totem
+  490.717  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 1: not your fight, unless a hit of yours lands with it
+  490.717    nameplate1 (hidden amount): not your fight
+  490.770  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 1: not your fight, unless a hit of yours lands with it
+  490.770  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 1: not your fight, unless a hit of yours lands with it
+  490.770    nameplate1 (hidden amount): not your fight
+  490.770    nameplate1 (hidden amount): not your fight
+  490.815  UNIT_COMBAT party4 WOUND  (hidden amount) school 1: not an enemy
+  490.860  UNIT_COMBAT party2 WOUND  (hidden amount) school 1: not an enemy
+  490.860  UNIT_COMBAT targettarget WOUND  (hidden amount) school 1: not an enemy
+  491.078  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 1: not your fight, unless a hit of yours lands with it
+  491.078    nameplate1 (hidden amount): not your fight
+  491.087  UNIT_COMBAT nameplate4 WOUND  (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  491.087    nameplate4 (hidden amount): no line of yours with it
+  491.096  UNIT_COMBAT nameplate3 WOUND  (hidden amount) school 1: same hit, under another name
+  491.096  UNIT_COMBAT target WOUND  (hidden amount) school 1
+  491.096    target (hidden amount): shown
+  491.343  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 1: not your fight, unless a hit of yours lands with it
+  491.352  UNIT_COMBAT nameplate4 WOUND  (hidden amount) school 32: not your fight, unless a hit of yours lands with it
+  491.343    nameplate1 (hidden amount): not your fight
+  491.352    nameplate4 (hidden amount): not your fight
+  491.569  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 1: not your fight, unless a hit of yours lands with it
+  491.569    nameplate1 (hidden amount): not your fight
+  491.928  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 1: not your fight, unless a hit of yours lands with it
+  491.928    nameplate1 (hidden amount): not your fight
+  492.383  UNIT_COMBAT party2 WOUND  (hidden amount) school 1: not an enemy
+  492.383  UNIT_COMBAT targettarget WOUND  (hidden amount) school 1: not an enemy
+  492.546  UNIT_COMBAT party2 HEAL  (hidden amount) school 1
+  492.546  UNIT_COMBAT targettarget HEAL  (hidden amount) school 1: same hit, under another name
+  492.546    party2 (hidden amount): no heal of yours with it
+  492.799  SENT 8052 to mouseover [sent hidden]
+  492.799  CAST 8052 Flame Shock
+  492.799  hidden  |Ky932|k color 0.702 0.702 0.702
+  492.799  UNIT_COMBAT nameplate3 WOUND  (hidden amount) school 4: same hit, under another name
+  492.799  UNIT_COMBAT target WOUND  (hidden amount) school 4
+  492.799    target (hidden amount): cast of Flame Shock
+  493.098  UNIT_COMBAT party2 WOUND  (hidden amount) school 1: not an enemy
+  493.098  UNIT_COMBAT targettarget WOUND  (hidden amount) school 1: not an enemy
+  493.294  UNIT_COMBAT party4 WOUND  (hidden amount) school 1: not an enemy
+  493.448  UNIT_COMBAT nameplate4 WOUND CRITICAL (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  493.448    nameplate4 (hidden amount): no line of yours with it
+  493.473  UNIT_COMBAT nameplate4 WOUND  (hidden amount) school 1: not your fight, unless a hit of yours lands with it
+  493.473    nameplate4 (hidden amount): not your fight
+  493.792  UNIT_COMBAT nameplate3 MISS  (hidden amount) school 1: same hit, under another name
+  493.792  UNIT_COMBAT target MISS  (hidden amount) school 1
+  493.801  SWING 0
+  493.801  hidden  |Ky933|k color 0.702 0.702 0.702
+  493.792    target (hidden amount): no line of yours with it
+  493.831  hidden  |Ky931|k color 0.702 0.702 0.702
+  493.831  UNIT_COMBAT nameplate3 WOUND  (hidden amount) school 4: same hit, under another name
+  493.831  UNIT_COMBAT target WOUND  (hidden amount) school 4
+  493.831    target (hidden amount): tick of Searing Totem
+  494.020  UNIT_COMBAT nameplate3 WOUND  (hidden amount) school 1: same hit, under another name
+  494.020  UNIT_COMBAT target WOUND  (hidden amount) school 1
+  494.020    target (hidden amount): shown
+  494.165  UNIT_COMBAT nameplate3 WOUND  (hidden amount) school 1: same hit, under another name
+  494.165  UNIT_COMBAT target WOUND  (hidden amount) school 1
+  494.165    target (hidden amount): no line of yours with it
+  494.348  UNIT_COMBAT nameplate4 WOUND  (hidden amount) school 32: not your fight, unless a hit of yours lands with it
+  494.348    nameplate4 (hidden amount): not your fight
+  494.389  UNIT_COMBAT party2 WOUND  (hidden amount) school 1: not an enemy
+  494.389  UNIT_COMBAT targettarget WOUND  (hidden amount) school 1: not an enemy
+  494.607  UNIT_COMBAT nameplate3 WOUND  (hidden amount) school 1: same hit, under another name
+  494.607  UNIT_COMBAT target WOUND  (hidden amount) school 1
+  494.607    target (hidden amount): no line of yours with it
+  494.937  UNIT_COMBAT nameplate3 WOUND  (hidden amount) school 1: same hit, under another name
+  494.937  UNIT_COMBAT target WOUND  (hidden amount) school 1
+  494.937    target (hidden amount): no line of yours with it
+  495.102  UNIT_COMBAT party4 MISS  (hidden amount) school 1: not an enemy
+  495.427  UNIT_COMBAT nameplate4 WOUND  (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  495.427  UNIT_COMBAT nameplate3 WOUND  (hidden amount) school 4: same hit, under another name
+  495.427  UNIT_COMBAT target WOUND  (hidden amount) school 4
+  495.427    target (hidden amount): waiting: its line may come late
+  495.427    nameplate4 (hidden amount): no line of yours with it
+  495.529  UNIT_COMBAT party2 HEAL  (hidden amount) school 1
+  495.529  UNIT_COMBAT targettarget HEAL  (hidden amount) school 1: same hit, under another name
+  495.537  UNIT_COMBAT party2 HEAL  (hidden amount) school 1
+  495.537  UNIT_COMBAT targettarget HEAL  (hidden amount) school 1: same hit, under another name
+  495.529    party2 (hidden amount): no heal of yours with it
+  495.537    party2 (hidden amount): no heal of yours with it
+  495.796  UNIT_COMBAT nameplate3 WOUND  (hidden amount) school 4: same hit, under another name
+  495.796  UNIT_COMBAT target WOUND  (hidden amount) school 4
+  495.796  hidden  |Ky934|k color 0.702 0.702 0.702
+  495.796    target (hidden amount): tick of Flame Shock
+  495.427    target (hidden amount): no line of yours with it
+  495.905  UNIT_COMBAT nameplate4 WOUND  (hidden amount) school 4: not your fight, unless a hit of yours lands with it
+  495.905    nameplate4 (hidden amount): no line of yours with it
+  496.094  UNIT_COMBAT nameplate3 WOUND CRITICAL (hidden amount) school 1: same hit, under another name
+  496.094  UNIT_COMBAT target WOUND CRITICAL (hidden amount) school 1
+  496.094    target (hidden amount): no line of yours with it
+  496.396  UNIT_COMBAT party2 WOUND  (hidden amount) school 1: not an enemy
+  496.396  UNIT_COMBAT targettarget WOUND  (hidden amount) school 1: not an enemy
+  496.423  UNIT_COMBAT nameplate3 WOUND CRITICAL (hidden amount) school 1: same hit, under another name
+  496.423  UNIT_COMBAT target WOUND CRITICAL (hidden amount) school 1
+  496.423    target (hidden amount): no line of yours with it
+  496.678  UNIT_COMBAT nameplate3 WOUND  (hidden amount) school 1: same hit, under another name
+  496.678  UNIT_COMBAT target WOUND  (hidden amount) school 1
+  496.678    target (hidden amount): no line of yours with it
+  496.876  UNIT_COMBAT party4 DODGE  (hidden amount) school 1: not an enemy
+  497.010  SWING 0
+  497.010  hidden  |Ky935|k color 0.702 0.702 0.702
+  497.026  UNIT_COMBAT nameplate3 WOUND  (hidden amount) school 64: same hit, under another name
+  497.026  UNIT_COMBAT target WOUND  (hidden amount) school 64
+  497.026  UNIT_COMBAT nameplate4 WOUND CRITICAL (hidden amount) school 64: not your fight, unless a hit of yours lands with it
+  497.040  hidden  |Ky936|k color 1.000 1.000 1.000
+  497.040  hidden  |Ky937|k color 0.702 0.702 0.702
+  497.040  UNIT_COMBAT nameplate3 WOUND CRITICAL (hidden amount) school 4: same hit, under another name
+  497.040  UNIT_COMBAT target WOUND CRITICAL (hidden amount) school 4
+  497.026    target (hidden amount): no line of yours with it
+  497.026    nameplate4 (hidden amount): not your fight
+  497.040    target (hidden amount): tick of Searing Totem
+  497.119  UNIT_COMBAT nameplate3 PARRY  (hidden amount) school 1: not your fight
+  497.119    DEATH nameplate3 [dead yes, hit by you never]
+  497.435  UNIT_COMBAT nameplate4 WOUND CRITICAL (hidden amount) school 4: same hit, under another name
+  497.435  UNIT_COMBAT target WOUND CRITICAL (hidden amount) school 4
+  497.435    target (hidden amount): waiting: its line may come late
+  497.435    target (hidden amount): no line of yours with it
+  498.294  UNIT_COMBAT nameplate4 WOUND  (hidden amount) school 1: same hit, under another name
+  498.294  UNIT_COMBAT target WOUND  (hidden amount) school 1
+  498.294  UNIT_COMBAT nameplate4 WOUND  (hidden amount) school 1: same hit, under another name
+  498.294  UNIT_COMBAT target WOUND  (hidden amount) school 1
+  498.294    target (hidden amount): no line of yours with it
+  498.294    target (hidden amount): no line of yours with it
+  498.344  UNIT_COMBAT nameplate4 WOUND  (hidden amount) school 1: same hit, under another name
+  498.344  UNIT_COMBAT target WOUND  (hidden amount) school 1
+  498.344  UNIT_COMBAT nameplate4 WOUND  (hidden amount) school 1: same hit, under another name
+  498.344  UNIT_COMBAT target WOUND  (hidden amount) school 1
+  498.344    target (hidden amount): no line of yours with it
+  498.344    target (hidden amount): no line of yours with it
+  498.386  UNIT_COMBAT nameplate4 WOUND  (hidden amount) school 4: same hit, under another name
+  498.386  UNIT_COMBAT target WOUND  (hidden amount) school 4
+  498.386    target (hidden amount): waiting: its line may come late
+  498.529  UNIT_COMBAT nameplate4 WOUND  (hidden amount) school 1: same hit, under another name
+  498.529  UNIT_COMBAT target WOUND  (hidden amount) school 1
+  498.538  UNIT_COMBAT party2 HEAL CRITICAL (hidden amount) school 1
+  498.538  UNIT_COMBAT targettarget HEAL CRITICAL (hidden amount) school 1: same hit, under another name
+  498.529    target (hidden amount): no line of yours with it
+  498.538    party2 (hidden amount): no heal of yours with it
+  498.386    target (hidden amount): no line of yours with it
+  498.851  UNIT_COMBAT nameplate4 WOUND  (hidden amount) school 64: same hit, under another name
+  498.851  UNIT_COMBAT target WOUND  (hidden amount) school 64
+  498.851    target (hidden amount): no line of yours with it
+  499.088  UNIT_COMBAT nameplate4 WOUND  (hidden amount) school 1: same hit, under another name
+  499.088  UNIT_COMBAT target WOUND  (hidden amount) school 1
+  499.088    target (hidden amount): no line of yours with it
+  499.115  UNIT_COMBAT party2 WOUND  (hidden amount) school 1: not an enemy
+  499.115  UNIT_COMBAT targettarget WOUND  (hidden amount) school 1: not an enemy
+  499.486  UNIT_COMBAT nameplate4 WOUND  (hidden amount) school 4: same hit, under another name
+  499.486  UNIT_COMBAT target WOUND  (hidden amount) school 4
+  499.486    target (hidden amount): waiting: its line may come late
+  499.486    target (hidden amount): no line of yours with it
+  500.205  SWING 0
+  500.205  hidden  |Ky938|k color 0.702 0.702 0.702
+  500.205  hidden  |Ky939|k color 1.000 1.000 1.000
+  500.255  UNIT_COMBAT nameplate4 WOUND  (hidden amount) school 1: not your fight, unless a hit of yours lands with it
+  500.255    DEATH nameplate4 [dead yes, hit by you never]
+  500.255    nameplate4 (hidden amount): not your fight
+  500.271  UNIT_COMBAT nameplate4 WOUND  (hidden amount) school 1: not your fight, unless a hit of yours lands with it
+  500.271    DEATH nameplate4 [dead yes, hit by you never]
+  500.271    nameplate4 (hidden amount): not your fight
+  500.446  UNIT_COMBAT nameplate4 WOUND GLANCING (hidden amount) school 1: not your fight, unless a hit of yours lands with it
+  500.446    DEATH nameplate4 [dead yes, hit by you never]
+  500.446    nameplate4 (hidden amount): not your fight
+  501.533  UNIT_COMBAT party2 HEAL CRITICAL (hidden amount) school 1
+  501.533    party2 (hidden amount): no heal of yours with it
+  515.072  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 1: not your fight, unless a hit of yours lands with it
+  515.072    nameplate1 (hidden amount): not your fight
+  517.130  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 1: not your fight, unless a hit of yours lands with it
+  517.130    nameplate1 (hidden amount): not your fight
+  517.601  UNIT_COMBAT nameplate1 MISS  (hidden amount) school 1: not your fight
+  517.640  UNIT_COMBAT party4 WOUND BLOCK_REDUCED (hidden amount) school 1: not an enemy
+  519.142  SENT 8052 to ? (names hidden, mouse not on a friend, target not a friend) [sent hidden]
+  519.142  CAST 8052 Flame Shock
+  519.142  hidden  |Ky940|k color 0.702 0.702 0.702
+  519.142  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 4: same hit, under another name
+  519.142  UNIT_COMBAT target WOUND  (hidden amount) school 4
+  519.159  SWING 0
+  519.159  hidden  |Ky941|k color 0.702 0.702 0.702
+  519.142    target (hidden amount): cast of Flame Shock
+  519.196  hidden  |Ky942|k color 0.702 0.702 0.702
+  519.196  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 4: same hit, under another name
+  519.196  UNIT_COMBAT target WOUND  (hidden amount) school 4
+  519.196    target (hidden amount): tick of Searing Totem
+  519.516  UNIT_COMBAT party4 WOUND  (hidden amount) school 1: not an enemy
+  519.644  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 1: same hit, under another name
+  519.644  UNIT_COMBAT target WOUND  (hidden amount) school 1
+  519.644    target (hidden amount): shown
+  519.967  UNIT_COMBAT nameplate1 DODGE  (hidden amount) school 1: same hit, under another name
+  519.967  UNIT_COMBAT target DODGE  (hidden amount) school 1
+  519.967    target (hidden amount): no line of yours with it
+  521.230  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 1: same hit, under another name
+  521.230  UNIT_COMBAT target WOUND  (hidden amount) school 1
+  521.230    target (hidden amount): no line of yours with it
+  521.528  UNIT_COMBAT player WOUND  (hidden amount) school 1
+  521.528  UNIT_COMBAT targettarget WOUND  (hidden amount) school 1: not an enemy
+  521.839  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 1: same hit, under another name
+  521.839  UNIT_COMBAT target WOUND  (hidden amount) school 1
+  521.839  UNIT_COMBAT nameplate1 WOUND CRITICAL (hidden amount) school 1: same hit, under another name
+  521.839  UNIT_COMBAT target WOUND CRITICAL (hidden amount) school 1
+  521.839    target (hidden amount): no line of yours with it
+  521.839    target (hidden amount): no line of yours with it
+  522.151  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 4: same hit, under another name
+  522.151  UNIT_COMBAT target WOUND  (hidden amount) school 4
+  522.151  hidden  |Ky943|k color 0.702 0.702 0.702
+  522.151    target (hidden amount): tick of Flame Shock
+  522.371  SWING 0
+  522.371  hidden  |Ky944|k color 0.702 0.702 0.702
+  522.371  UNIT_COMBAT nameplate1 WOUND CRITICAL (hidden amount) school 1: same hit, under another name
+  522.371  UNIT_COMBAT target WOUND CRITICAL (hidden amount) school 1
+  522.371    target (hidden amount): shown
+  522.406  hidden  |Ky945|k color 0.702 0.702 0.702
+  522.406  UNIT_COMBAT nameplate1 WOUND CRITICAL (hidden amount) school 4: same hit, under another name
+  522.406  UNIT_COMBAT target WOUND CRITICAL (hidden amount) school 4
+  522.406    target (hidden amount): tick of Searing Totem
+  522.475  UNIT_COMBAT nameplate1 WOUND CRITICAL (hidden amount) school 1: same hit, under another name
+  522.475  UNIT_COMBAT target WOUND CRITICAL (hidden amount) school 1
+  522.475    target (hidden amount): shown
+  522.631  UNIT_COMBAT nameplate1 WOUND CRITICAL (hidden amount) school 8: same hit, under another name
+  522.631  UNIT_COMBAT target WOUND CRITICAL (hidden amount) school 8
+  522.631    target (hidden amount): no line of yours with it
+  522.720  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 1: same hit, under another name
+  522.720  UNIT_COMBAT target WOUND  (hidden amount) school 1
+  522.720    target (hidden amount): no line of yours with it
+  522.736  UNIT_COMBAT nameplate1 WOUND GLANCING (hidden amount) school 1: same hit, under another name
+  522.736  UNIT_COMBAT target WOUND GLANCING (hidden amount) school 1
+  522.736    target (hidden amount): no line of yours with it
+  523.423  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 1: same hit, under another name
+  523.423  UNIT_COMBAT target WOUND  (hidden amount) school 1
+  523.423    target (hidden amount): no line of yours with it
+  523.526  UNIT_COMBAT party4 WOUND ABSORB (hidden amount) school 1: not an enemy
+  523.526  UNIT_COMBAT targettarget WOUND ABSORB (hidden amount) school 1: not an enemy
+  523.951  UNIT_COMBAT nameplate1 WOUND CRITICAL (hidden amount) school 1: same hit, under another name
+  523.951  UNIT_COMBAT target WOUND CRITICAL (hidden amount) school 1
+  523.951    target (hidden amount): no line of yours with it
+  524.271  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 1: same hit, under another name
+  524.271  UNIT_COMBAT target WOUND  (hidden amount) school 1
+  524.271    target (hidden amount): no line of yours with it
+  524.770  UNIT_COMBAT nameplate1 WOUND CRITICAL (hidden amount) school 1: same hit, under another name
+  524.770  UNIT_COMBAT target WOUND CRITICAL (hidden amount) school 1
+  524.770    target (hidden amount): no line of yours with it
+  524.980  UNIT_COMBAT nameplate1 PARRY  (hidden amount) school 1: same hit, under another name
+  524.980  UNIT_COMBAT target PARRY  (hidden amount) school 1
+  524.980    target (hidden amount): no line of yours with it
+  525.072  UNIT_COMBAT party4 PARRY  (hidden amount) school 1: not an enemy
+  525.072  UNIT_COMBAT targettarget PARRY  (hidden amount) school 1: not an enemy
+  525.149  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 4: same hit, under another name
+  525.149  UNIT_COMBAT target WOUND  (hidden amount) school 4
+  525.149  hidden  |Ky943|k color 0.702 0.702 0.702
+  525.149    target (hidden amount): tick of Flame Shock
+  525.173  UNIT_COMBAT nameplate1 WOUND CRITICAL (hidden amount) school 1: same hit, under another name
+  525.173  UNIT_COMBAT target WOUND CRITICAL (hidden amount) school 1
+  525.173    target (hidden amount): no line of yours with it
+  525.572  SWING 0
+  525.572  hidden  |Ky946|k color 0.702 0.702 0.702
+  525.607  hidden  |Ky942|k color 0.702 0.702 0.702
+  525.607  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 4: same hit, under another name
+  525.607  UNIT_COMBAT target WOUND  (hidden amount) school 4
+  525.607    target (hidden amount): tick of Searing Totem
+  525.631  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 8: same hit, under another name
+  525.631  UNIT_COMBAT target WOUND  (hidden amount) school 8
+  525.631    target (hidden amount): no line of yours with it
+  525.943  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 1: same hit, under another name
+  525.943  UNIT_COMBAT target WOUND  (hidden amount) school 1
+  525.943    target (hidden amount): shown
+  526.068  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 1: same hit, under another name
+  526.068  UNIT_COMBAT target WOUND  (hidden amount) school 1
+  526.068    target (hidden amount): no line of yours with it
+  526.138  UNIT_COMBAT nameplate1 WOUND CRITICAL (hidden amount) school 64: same hit, under another name
+  526.138  UNIT_COMBAT target WOUND CRITICAL (hidden amount) school 64
+  526.138    target (hidden amount): no line of yours with it
+  526.232  UNIT_COMBAT nameplate1 WOUND CRITICAL (hidden amount) school 1: same hit, under another name
+  526.232  UNIT_COMBAT target WOUND CRITICAL (hidden amount) school 1
+  526.232    target (hidden amount): no line of yours with it
+  526.467  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 32: same hit, under another name
+  526.467  UNIT_COMBAT target WOUND  (hidden amount) school 32
+  526.467    target (hidden amount): no line of yours with it
+  526.915  UNIT_COMBAT nameplate1 MISS  (hidden amount) school 1: same hit, under another name
+  526.915  UNIT_COMBAT target MISS  (hidden amount) school 1
+  526.915    target (hidden amount): no line of yours with it
+  526.939  UNIT_COMBAT nameplate1 MISS  (hidden amount) school 1: same hit, under another name
+  526.939  UNIT_COMBAT target MISS  (hidden amount) school 1
+  526.939    target (hidden amount): no line of yours with it
+  527.221  UNIT_COMBAT party4 WOUND ABSORB (hidden amount) school 1: not an enemy
+  527.221  UNIT_COMBAT targettarget WOUND ABSORB (hidden amount) school 1: not an enemy
+  527.276  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 1: same hit, under another name
+  527.276  UNIT_COMBAT target WOUND  (hidden amount) school 1
+  527.276    target (hidden amount): no line of yours with it
+  527.973  UNIT_COMBAT nameplate1 PARRY  (hidden amount) school 1: same hit, under another name
+  527.973  UNIT_COMBAT target PARRY  (hidden amount) school 1
+  527.973    target (hidden amount): no line of yours with it
+  528.063  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 1: same hit, under another name
+  528.063  UNIT_COMBAT target WOUND  (hidden amount) school 1
+  528.063    target (hidden amount): no line of yours with it
+  528.088  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 64: same hit, under another name
+  528.088  UNIT_COMBAT target WOUND  (hidden amount) school 64
+  528.088    target (hidden amount): no line of yours with it
+  528.155  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 4: same hit, under another name
+  528.155  UNIT_COMBAT target WOUND  (hidden amount) school 4
+  528.155  hidden  |Ky943|k color 0.702 0.702 0.702
+  528.155    target (hidden amount): tick of Flame Shock
+  528.280  UNIT_COMBAT party4 WOUND ABSORB (hidden amount) school 1: not an enemy
+  528.280  UNIT_COMBAT targettarget WOUND ABSORB (hidden amount) school 1: not an enemy
+  528.636  UNIT_COMBAT nameplate1 WOUND CRITICAL (hidden amount) school 8: same hit, under another name
+  528.636  UNIT_COMBAT target WOUND CRITICAL (hidden amount) school 8
+  528.636    target (hidden amount): no line of yours with it
+  528.652  UNIT_COMBAT nameplate1 WOUND CRITICAL (hidden amount) school 1: same hit, under another name
+  528.652  UNIT_COMBAT target WOUND CRITICAL (hidden amount) school 1
+  528.652    target (hidden amount): no line of yours with it
+  528.773  SWING 0
+  528.773  hidden  |Ky947|k color 0.702 0.702 0.702
+  528.800  hidden  |Ky948|k color 0.702 0.702 0.702
+  528.800  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 4: same hit, under another name
+  528.800  UNIT_COMBAT target WOUND  (hidden amount) school 4
+  528.800    target (hidden amount): shown
+  528.938  UNIT_COMBAT nameplate1 PARRY  (hidden amount) school 1: same hit, under another name
+  528.938  UNIT_COMBAT target PARRY  (hidden amount) school 1
+  528.938    target (hidden amount): shown
+  529.167  UNIT_COMBAT nameplate1 WOUND CRITICAL (hidden amount) school 1: same hit, under another name
+  529.167  UNIT_COMBAT target WOUND CRITICAL (hidden amount) school 1
+  529.167    target (hidden amount): no line of yours with it
+  529.272  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 1: same hit, under another name
+  529.272  UNIT_COMBAT target WOUND  (hidden amount) school 1
+  529.272    target (hidden amount): no line of yours with it
+  529.466  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 32: same hit, under another name
+  529.466  UNIT_COMBAT target WOUND  (hidden amount) school 32
+  529.466    target (hidden amount): no line of yours with it
+  529.618  UNIT_COMBAT party4 PARRY  (hidden amount) school 1: not an enemy
+  529.618  UNIT_COMBAT targettarget PARRY  (hidden amount) school 1: not an enemy
+  529.671  UNIT_COMBAT nameplate1 DODGE  (hidden amount) school 1: not your fight
+  529.671    DEATH nameplate1 [dead yes, hit by you never]
+  529.866  UNIT_COMBAT nameplate1 MISS  (hidden amount) school 1: not your fight
+  529.866    DEATH nameplate1 [dead yes, hit by you never]
+  529.866  UNIT_COMBAT softinteract MISS  (hidden amount) school 1: not your fight
+  529.866    DEATH softinteract [dead yes, hit by you never]
+  529.983  UNIT_COMBAT softinteract WOUND  (hidden amount) school 1: not your fight, unless a hit of yours lands with it
+  529.983    DEATH softinteract [dead yes, hit by you never]
+  529.983    softinteract (hidden amount): not your fight

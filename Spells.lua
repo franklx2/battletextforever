@@ -174,6 +174,15 @@ local NO_HIT_SPELLS = {
     -- tick lines, named Reckless Swings. Across all shares 75 of 83 Faerie Fire casts, 18 of 19 Feral
     -- Charges and 43 of 45 Reckless Swings had no hit at all in their frame: they hurt nothing)
     { 770, "Faerie Fire" }, { 414924, "Feral Charge (Cat)" }, { 23454, "Stun" }, { 1329555, "Reckless Swings" },
+    -- (#160: Forever's Head Scratcher area, a hidden dummy aura (Wowhead Forever 1253106) cast every 3s,
+    -- took Arcane Blast's and Arcane Missiles' hits in its frame or left them unnamed; #166: two Shadow
+    -- hits named Opening - No Text (opening a chest); #164: a white hit named Silence; #169: Holy hits
+    -- named Seal of Light and Seal of Wisdom. A seal's cast hurts nothing: its damage comes with swings.
+    -- Not Seal of Command: its proc's damage comes as a cast of that name (20424), in your swing's frame,
+    -- with its Holy hit (58 of 92 such casts in all the shares))
+    { 1253106, "Head Scratcher area" }, { 22810, "Opening - No Text" }, { 15487, "Silence" },
+    { 21084, "Seal of Righteousness" }, { 21082, "Seal of the Crusader" },
+    { 20164, "Seal of Justice" }, { 20165, "Seal of Light" }, { 20166, "Seal of Wisdom" }, { 1311649, "Seal of Fury" },
 }
 -- Casts that only heal: never a hit on anyone (#95: someone's Fire hit named Healing Potion;
 -- #105: a Shadow Word: Pain tick named Greater Heal)

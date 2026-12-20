@@ -1,0 +1,34 @@
+1293.000  NOTE swings recorded (an Undead arcane mage's share, GitHub #160, 1.67.0, in a dungeon)
+ 1293.969  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 8
+ 1293.969  UNIT_COMBAT target WOUND  (hidden amount) school 8: same hit, under another name
+ 1293.969  UNIT_COMBAT softenemy WOUND  (hidden amount) school 8: same hit, under another name
+ 1293.969    nameplate1 (hidden amount): no line of yours with it
+ 1294.124  hidden  |Ky3787|k color 0.902 0.702 0.451 (shot)
+ 1294.124  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 64
+ 1294.124  UNIT_COMBAT target WOUND  (hidden amount) school 64: same hit, under another name
+ 1294.124  UNIT_COMBAT softenemy WOUND  (hidden amount) school 64: same hit, under another name
+ 1294.124    nameplate1 (hidden amount): cast of Shoot
+ 1294.842  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 1
+ 1294.842  UNIT_COMBAT target WOUND  (hidden amount) school 1: same hit, under another name
+ 1294.842  UNIT_COMBAT softenemy WOUND  (hidden amount) school 1: same hit, under another name
+ 1294.842    nameplate1 (hidden amount): no line of yours with it
+ 1294.894  CAST 5019 Shoot
+ 1294.894  SWING 2
+ 1295.115  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 1
+ 1295.115  UNIT_COMBAT target WOUND  (hidden amount) school 1: same hit, under another name
+ 1295.115  UNIT_COMBAT softenemy WOUND  (hidden amount) school 1: same hit, under another name
+ 1295.115    nameplate1 (hidden amount): no line of yours with it
+ 1295.559  hidden  |Ky3788|k color 0.902 0.702 0.451 (shot)
+ 1295.568  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 1
+ 1295.568  UNIT_COMBAT target WOUND  (hidden amount) school 1: same hit, under another name
+ 1295.568  UNIT_COMBAT softenemy WOUND  (hidden amount) school 1: same hit, under another name
+ 1295.568    nameplate1 (hidden amount): shown
+ 1295.611  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 64
+ 1295.611  UNIT_COMBAT target WOUND  (hidden amount) school 64: same hit, under another name
+ 1295.611  UNIT_COMBAT softenemy WOUND  (hidden amount) school 64: same hit, under another name
+ 1295.611    nameplate1 (hidden amount): no line of yours with it
+ 1295.985  UNIT_COMBAT nameplate1 WOUND  (hidden amount) school 8
+ 1295.985  UNIT_COMBAT target WOUND  (hidden amount) school 8: same hit, under another name
+ 1295.985  UNIT_COMBAT softenemy WOUND  (hidden amount) school 8: same hit, under another name
+ 1295.985    nameplate1 (hidden amount): no line of yours with it
+ 1296.270  PLATE GONE nameplate1 [dead yes, hit by you 0.70s ago]

@@ -2,7 +2,13 @@
 
 ## 1.68.2
 
-- **New tip link.** The Ko-fi link on the addon page now goes to ko-fi.com/severd8. Nothing in the game changed.
+- **Fixed: wand shots showing as melee hits.** In a group, when another player's melee hit landed on your mob just before your wand's bolt, it could take your shot's place: it showed as a white hit of yours and your wand's real hit was left out. Your wand's bolt is never physical, so a melee hit can no longer take it. (GitHub #160)
+- **Fixed: Flametongue Weapon shown as Searing Totem.** A shaman's Flametongue Weapon adds a Fire hit to every swing. With a slow weapon those hits lined up with Searing Totem's rhythm, so they were named "Searing Totem", even after the totem was gone. They now show as "Flametongue Weapon" (after your cast of it, or once most of your recent swings bring one). (GitHub #162)
+- **Fixed: Searing Totem lasting too long.** Every rank of Searing Totem was taken to last 55 seconds. Each rank now lasts its own time (30 seconds at rank 1, up to 55 at rank 6), so nothing is named after it once it's gone. (GitHub #162)
+- **Fixed: a few casts that do no damage taking hits' names.** Head Scratcher (a hidden effect some mages have every 3 seconds), opening a chest, Silence, Shield Block, and casting a seal (Light, Wisdom, Righteousness, Fury, Crusader, Justice) no longer name a hit that lands at the same moment. Spells cast together with them (Arcane Blast with Head Scratcher, Revenge with Shield Block) now keep their own names instead of showing as a plain number. (GitHub #160, #164, #166, #169)
+- **New tip link.** The Ko-fi link on the addon page now goes to ko-fi.com/severd8.
+
+Thanks to everyone who shared their data!
 
 ## 1.68.1
 
