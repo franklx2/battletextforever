@@ -613,7 +613,7 @@ local function BuildIncoming(p, refs)
     if scroll then
         local native = Card(p, L["Native power gains (Paladin)"], 0, -152, width, 116)
         Setting(native, L["Native power gain lines"], 12, -30, "nativePaladinPower",
-            L["Show the game's whole sentences for power you receive, including Seal and Judgement of Wisdom. This uses a dedicated Combat Log filter, so attack and spell naming can be less accurate while active. Your usual Power gains preference is kept and resumes when you switch this mode off."])
+            L["Show the game's whole sentences for power you receive, including Seal and Judgement of Wisdom. This uses a dedicated Combat Log filter, so attack and spell naming can be less accurate while active. Your usual Power gains preference resumes when you switch this mode off. If a change is pending, type /reload to apply it now or wait until your next login."])
         T.Note(native, L["Uses the Power gains area. The dedicated filter gives BattleText fewer attack lines for naming your hits."], 12, -55, width - 24)
         local status = T.Note(native, BT:NativePowerStatus(), 12, -81, width - 24)
         refs.nativePowerStatus = status

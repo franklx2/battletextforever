@@ -14153,7 +14153,7 @@ step("paladin native power gain lines: safe preset, user click, exact text and r
     option(true)
     assertEq(#saved.filters, 2, "enable never edits a live preset")
     assertEq(saved.currentFilter, 2, "before first preparation, selection unchanged")
-    assert(BT:NativePowerStatus():find("Pending", 1, true))
+    assert(BT:NativePowerStatus():find("Pending", 1, true) and BT:NativePowerStatus():find("/reload", 1, true))
     option(false)
     fire("PLAYER_LOGOUT")
     assertEq(saved.currentFilter, 2, "cancel before normal logout preserves selection")
@@ -14293,7 +14293,7 @@ step("paladin native power gain lines: safe preset, user click, exact text and r
     send(seal, newest)
     assertEq(#lines("notify"), 0, "old feed does not resume after failed restoration")
     assert(BattleTextForeverDB.nativePowerPrevious, "failed restore retains the previous filter")
-    assert(BT:NativePowerStatus():find("next logout", 1, true), "failed restore has honest pending status")
+    assert(BT:NativePowerStatus():find("next login", 1, true) and BT:NativePowerStatus():find("/reload", 1, true), "failed restore has honest pending status")
     STATE.nativeApplyFailure = nil
     fire("PLAYER_LOGOUT")
     assertEq(saved.filters[saved.currentFilter], custom, "natural logout restores previous filter after failed click")
@@ -14472,7 +14472,7 @@ step("paladin native power gain lines: safe preset, user click, exact text and r
     assertEq(BT:ResetAll(), true, "reset the current account settings")
     assertEq(BT:NativePowerActive(), false, "reset opts out immediately")
     assertEq(button:IsShown(), false, "reset cannot offer an unavailable quick button")
-    assert(BT:NativePowerStatus():find("next logout", 1, true), "reset retains the pending restoration")
+    assert(BT:NativePowerStatus():find("next login", 1, true) and BT:NativePowerStatus():find("/reload", 1, true), "reset retains the pending restoration")
     fire("PLAYER_LOGOUT")
     assertEq(saved.filters[saved.currentFilter], duplicate, "restore after settings reset at logout")
     game.Blizzard_CombatLog_CurrentSettings = duplicate

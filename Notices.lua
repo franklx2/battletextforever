@@ -895,10 +895,10 @@ function BT:NativePowerStatus()
     local action = NativePowerAction(self)
     if action == "activate" then return L["Ready: click Activate native power gains at the top of the screen."] end
     if action == "restore" then return L["Off: click Restore previous Combat Log filter at the top of the screen."] end
-    if self:NativePowerWanted() then return L["Pending: native power gains will start at your next logout and login."] end
+    if self:NativePowerWanted() then return L["Pending until your next login. Type /reload to start showing power gains now."] end
     local _, _, selected = NativePowerFilters()
     if (IsNativePowerFilter(selected) or self.nativePowerUncertain) and PreviousNativeFilter(self) then
-        return L["Off: the previous Combat Log filter will be restored at your next logout and login."]
+        return L["Your previous filter returns at your next login. Type /reload to restore it now."]
     end
     return L["Off"]
 end
@@ -941,9 +941,9 @@ function BT:FinishNativePowerSwitch()
         self.nativePowerConfirmed, self.nativePowerUncertain = nil, true
         self.nativePowerClickFailed = action
         if action == "activate" then
-            Print(L["The native power gain filter could not be activated. BattleText will try at the next login."])
+            Print(L["The power gain filter is pending. Type /reload to apply it now, or wait until your next login."])
         else
-            Print(L["The previous Combat Log filter could not be restored. BattleText will try at the next login."])
+            Print(L["Your previous filter is pending. Type /reload to restore it now, or wait until your next login."])
         end
     end
     self:KeepLogFlowing()
