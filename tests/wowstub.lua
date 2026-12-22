@@ -387,7 +387,7 @@ function UnitIsDead(unit)
     return id ~= nil and STATE.unit[id] ~= nil and STATE.unit[id].dead == true
 end
 function UnitIsDeadOrGhost(unit) return UnitIsDead(unit) end
-function IsInRaid() return false end
+function IsInRaid() return STATE.raid == true end
 function UnitPowerType() return 1, "RAGE" end
 -- Combo points (power type 4) are STATE.combo, out of 5; STATE.comboHidden hides them
 -- Mana (power type 0) is STATE.mana out of STATE.manaMax (0: you have none); STATE.manaHidden hides it
@@ -629,11 +629,9 @@ Blizzard_CombatLog_Filters = { currentFilter = 1, filters = {
     { name = QUICKBUTTON_NAME_MY_ACTIONS, hasQuickButton = true, quickButtonDisplay = everywhere },
     { name = QUICKBUTTON_NAME_ME, hasQuickButton = true, quickButtonDisplay = everywhere },
 } }
-function ShowQuickButton(filter) return filter.hasQuickButton and filter.quickButtonDisplay.solo or false end
-local quickButtonHooks = {}
-function hooksecurefunc(name, hook)
-    assert(name == "Blizzard_CombatLog_QuickButton_OnClick", "unsupported secure hook")
-    quickButtonHooks[#quickButtonHooks + 1] = hook
+function ShowQuickButton(filter)
+    local context = IsInRaid() and "raid" or IsInGroup() and "party" or "solo"
+    return filter.hasQuickButton and filter.quickButtonDisplay[context] or false
 end
 -- A quick button's click: only the game's own code may load a filter
 function Blizzard_CombatLog_QuickButton_OnClick(id)
@@ -643,35 +641,13 @@ function Blizzard_CombatLog_QuickButton_OnClick(id)
     end
     Blizzard_CombatLog_Filters.currentFilter = id
     SetGameText("Blizzard_CombatLog_CurrentSettings", Blizzard_CombatLog_Filters.filters[id])
-    local failure = STATE.nativeApplyFailure
-    if failure and failure.id == id then
-        if failure.event then
-            for _, frame in ipairs(ALL_FRAMES) do
-                if frame.__events and frame.__events[failure.event] and frame.__scripts.OnEvent then
-                    local wasSecure = SECURE
-                    SECURE = false
-                    frame.__scripts.OnEvent(frame, failure.event, "BattleTextForever", "C_CombatLog.ApplyFilterSettings")
-                    SECURE = wasSecure
-                end
-            end
-        end
-        if not failure.silent then return end -- protected apply aborted before the post-hook
-    else
-        ApplyFilterSettings()
-        STATE.appliedNativeFilter = Blizzard_CombatLog_Filters.filters[id]
-    end
-    for _, hook in ipairs(quickButtonHooks) do
-        local wasSecure = SECURE
-        SECURE = false
-        hook(id)
-        SECURE = wasSecure
-    end
+    ApplyFilterSettings()
 end
 -- The quick buttons are made when the Combat Log window shows (CombatLogQuickButtonFrameButton1, 2, ...)
 local function UpdateQuickButtons()
     local n = 0
     for index, filter in ipairs(Blizzard_CombatLog_Filters.filters) do
-        filter.onQuickBar = ShowQuickButton(filter) and n < (STATE.quickButtonLimit or math.huge) or false
+        filter.onQuickBar = ShowQuickButton(filter) and true or false
         if filter.onQuickBar then
             n = n + 1
             local name = "CombatLogQuickButtonFrameButton" .. n
@@ -743,12 +719,9 @@ function ClickButton(b, which, releaseOnly)
             local kind = which == "RightButton" and b.__attrs.type2 or b.__attrs.type
             if b.__protected and down == onDown and kind == "macro" then
                 SECURE = true
-                local macro = b.__attrs.macrotext or ""
-                if not (COMBAT and macro:find("/stopmacro [combat]", 1, true)) then
-                    for name in macro:gmatch("/click ([^\n]+)") do
-                        local target = _G[name]
-                        if target and target.__scripts.OnClick then target.__scripts.OnClick(target, "LeftButton", false) end
-                    end
+                for name in (b.__attrs.macrotext or ""):gmatch("/click ([^\n]+)") do
+                    local target = _G[name]
+                    if target and target.__scripts.OnClick then target.__scripts.OnClick(target, "LeftButton", false) end
                 end
                 SECURE = false
             end

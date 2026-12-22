@@ -77,6 +77,7 @@ function BT:SetOwnSettings(on)
         else
             mine = Copy(BattleTextForeverDB)
             mine.savedCVars = nil
+            mine.nativePowerPrevious = nil -- account-wide Combat Log selection, not a profile setting
         end
         char.settings, char.own = mine, true
         self.db = mine
@@ -839,7 +840,6 @@ events:RegisterEvent("PLAYER_LOGIN")
 -- Registered one by one, in case this client doesn't have one of them
 for _, e in ipairs({ "COMBAT_LOG_MESSAGE", "PLAYER_ENTERING_WORLD", "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED",
     "CVAR_UPDATE", "PLAYER_LOGOUT",
-    "ADDON_ACTION_BLOCKED", "ADDON_ACTION_FORBIDDEN", "MACRO_ACTION_BLOCKED", "MACRO_ACTION_FORBIDDEN",
     "PLAYER_XP_UPDATE", "CHAT_MSG_LOOT", "CHAT_MSG_MONEY", "CHAT_MSG_SKILL", "CHAT_MSG_COMBAT_FACTION_CHANGE",
     "CHAT_MSG_COMBAT_HONOR_GAIN" }) do
     pcall(events.RegisterEvent, events, e)
@@ -932,11 +932,7 @@ events:SetScript("OnEvent", function(_, event, a1, a2, a3, a4, a5)
     -- the addon's own state right for when it's turned back on still runs.
     if not BT.db.enabled and WHILE_ON[event] then return end
 
-    if event == "ADDON_ACTION_BLOCKED" or event == "ADDON_ACTION_FORBIDDEN" then
-        BT:NativePowerBlocked(a2)
-    elseif event == "MACRO_ACTION_BLOCKED" or event == "MACRO_ACTION_FORBIDDEN" then
-        BT:NativePowerBlocked(a1)
-    elseif event == "COMBAT_LOG_MESSAGE" then
+    if event == "COMBAT_LOG_MESSAGE" then
         BT:OnCombatLogMessage(a1, a2, a3, a4, a5)
     elseif event == "UNIT_COMBAT" then
         BT:OnUnitCombat(a1, a2, a3, a4, a5)
