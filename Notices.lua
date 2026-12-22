@@ -572,7 +572,8 @@ function BT:UpdateStartButton()
         if not self.startButton then return end
     end
     local b = self.startButton
-    local show = self.db.enabled and self.startNeeded and not self.started and not self.startHidden or false
+    local show = self.db.enabled and self.startNeeded and not self.started and not self.startHidden
+        and not self:NativePowerOwnsFeed() or false
     if show == b.wanted then return end
     if InCombatLockdown() then
         self.startPending = true   -- showing or hiding a secure button waits for combat to end
@@ -585,7 +586,7 @@ end
 -- A fight ended and no line came: BattleText couldn't start by itself, so the Start
 -- button shows, and (once a session) a line in chat says so
 function BT:CheckAutoStart()
-    if self.started or not self.db.enabled then return end
+    if self.started or not self.db.enabled or self:NativePowerOwnsFeed() then return end
     -- "My actions" has lines only for what you do: a fight where you only got hit (a mob caught you
     -- and you ran, or it died to someone else) proves nothing (1.24.2: the button and its chat line
     -- came for a player whose lines were fine)
@@ -662,10 +663,429 @@ function BT:MyActionsButton(mine)
             local ok, v = pcall(_G.ShowQuickButton, filter)
             shown = ok and v
         else
-            shown = type(filter) == "table" and filter.hasQuickButton
+            shown = type(filter) == "table" and (filter.hasQuickButton or filter.onQuickBar)
         end
         if shown then n = n + 1 end
         if i == mine then return shown and ("CombatLogQuickButtonFrameButton" .. n) or nil end
+    end
+end
+
+-- A dedicated native power feed uses Blizzard's one shared Combat Log filter.
+-- All changes to its saved presets happen at logout. A prepared preset can be
+-- selected by a real click on Blizzard's quick button, just as for My actions.
+local POWER_FILTER_VERSION = 1
+local function IsNativePowerFilter(filter)
+    return type(filter) == "table" and filter.btfNativePower == true
+end
+
+local function NativePowerFilters()
+    local saved = _G.Blizzard_CombatLog_Filters
+    if type(saved) ~= "table" or type(saved.filters) ~= "table" then return end
+    local current = Num(saved.currentFilter)
+    return saved, current, current and saved.filters[current]
+end
+
+local function NativePowerPreset(saved)
+    for i, filter in ipairs(saved.filters) do
+        if IsNativePowerFilter(filter) then return i, filter end
+    end
+end
+
+-- The processor takes the event list from the first rule for every rule. Even a
+-- second seemingly empty rule can broaden the stream. Require the exact layout.
+function BT:ValidNativePowerFilter(filter)
+    if not IsNativePowerFilter(filter) or filter.btfNativePowerVersion ~= POWER_FILTER_VERSION
+            or type(filter.filters) ~= "table" or type(filter.settings) ~= "table"
+            or filter.settings.showHistory ~= false then return false end
+    local rule = filter.filters[1]
+    if type(rule) ~= "table" or next(filter.filters, 1) ~= nil or next(filter.filters) ~= 1 then return false end
+    local mine, dest, list = _G.COMBATLOG_FILTER_MINE, rule.destFlags, rule.eventList
+    if not mine or rule.sourceFlags ~= nil or type(dest) ~= "table" or dest[mine] ~= true
+            or next(dest) ~= mine or next(dest, mine) ~= nil or type(list) ~= "table"
+            or list.SPELL_ENERGIZE ~= true or list.SPELL_PERIODIC_ENERGIZE ~= true then return false end
+    for key in pairs(rule) do
+        if key ~= "destFlags" and key ~= "eventList" then return false end
+    end
+    for event in pairs(list) do
+        if event ~= "SPELL_ENERGIZE" and event ~= "SPELL_PERIODIC_ENERGIZE" then return false end
+    end
+    return true
+end
+
+function BT:IsPaladin()
+    local _, class = UnitClass("player")
+    return Str(class) == "PALADIN"
+end
+
+function BT:NativePowerWanted()
+    return self.db and self.db.enabled and self.db.nativePaladinPower and self:IsPaladin() and true or false
+end
+
+-- The active filter is distinct from its saved selection. Do not trust an index
+-- or a successful click while Blizzard is still delivering the previous stream.
+function BT:NativePowerOwnsFeed()
+    return IsNativePowerFilter(_G.Blizzard_CombatLog_CurrentSettings) or self.nativePowerSwitching ~= nil
+        or self.nativePowerUncertain == true
+end
+
+local function PreviousNativeFilter(self)
+    local previous = self.nativePowerPrevious or (BattleTextForeverDB and BattleTextForeverDB.nativePowerPrevious)
+    return type(previous) == "table" and previous or nil
+end
+
+function BT:NativePowerActive()
+    local active = _G.Blizzard_CombatLog_CurrentSettings
+    if not self:NativePowerWanted() or not PreviousNativeFilter(self) or self.nativePowerSwitching
+            or self.nativePowerUncertain or self.nativePowerConfirmed ~= active then return false end
+    local _, _, selected = NativePowerFilters()
+    return self:ValidNativePowerFilter(selected) and self:ValidNativePowerFilter(active)
+end
+
+local function RememberNativeFilter(self, index, filter)
+    if not index or type(filter) ~= "table" or IsNativePowerFilter(filter) then return end
+    local previous = { index = index, name = Str(filter.name), quickName = Str(filter.quickButtonName),
+        snapshot = CopyTable and CopyTable(filter) or nil }
+    self.nativePowerPrevious, self.nativePowerPreviousRef = previous, filter
+    BattleTextForeverDB.nativePowerPrevious = previous
+end
+
+local function ForgetNativeFilter(self)
+    self.nativePowerPrevious, self.nativePowerPreviousRef = nil, nil
+    if BattleTextForeverDB then BattleTextForeverDB.nativePowerPrevious = nil end
+end
+
+-- The native handler writes its Lua globals before the restricted apply call.
+-- Its successful continuation, with no synchronous blocked-action event, is
+-- necessary for a rapid switch. The API has no public applied-filter getter.
+function BT:HookNativePowerFilter()
+    if self.nativePowerHookAttempted or not hooksecurefunc or not C_Timer or not C_Timer.After
+            or type(_G.Blizzard_CombatLog_QuickButton_OnClick) ~= "function" then return end
+    self.nativePowerHookAttempted = true
+    self.nativePowerHooked = pcall(hooksecurefunc, "Blizzard_CombatLog_QuickButton_OnClick", function(id)
+        local _, current, selected = NativePowerFilters()
+        local active = _G.Blizzard_CombatLog_CurrentSettings
+        if BT.nativePowerSwitching then
+            if Num(id) == BT.nativePowerSwitchTarget and current == id and selected == active
+                    and not BT.nativePowerApplyBlocked then BT.nativePowerSwitchConfirmed = active end
+            if BT.nativePowerSwitchConfirmed and Num(id) ~= BT.nativePowerSwitchTarget
+                    and not BT.nativePowerApplyBlocked and not IsNativePowerFilter(active) then
+                BT.nativePowerManualChanged = true
+            end
+        elseif not BT.nativePowerApplyBlocked then
+            if not IsNativePowerFilter(active) then
+                BT.nativePowerConfirmed, BT.nativePowerUncertain = nil, nil
+                if PreviousNativeFilter(BT) then BT.nativePowerManualChanged = true end
+            elseif BT.nativePowerConfirmed ~= active or not BT:ValidNativePowerFilter(active) then
+                BT.nativePowerConfirmed = nil
+            end
+        end
+        if not BT.nativePowerSwitching then BT.nativePowerApplyBlocked = nil end
+    end)
+end
+
+function BT:NativePowerBlocked(method)
+    method = Str(method)
+    -- The blocked/forbidden events are synchronous. Any protected action failure
+    -- during our click is a reason to reject it, even if Blizzard returned normally.
+    if self.nativePowerSwitching or ((PreviousNativeFilter(self) or self.nativePowerConfirmed)
+            and method and method:find("ApplyFilterSettings", 1, true)) then
+        self.nativePowerApplyBlocked = true
+        self.nativePowerSwitchConfirmed, self.nativePowerConfirmed = nil, nil
+        self.nativePowerUncertain = true
+    end
+end
+
+function BT:ConfirmNativePowerLogin(final)
+    if not self.nativePowerLoginPending then return end
+    local _, _, selected = NativePowerFilters()
+    local active = _G.Blizzard_CombatLog_CurrentSettings
+    if PreviousNativeFilter(self) and selected == active and self:ValidNativePowerFilter(active)
+            and not self.nativePowerApplyBlocked then
+        self.nativePowerConfirmed = active
+        self.nativePowerLoginPending = nil
+    elseif final then
+        self.nativePowerLoginPending = nil
+    end
+end
+
+function BT:BeginNativePowerSession()
+    self.nativePowerConfirmed, self.nativePowerSwitching, self.nativePowerUncertain = nil, nil, nil
+    self.nativePowerClickFailed, self.nativePowerManualChanged, self.nativePowerApplyBlocked = nil, nil, nil
+    self.nativePowerPrevious, self.nativePowerPreviousRef, self.nativePowerRequestedRef = nil, nil, nil
+    self.nativePowerLoginPending = true
+    self:HookNativePowerFilter()
+    self:ConfirmNativePowerLogin(false)
+end
+
+local function CancelChangedNativeRequest(self, selected)
+    if self:NativePowerWanted() and self.nativePowerRequestedRef and self.nativePowerRequestedRef ~= selected
+            and selected and not IsNativePowerFilter(selected) and not self.nativePowerSwitching
+            and not self.nativePowerUncertain then
+        self.db.nativePaladinPower = false
+        self.nativePowerRequestedRef = nil
+        return true
+    end
+end
+
+-- The reference survives reordering and renaming during this session. Across
+-- logins prefer a unique snapshot, then a unique name; never guess a duplicate.
+local function SameFilter(a, b)
+    if type(a) ~= type(b) then return false end
+    if type(a) ~= "table" then return a == b end
+    for k, v in pairs(a) do if not SameFilter(v, b[k]) then return false end end
+    for k in pairs(b) do if a[k] == nil then return false end end
+    return true
+end
+
+local function PreviousNativeIndex(self, saved)
+    local previous = PreviousNativeFilter(self)
+    if not previous then return end
+    local exact, byName, exactCount, nameCount = nil, nil, 0, 0
+    for i, filter in ipairs(saved.filters) do
+        if not IsNativePowerFilter(filter) then
+            if filter == self.nativePowerPreviousRef then return i end
+            if previous.snapshot and SameFilter(filter, previous.snapshot) then
+                exact, exactCount = i, exactCount + 1
+            end
+            if previous.name and filter.name == previous.name and filter.quickButtonName == previous.quickName then
+                byName, nameCount = i, nameCount + 1
+            end
+        end
+    end
+    if exactCount == 1 then return exact end
+    if exactCount > 1 and previous.index and SameFilter(saved.filters[previous.index], previous.snapshot) then
+        return previous.index
+    end
+    if nameCount == 1 then return byName end
+    -- The previous selection has been deleted or is ambiguous. Use the game's
+    -- normal My actions filter (if it still exists), or another non-owned filter.
+    local mine = self:LogFilters()
+    if mine and not IsNativePowerFilter(saved.filters[mine]) then return mine end
+    for i, filter in ipairs(saved.filters) do if not IsNativePowerFilter(filter) then return i end end
+end
+
+-- Only a requested switch or a needed restoration can arm the secure button.
+local function NativePowerAction(self)
+    local saved, current, selected = NativePowerFilters()
+    if not saved or not selected or not self.nativePowerHooked or self.nativePowerSwitching
+            or self.nativePowerUncertain then return end
+    local wanted = self:NativePowerWanted()
+    local previous = PreviousNativeFilter(self)
+    local target, action
+    if not wanted then
+        if previous and IsNativePowerFilter(selected) then target, action = PreviousNativeIndex(self, saved), "restore" end
+    elseif not self:NativePowerActive() and not IsNativePowerFilter(selected) then
+        local preset, filter = NativePowerPreset(saved)
+        if self:ValidNativePowerFilter(filter) then target, action = preset, "activate" end
+    end
+    if target and target ~= current then
+        local quick = self:MyActionsButton(target)
+        local button = quick and _G[quick]
+        -- ShowQuickButton alone is insufficient: Blizzard can put a requested
+        -- quick button into the overflow menu if the chat window is narrow.
+        if action ~= self.nativePowerClickFailed and quick and saved.filters[target].onQuickBar == true
+                and button and button:IsShown() and button.GetID and Num(button:GetID()) == target then
+            return action, target, quick
+        end
+    end
+end
+
+function BT:NativePowerStatus()
+    if self:NativePowerActive() then return L["Active: native power gain lines."] end
+    local action = NativePowerAction(self)
+    if action == "activate" then return L["Ready: click Activate native power gains at the top of the screen."] end
+    if action == "restore" then return L["Off: click Restore previous Combat Log filter at the top of the screen."] end
+    if self:NativePowerWanted() then return L["Pending: native power gains will start at your next logout and login."] end
+    local _, _, selected = NativePowerFilters()
+    if (IsNativePowerFilter(selected) or self.nativePowerUncertain) and PreviousNativeFilter(self) then
+        return L["Off: the previous Combat Log filter will be restored at your next logout and login."]
+    end
+    return L["Off"]
+end
+
+function BT:SetNativePowerMacro()
+    local b = self.nativePowerButton
+    if not b or InCombatLockdown() then return end
+    local action, _, quick = NativePowerAction(self)
+    local macro
+    if action then
+        local selected, back = self:SelectedChatTab()
+        local click = "/click " .. quick
+        if selected ~= _G.ChatFrame2 then click = "/click ChatFrame2Tab\n" .. click .. "\n/click " .. back end
+        -- A click armed out of combat can become stale when combat starts.
+        macro = "/stopmacro [combat]\n" .. click
+    end
+    if b.macro ~= macro then
+        b.macro = macro
+        b:SetAttribute("type", macro and "macro" or nil)
+        b:SetAttribute("macrotext", macro)
+    end
+    return action
+end
+
+function BT:FinishNativePowerSwitch()
+    local action, target = self.nativePowerSwitching, self.nativePowerSwitchTarget
+    if not action then return end
+    local _, current, selected = NativePowerFilters()
+    local confirmed = self.nativePowerSwitchConfirmed
+    local success = not self.nativePowerApplyBlocked and confirmed and current == target and selected == confirmed
+        and _G.Blizzard_CombatLog_CurrentSettings == confirmed
+    self.nativePowerSwitching, self.nativePowerSwitchTarget, self.nativePowerSwitchConfirmed = nil, nil, nil
+    self.nativePowerApplyBlocked = nil
+    if action == "activate" and success and self:ValidNativePowerFilter(confirmed) then
+        self.nativePowerConfirmed, self.nativePowerUncertain = confirmed, nil
+    elseif action == "restore" and success and not IsNativePowerFilter(confirmed) then
+        self.nativePowerConfirmed, self.nativePowerUncertain = nil, nil
+        ForgetNativeFilter(self)
+    else
+        self.nativePowerConfirmed, self.nativePowerUncertain = nil, true
+        self.nativePowerClickFailed = action
+        if action == "activate" then
+            Print(L["The native power gain filter could not be activated. BattleText will try at the next login."])
+        else
+            Print(L["The previous Combat Log filter could not be restored. BattleText will try at the next login."])
+        end
+    end
+    self:KeepLogFlowing()
+    self:CheckLogFilter()
+end
+
+function BT:BuildNativePowerButton()
+    if self.nativePowerButton or InCombatLockdown() then return end
+    local b = CreateFrame("Button", "BattleTextForeverNativePower", UIParent, "SecureActionButtonTemplate")
+    b:SetSize(285, 26)
+    b:SetPoint("TOP", UIParent, "TOP", 0, -204)
+    b:SetFrameStrata("HIGH")
+    b:RegisterForClicks("LeftButtonUp")
+    b:SetAttribute("useOnKeyDown", false)
+    T.HeaderStrip(b, "")
+    b:FitLogo(26)
+    b:SetScript("PreClick", function()
+        if InCombatLockdown() then return end
+        -- Re-read the user's actual selection before arming a stale visible click.
+        BT:CheckNativePower()
+        local action, target = NativePowerAction(BT)
+        BT:SetNativePowerMacro()
+        if not action then return end
+        BT.nativePowerSwitching, BT.nativePowerSwitchTarget = action, target
+        BT.nativePowerConfirmed, BT.nativePowerSwitchConfirmed, BT.nativePowerApplyBlocked = nil, nil, nil
+        BT.nativePowerLoginPending = nil
+        if action == "activate" then
+            local _, current, selected = NativePowerFilters()
+            RememberNativeFilter(BT, current, selected)
+        end
+        -- Install the watchdog before executing the hardware macro. Even a Lua
+        -- error that aborts the native click cannot leave us granting coverage.
+        C_Timer.After(0.3, function() BT:FinishNativePowerSwitch() end)
+    end)
+    b:SetScript("PostClick", function()
+        if InCombatLockdown() or not BT.nativePowerSwitching then return end
+        BT:KeepLogFlowing()
+        BT:SetNativePowerMacro()
+        b:Hide()
+        BT:CheckLogFilter()
+    end)
+    b:Hide()
+    self.nativePowerButton = b
+end
+
+function BT:CheckNativePower()
+    if not self.built then return end
+    self:HookNativePowerFilter()
+    local owns = self:NativePowerOwnsFeed()
+    if owns and not self.nativePowerHadFeed then
+        -- No ordinary attack lines are available under the exclusive filter.
+        -- Do not keep waiting for the former filter's lines to vouch for new hits.
+        self:FlushHits(true)
+        self.hiddenSeen, self.hiddenAt, self.credits, self.creditKinds = nil, nil, nil, nil
+        self.dryActs, self.dryFrom = 0, nil
+    end
+    self.nativePowerHadFeed = owns
+    local _, _, selected = NativePowerFilters()
+    local previous = PreviousNativeFilter(self)
+    if previous and not self.nativePowerPrevious then self.nativePowerPrevious = previous end
+    -- A later manual filter selection wins over our option. A failed secure
+    -- activation is handled by its own PostClick check, not mistaken for this.
+    if previous and (self.nativePowerManualChanged or (selected and not IsNativePowerFilter(selected)
+            and not self:NativePowerOwnsFeed() and not self.nativePowerSwitching)) then
+        ForgetNativeFilter(self)
+        if self:IsPaladin() then self.db.nativePaladinPower = false end
+        self.nativePowerUncertain, self.nativePowerClickFailed = nil, nil
+    end
+    self.nativePowerManualChanged = nil
+    if self.nativePowerProfile ~= self.db then
+        self.nativePowerProfile, self.nativePowerRequestedRef = self.db, nil
+        self.nativePowerClickFailed = nil
+    end
+    local wanted = self:NativePowerWanted()
+    if self.nativePowerWasWanted ~= wanted then
+        self.nativePowerWasWanted = wanted
+        self.nativePowerClickFailed = nil
+    end
+    if wanted and selected and not IsNativePowerFilter(selected) then
+        if not CancelChangedNativeRequest(self, selected) then self.nativePowerRequestedRef = selected end
+    else
+        self.nativePowerRequestedRef = nil
+    end
+    local action = NativePowerAction(self)
+    if not InCombatLockdown() then
+        if action and not self.nativePowerButton then self:BuildNativePowerButton() end
+        local b = self.nativePowerButton
+        if b then
+            self:SetNativePowerMacro()
+            if action == "activate" then b.text:SetText(L["Activate native power gains"])
+            elseif action == "restore" then b.text:SetText(L["Restore previous Combat Log filter"]) end
+            b:SetShown(action ~= nil)
+        end
+    end
+    local status = self:NativePowerStatus()
+    if self.nativePowerStatus ~= status then
+        self.nativePowerStatus = status
+        if self.config then self:RefreshConfig() end
+    end
+end
+
+-- A prepared, default-off preset is available on a future login even when the
+-- paladin did not want it this session. Never add or repair it mid-session.
+function BT:SaveNativePowerFilter()
+    local saved, current, selected = NativePowerFilters()
+    local mine = _G.COMBATLOG_FILTER_MINE
+    if not saved or not selected or not mine then return end
+    CancelChangedNativeRequest(self, selected)
+    local wanted = self:NativePowerWanted()
+    local previous = PreviousNativeFilter(self)
+    if previous and (self.nativePowerManualChanged or (not IsNativePowerFilter(selected)
+            and not self.nativePowerUncertain and not self.nativePowerSwitching)) then
+        ForgetNativeFilter(self)
+        if self:IsPaladin() then self.db.nativePaladinPower = false end
+        wanted = false
+    elseif previous and not wanted then
+        local restore = PreviousNativeIndex(self, saved)
+        if restore then saved.currentFilter = restore; ForgetNativeFilter(self) end
+    end
+    if not self:IsPaladin() then return end
+    local index, filter = NativePowerPreset(saved)
+    if not self:ValidNativePowerFilter(filter) then
+        local template = IsNativePowerFilter(selected) and saved.filters[PreviousNativeIndex(self, saved) or 0] or selected
+        if type(template) ~= "table" or not CopyTable then return end
+        local preset = CopyTable(template)
+        preset.name, preset.quickButtonName = L["BTF Power gains"], L["BTF Power gains"]
+        preset.tooltip, preset.isTemp = L["Power you receive, as the game's whole sentences."], nil
+        preset.btfNativePower, preset.btfNativePowerVersion = true, POWER_FILTER_VERSION
+        preset.onQuickBar, preset.hasQuickButton = true, true
+        preset.quickButtonDisplay = { solo = true, party = true, raid = true }
+        preset.settings = preset.settings or {}
+        preset.settings.showHistory = false
+        preset.filters = {{ destFlags = { [mine] = true },
+            eventList = { SPELL_ENERGIZE = true, SPELL_PERIODIC_ENERGIZE = true } }}
+        index = index or #saved.filters + 1
+        saved.filters[index] = preset
+    end
+    if wanted and not IsNativePowerFilter(selected) then
+        if not previous then RememberNativeFilter(self, current, selected) end
+        saved.currentFilter = index
+    elseif wanted and previous then
+        BattleTextForeverDB.nativePowerPrevious = previous
     end
 end
 
@@ -800,9 +1220,10 @@ end
 
 function BT:CheckLogFilter()
     if not self.built then return end
+    self:CheckNativePower()
     self:ReadKindPalette()
     local mine, current, name = self:LogFilters()
-    local wrong = self.db.enabled and mine and mine ~= current or false
+    local wrong = self.db.enabled and mine and mine ~= current and not self:NativePowerOwnsFeed() or false
     if mine and mine == current then self.db.filterIgnored = nil end
     -- (no quick button for "My actions" to click: only the line in chat)
     local show = wrong and name ~= self.db.filterIgnored and self:MyActionsButton(mine) and true or false

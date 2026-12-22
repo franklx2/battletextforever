@@ -187,6 +187,7 @@ function Methods:GetWidth() return self.__size and self.__size[1] or 140 end
 function Methods:GetCenter() return 0, 0 end
 function Methods:GetEffectiveScale() return 1 end
 function Methods:GetName() return self.__name end
+function Methods:GetID() return self.__id end
 function Methods:GetFrameLevel() return 1 end
 function Methods:SetFrameLevel(l) self.__frameLevel = l end
 function Methods:SetSize(w, h) protectedCheck(self, "SetSize") self.__size = { w, h } end
@@ -196,6 +197,8 @@ function Methods:SetValue(v) self.__value = v if self.__scripts.OnValueChanged t
 function Methods:SetMinMaxValues(a, b) self.__min, self.__max = a, b end
 function Methods:GetMinMaxValues() return self.__min, self.__max end
 function Methods:GetValue() return self.__value end
+function Methods:SetVerticalScroll(value) self.__verticalScroll = value end
+function Methods:GetVerticalScroll() return self.__verticalScroll or 0 end
 function Methods:RegisterEvent(e)
     -- WoW: Forever refuses these to addons
     if e == "COMBAT_LOG_EVENT" or e == "COMBAT_LOG_EVENT_UNFILTERED" then
@@ -627,6 +630,11 @@ Blizzard_CombatLog_Filters = { currentFilter = 1, filters = {
     { name = QUICKBUTTON_NAME_ME, hasQuickButton = true, quickButtonDisplay = everywhere },
 } }
 function ShowQuickButton(filter) return filter.hasQuickButton and filter.quickButtonDisplay.solo or false end
+local quickButtonHooks = {}
+function hooksecurefunc(name, hook)
+    assert(name == "Blizzard_CombatLog_QuickButton_OnClick", "unsupported secure hook")
+    quickButtonHooks[#quickButtonHooks + 1] = hook
+end
 -- A quick button's click: only the game's own code may load a filter
 function Blizzard_CombatLog_QuickButton_OnClick(id)
     if not SECURE then
@@ -634,29 +642,58 @@ function Blizzard_CombatLog_QuickButton_OnClick(id)
         return
     end
     Blizzard_CombatLog_Filters.currentFilter = id
-    ApplyFilterSettings()
+    SetGameText("Blizzard_CombatLog_CurrentSettings", Blizzard_CombatLog_Filters.filters[id])
+    local failure = STATE.nativeApplyFailure
+    if failure and failure.id == id then
+        if failure.event then
+            for _, frame in ipairs(ALL_FRAMES) do
+                if frame.__events and frame.__events[failure.event] and frame.__scripts.OnEvent then
+                    local wasSecure = SECURE
+                    SECURE = false
+                    frame.__scripts.OnEvent(frame, failure.event, "BattleTextForever", "C_CombatLog.ApplyFilterSettings")
+                    SECURE = wasSecure
+                end
+            end
+        end
+        if not failure.silent then return end -- protected apply aborted before the post-hook
+    else
+        ApplyFilterSettings()
+        STATE.appliedNativeFilter = Blizzard_CombatLog_Filters.filters[id]
+    end
+    for _, hook in ipairs(quickButtonHooks) do
+        local wasSecure = SECURE
+        SECURE = false
+        hook(id)
+        SECURE = wasSecure
+    end
 end
 -- The quick buttons are made when the Combat Log window shows (CombatLogQuickButtonFrameButton1, 2, ...)
 local function UpdateQuickButtons()
     local n = 0
     for index, filter in ipairs(Blizzard_CombatLog_Filters.filters) do
-        if ShowQuickButton(filter) then
+        filter.onQuickBar = ShowQuickButton(filter) and n < (STATE.quickButtonLimit or math.huge) or false
+        if filter.onQuickBar then
             n = n + 1
             local name = "CombatLogQuickButtonFrameButton" .. n
-            local button = rawget(_G, name) or (GAME and GAME[name])
+            local button = _G[name]
             if not button then
                 button = newObj("Button", name)
                 button.__blizzard = true
-                if GAME then GAME[name] = button else _G[name] = button end
+                SetGameText(name, button)
             end
             button.__id = index
+            button.__shown = true
             button.__scripts.OnClick = function(self) Blizzard_CombatLog_QuickButton_OnClick(self.__id) end
         end
+    end
+    while _G["CombatLogQuickButtonFrameButton" .. (n + 1)] do
+        n = n + 1
+        _G["CombatLogQuickButtonFrameButton" .. n].__shown = false
     end
 end
 ChatFrame2.__scripts.OnShow = function()
     C_CombatLog.SetFilteredEventsEnabled(true)
-    ApplyFilterSettings()
+    Blizzard_CombatLog_QuickButton_OnClick(Blizzard_CombatLog_Filters.currentFilter)
     UpdateQuickButtons()
 end
 ChatFrame2.__scripts.OnHide = function() C_CombatLog.SetFilteredEventsEnabled(false) end
@@ -706,9 +743,12 @@ function ClickButton(b, which, releaseOnly)
             local kind = which == "RightButton" and b.__attrs.type2 or b.__attrs.type
             if b.__protected and down == onDown and kind == "macro" then
                 SECURE = true
-                for name in (b.__attrs.macrotext or ""):gmatch("/click ([^\n]+)") do
-                    local target = _G[name]
-                    if target and target.__scripts.OnClick then target.__scripts.OnClick(target, "LeftButton", false) end
+                local macro = b.__attrs.macrotext or ""
+                if not (COMBAT and macro:find("/stopmacro [combat]", 1, true)) then
+                    for name in macro:gmatch("/click ([^\n]+)") do
+                        local target = _G[name]
+                        if target and target.__scripts.OnClick then target.__scripts.OnClick(target, "LeftButton", false) end
+                    end
                 end
                 SECURE = false
             end

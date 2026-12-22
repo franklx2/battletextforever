@@ -14113,5 +14113,408 @@ step("Rage and energy from your bar: Bloodrage named, other gains only with All 
     clear()
 end)()
 
+step("paladin native power gain lines: safe preset, user click, exact text and restoration")
+;(function()
+    local game = getmetatable(_G).__index
+    local function copy(value)
+        if type(value) ~= "table" then return value end
+        local result = {}
+        for k, v in pairs(value) do result[k] = copy(v) end
+        return result
+    end
+    local mine = 17681
+    game.COMBATLOG_FILTER_MINE, game.CopyTable = mine, copy
+    game.C_UI = { Reload = function() error("mode must never force a reload") end }
+    local function normal(name)
+        return { name = name, quickButtonName = name, hasQuickButton = true,
+            quickButtonDisplay = { solo = true, party = true, raid = true },
+            settings = { showHistory = true },
+            filters = {{ sourceFlags = { [mine] = true }, eventList = { SWING_DAMAGE = true } }} }
+    end
+    local usual, custom = normal(QUICKBUTTON_NAME_MY_ACTIONS), normal("My own filter")
+    local saved = { currentFilter = 2, filters = { usual, custom } }
+    game.Blizzard_CombatLog_Filters, game.Blizzard_CombatLog_CurrentSettings = saved, custom
+    STATE.class, STATE.quickButtonLimit = "PALADIN", nil
+    BT.db.enabled, BT.db.nativePaladinPower, BT.db.inPower = true, false, false
+    BT.db.routeInPower = "notify"
+    BT.nativePowerPrevious, BT.nativePowerPreviousRef = nil, nil
+    BattleTextForeverDB.nativePowerPrevious = nil
+    local function option(on)
+        BT.db.nativePaladinPower = on
+        BT:ApplySettings()
+    end
+    local function quickBar()
+        ClickTab(ChatFrame1Tab)
+        ClickTab(ChatFrame2Tab)
+        ClickTab(ChatFrame1Tab)
+        BT:CheckLogFilter()
+    end
+    quickBar()
+    option(true)
+    assertEq(#saved.filters, 2, "enable never edits a live preset")
+    assertEq(saved.currentFilter, 2, "before first preparation, selection unchanged")
+    assert(BT:NativePowerStatus():find("Pending", 1, true))
+    option(false)
+    fire("PLAYER_LOGOUT")
+    assertEq(saved.currentFilter, 2, "cancel before normal logout preserves selection")
+    assertEq(#saved.filters, 3, "prepare a single preset at natural logout")
+    local preset = saved.filters[3]
+    assertEq(preset.settings.showHistory, false, "owned preset has no history replay")
+    assertEq(#preset.filters, 1, "exactly one native rule")
+    assertEq(preset.filters[1].sourceFlags, nil, "any energize source")
+    assertEq(preset.filters[1].destFlags[mine], true, "only player's destination")
+    assertEq(preset.filters[1].eventList.SPELL_ENERGIZE, true, "direct gains")
+    assertEq(preset.filters[1].eventList.SPELL_PERIODIC_ENERGIZE, true, "periodic gains")
+    assertEq(BT:ValidNativePowerFilter(preset), true, "valid isolated feed")
+    local invalid = copy(preset)
+    invalid.filters = { { sourceFlags = { [mine] = false }, eventList = {} }, preset.filters[1] }
+    assertEq(BT:ValidNativePowerFilter(invalid), false, "old first-rule compiler leak rejected")
+    invalid = copy(preset); invalid.filters[1].eventList.SPELL_HEAL = 2
+    assertEq(BT:ValidNativePowerFilter(invalid), false, "mixed-state extra event rejected")
+    invalid = copy(preset); invalid.filters[1].eventList.SPELL_PERIODIC_ENERGIZE = false
+    assertEq(BT:ValidNativePowerFilter(invalid), false, "edited event type rejected")
+    invalid = copy(preset); invalid.filters[1].sourceFlags = {}
+    assertEq(BT:ValidNativePowerFilter(invalid), false, "additional source restriction rejected")
+    invalid = copy(preset); invalid.filters[1].destFlags[12561] = true
+    assertEq(BT:ValidNativePowerFilter(invalid), false, "other destination rejected")
+    invalid = copy(preset); invalid.filters.other = {}
+    assertEq(BT:ValidNativePowerFilter(invalid), false, "extra keyed rule rejected")
+    invalid = copy(preset); invalid.settings.showHistory = true
+    assertEq(BT:ValidNativePowerFilter(invalid), false, "edited history setting rejected")
+
+    quickBar()
+    option(true)
+    local button = assert(BT.nativePowerButton)
+    assertEq(button:IsShown(), true, "prepared visible quick button offers one player click")
+    assertEq(saved.currentFilter, 2, "switch only requests activation")
+    COMBAT, BLOCKED = true, {}
+    ClickButton(button)
+    assertEq(saved.currentFilter, 2, "armed macro cannot run in combat")
+    assertEq(#BLOCKED, 0, "no protected frame edits in combat")
+    COMBAT = false
+    BT.hiddenSeen, BT.credits = true, { GetTime() }
+    ClickButton(button)
+    Advance(0.4)
+    assertEq(saved.currentFilter, 3, "native secure click selected isolated preset")
+    assertEq(game.Blizzard_CombatLog_CurrentSettings, preset, "actual active filter selected")
+    assertEq(SELECTED_DOCK_FRAME, ChatFrame1, "returns to General")
+    assertEq(STATE.filteredEvents, true, "resumes filtered messages")
+    assertEq(button:IsShown(), false, "no persistent activation prompt")
+    assertEq(BT:NativePowerActive(), true, "active independently of generic Power gains")
+    assertEq(BT.hiddenSeen, nil, "exclusive feed does not wait for former attack lines")
+    assertEq(BT.credits, nil, "former combat log credits are discarded")
+    assertEq(BT.db.inPower, false, "generic Power gains preference untouched")
+    clear()
+    local newest, oldest = Enum.CombatLogMessageOrder.Newest, Enum.CombatLogMessageOrder.Oldest
+    local function send(message, order) fire("COMBAT_LOG_MESSAGE", message, 0.5, 0.5, 0.5, order) end
+    -- Model the verified native registration: the filter's only rule selects
+    -- either energize event and the player's destination. All other rows are excluded by Blizzard.
+    local function feed(event, destination, message)
+        local rule = game.Blizzard_CombatLog_CurrentSettings.filters[1]
+        if rule.destFlags[destination] and rule.eventList[event] == true then send(message, newest) end
+    end
+    local seal = "Your Seal of Wisdom restores 71 Mana to you."
+    local judgement = "Your Judgement of Wisdom restores 46 Mana to you."
+    feed("SPELL_ENERGIZE", mine, seal)
+    feed("SPELL_ENERGIZE", mine, judgement)
+    feed("SPELL_ENERGIZE", mine, "Your Sanctified Judgement restores 92 Mana to you.")
+    feed("SPELL_PERIODIC_ENERGIZE", mine, "|Kopaque|k")
+    feed("SPELL_ENERGIZE", mine, Secret("native secret display"))
+    feed("SPELL_ENERGIZE", mine, seal)
+    feed("SPELL_ENERGIZE", mine, "Euer Siegel der Weisheit stellt 71 Mana wieder her.")
+    feed("SPELL_ENERGIZE", 12561, "Other player gain")
+    feed("SPELL_AURA_APPLIED", mine, "Wisdom aura")
+    feed("SWING_MISSED", mine, "Miss")
+    feed("SPELL_HEAL", mine, "Heal")
+    send(seal, oldest); send(seal, nil); send(seal, Secret(newest))
+    fire("UNIT_COMBAT", "player", "ENERGIZE", "", 71, 1)
+    assertEq(table.concat(lines("notify"), "|"), table.concat({seal, judgement,
+        "Your Sanctified Judgement restores 92 Mana to you.", "|Kopaque|k", "<secret>", seal,
+        "Euer Siegel der Weisheit stellt 71 Mana wieder her."}, "|"),
+        "whole native text, distinct same-frame gains, no replay, duplicate or control line")
+    assertEq(#lines("incoming"), 0, "uses configured Power gains route")
+    game.Blizzard_CombatLog_CurrentSettings = invalid
+    send("|Kwrong|k", newest)
+    assertEq(#lines("notify"), 7, "invalid actual filter fails closed")
+    game.Blizzard_CombatLog_CurrentSettings = preset
+    option(false)
+    send(seal, newest)
+    assertEq(#lines("notify"), 7, "relay stops before secure restoration")
+    assertEq(button:IsShown(), true, "offer one restore click")
+    ClickButton(button)
+    Advance(0.4)
+    assertEq(saved.filters[saved.currentFilter], custom, "restored actual previous custom selection")
+    assertEq(game.Blizzard_CombatLog_CurrentSettings, custom, "normal active filter restored")
+    assertEq(SELECTED_DOCK_FRAME, ChatFrame1, "restoration returns to General")
+    assertEq(custom.filters[1].eventList.SWING_DAMAGE, true, "custom rule untouched")
+    assertEq(custom.settings.showHistory, true, "custom history untouched")
+    assertEq(BT:NativePowerActive(), false, "native mode off")
+    assertEq(button:IsShown(), false, "restoration prompt goes away")
+    clear()
+    BT.db.inPower = true
+    fire("UNIT_COMBAT", "player", "ENERGIZE", "", 32, 1)
+    Advance(0.4)
+    assertEq(#lines("notify"), 1, "ordinary power display resumes")
+
+    -- Lua globals are assigned before the restricted apply. A synchronous
+    -- rejection can return normally; the matching post-hook alone is insufficient.
+    clear()
+    option(true)
+    STATE.nativeApplyFailure = { id = 3, event = "ADDON_ACTION_BLOCKED", silent = true }
+    ClickButton(button)
+    assertEq(saved.currentFilter, 3, "failed click already changed the saved index")
+    assertEq(game.Blizzard_CombatLog_CurrentSettings, preset, "failed click already changed active Lua globals")
+    assertEq(STATE.appliedNativeFilter, custom, "native application was rejected")
+    send("|Kformer ordinary attack|k", newest)
+    assertEq(#lines("notify"), 0, "no relay before the blocked-switch watchdog")
+    Advance(0.4)
+    send("|Kformer ordinary attack|k", newest)
+    assertEq(#lines("notify"), 0, "no relay after blocked apply")
+    assertEq(BT:NativePowerActive(), false, "blocked post-hook cannot confirm activation")
+    assert(BT:NativePowerStatus():find("Pending", 1, true), "activation falls back to normal login")
+    assert(BattleTextForeverDB.nativePowerPrevious, "previous selection retained after failure")
+    STATE.nativeApplyFailure = nil
+    fire("PLAYER_LOGOUT")
+    assertEq(saved.currentFilter, 3, "persist pending native filter for a normal login")
+    game.Blizzard_CombatLog_CurrentSettings, STATE.appliedNativeFilter = preset, preset
+    BT:BeginNativePowerSession()
+    BT:CheckLogFilter()
+    assertEq(BT:NativePowerActive(), true, "natural login confirms the exact persisted selection")
+
+    option(false)
+    STATE.nativeApplyFailure = { id = 2 } -- abort before native handler post-hook
+    ClickButton(button)
+    assertEq(saved.currentFilter, 2, "failed restore changed saved index")
+    assertEq(game.Blizzard_CombatLog_CurrentSettings, custom, "failed restore changed Lua globals")
+    assertEq(STATE.appliedNativeFilter, preset, "native feed is still exclusive")
+    send(seal, newest)
+    assertEq(#lines("notify"), 0, "relay stops immediately during unconfirmed restoration")
+    Advance(0.4)
+    send(seal, newest)
+    assertEq(#lines("notify"), 0, "old feed does not resume after failed restoration")
+    assert(BattleTextForeverDB.nativePowerPrevious, "failed restore retains the previous filter")
+    assert(BT:NativePowerStatus():find("next logout", 1, true), "failed restore has honest pending status")
+    STATE.nativeApplyFailure = nil
+    fire("PLAYER_LOGOUT")
+    assertEq(saved.filters[saved.currentFilter], custom, "natural logout restores previous filter after failed click")
+    assertEq(BattleTextForeverDB.nativePowerPrevious, nil, "restore metadata cleared after saved restoration")
+    game.Blizzard_CombatLog_CurrentSettings, STATE.appliedNativeFilter = custom, custom
+    BT:BeginNativePowerSession()
+    BT:CheckLogFilter()
+    assertEq(BT:NativePowerOwnsFeed(), false, "normal feed resumes after natural login")
+
+    -- A manual choice just before a stale activation click or logout wins even
+    -- when the recurring filter check has not yet run.
+    quickBar()
+    option(true)
+    assertEq(button:IsShown(), true, "activation is armed")
+    SECURE = true
+    Blizzard_CombatLog_QuickButton_OnClick(1)
+    SECURE = false
+    ClickButton(button)
+    assertEq(saved.currentFilter, 1, "stale confirmation honors the new manual selection")
+    assertEq(BT.db.nativePaladinPower, false, "stale request cancelled")
+    assertEq(button:IsShown(), false, "stale prompt disappears")
+    option(true)
+    SECURE = true
+    Blizzard_CombatLog_QuickButton_OnClick(2)
+    SECURE = false
+    fire("PLAYER_LOGOUT")
+    assertEq(saved.currentFilter, 2, "manual choice immediately before logout preserved")
+    assertEq(BT.db.nativePaladinPower, false, "pending request did not change next login")
+
+    -- Without the supported native post-hook, only normal-login activation can be offered.
+    BT.nativePowerHooked = false
+    option(true)
+    assertEq(button:IsShown(), false, "no post-hook means no rapid-switch prompt")
+    assert(BT:NativePowerStatus():find("Pending", 1, true))
+    fire("PLAYER_LOGOUT")
+    assertEq(saved.currentFilter, 3, "normal-login fallback does not need post-hook")
+    game.Blizzard_CombatLog_CurrentSettings = preset
+    BT:BeginNativePowerSession()
+    BT:CheckLogFilter()
+    assertEq(BT:NativePowerActive(), true, "normal-login path remains available")
+    option(false)
+    fire("PLAYER_LOGOUT")
+    game.Blizzard_CombatLog_CurrentSettings = custom
+    BT:BeginNativePowerSession()
+    BT:CheckLogFilter()
+    assertEq(saved.currentFilter, 2, "normal-login restoration without hook")
+    BT.nativePowerHooked = true
+
+    -- Prepared but overflowed: no stale quick-button click and no forced reload.
+    STATE.quickButtonLimit = 2
+    quickBar()
+    option(true)
+    assertEq(button:IsShown(), false, "preset in overflow is not clickable")
+    assertEq(saved.currentFilter, 2, "overflow leaves selection alone")
+    fire("PLAYER_LOGOUT")
+    assertEq(saved.currentFilter, 3, "prepare pending activation for next normal login")
+    assertEq(#saved.filters, 3, "no duplicate preset")
+    BT.nativePowerPrevious, BT.nativePowerPreviousRef = nil, nil
+    game.Blizzard_CombatLog_CurrentSettings = preset
+    BT:BeginNativePowerSession()
+    BT:CheckLogFilter()
+    assertEq(BT:NativePowerActive(), true, "remembered previous selection survived login")
+    STATE.class = "WARRIOR"
+    BT:CheckLogFilter()
+    assertEq(BT:NativePowerActive(), false, "non-paladin next login cannot relay")
+    fire("PLAYER_LOGOUT")
+    assertEq(saved.filters[saved.currentFilter], custom, "restore previous filter at alt logout")
+    assertEq(#saved.filters, 3, "leave prepared preset for future use")
+
+    STATE.class, STATE.quickButtonLimit = "PALADIN", nil
+    game.Blizzard_CombatLog_CurrentSettings = custom
+    BT:BeginNativePowerSession()
+    option(false)
+    quickBar()
+    option(true)
+    ClickButton(button)
+    Advance(0.4)
+    assertEq(BT:NativePowerActive(), true, "repeat enable works")
+    -- Manual switch wins, with no activation/restore prompt afterwards.
+    SECURE = true
+    Blizzard_CombatLog_QuickButton_OnClick(1)
+    SECURE = false
+    BT:CheckLogFilter()
+    assertEq(BT.db.nativePaladinPower, false, "manual change turns off mode")
+    assertEq(button:IsShown(), false, "no repeated prompt after manual selection")
+    assertEq(saved.currentFilter, 1, "manual selection retained")
+    fire("PLAYER_LOGOUT")
+    assertEq(saved.currentFilter, 1, "manual selection retained at logout")
+    assertEq(#saved.filters, 3, "repeat setup remains idempotent")
+
+    SECURE = true
+    Blizzard_CombatLog_QuickButton_OnClick(2)
+    SECURE = false
+    quickBar()
+    option(true)
+    ClickButton(button)
+    Advance(0.4)
+    assertEq(BT:NativePowerActive(), true, "activate from custom filter again")
+    -- Reordering filters does not invalidate the original reference.
+    saved.filters, saved.currentFilter = { custom, preset, usual }, 2
+    quickBar()
+    option(false)
+    ClickButton(button)
+    Advance(0.4)
+    assertEq(saved.filters[saved.currentFilter], custom, "restore after reorder by identity")
+
+    option(true)
+    ClickButton(button)
+    Advance(0.4)
+    local duplicate = copy(custom)
+    duplicate.settings.showHistory = false
+    saved.filters, saved.currentFilter = { duplicate, usual, preset, custom }, 3
+    BT.nativePowerPrevious, BT.nativePowerPreviousRef = nil, nil -- a new login
+    BT:BeginNativePowerSession()
+    quickBar()
+    option(false)
+    ClickButton(button)
+    Advance(0.4)
+    assertEq(saved.filters[saved.currentFilter], custom, "restore unique saved snapshot despite duplicate name")
+
+    -- Changing character-specific settings does not share the selected mode by accident.
+    BattleTextForeverCharDB.own = nil
+    BT.db = BattleTextForeverDB
+    BattleTextForeverCharDB.settings = copy(BT.db)
+    BattleTextForeverCharDB.settings.nativePaladinPower = false
+    option(true)
+    ClickButton(button)
+    Advance(0.4)
+    assertEq(BT:NativePowerActive(), true, "account profile opts in")
+    BT:SetOwnSettings(true)
+    assertEq(BT:NativePowerActive(), false, "character profile opts out even while feed is still active")
+    assertEq(button:IsShown(), true, "character profile can restore previous filter")
+    BT:SetOwnSettings(false)
+    assertEq(BT:NativePowerActive(), true, "switching back to the opted-in profile restores relay")
+    option(false)
+    ClickButton(button)
+    Advance(0.4)
+    assertEq(saved.filters[saved.currentFilter], custom, "profile switch preserved previous selection")
+
+    custom.hasQuickButton = false
+    quickBar()
+    option(true)
+    ClickButton(button)
+    Advance(0.4)
+    assertEq(BT:NativePowerActive(), true, "activate from previous filter without a quick button")
+    option(false)
+    assertEq(button:IsShown(), false, "restore without a quick button is pending")
+    fire("PLAYER_LOGOUT")
+    assertEq(saved.filters[saved.currentFilter], custom, "restore exact previous filter at logout without quick button")
+    game.Blizzard_CombatLog_CurrentSettings = custom
+
+    -- If that filter really has been deleted, choose My actions as a fallback.
+    custom.hasQuickButton = true
+    quickBar()
+    option(true)
+    ClickButton(button)
+    Advance(0.4)
+    assertEq(BT:NativePowerActive(), true, "enable before deletion test")
+    table.remove(saved.filters, 4)
+    quickBar()
+    option(false)
+    ClickButton(button)
+    Advance(0.4)
+    -- A same-name filter still exists, but the saved snapshot is different.
+    -- It is the unique name match and is preferable to an arbitrary preset.
+    assertEq(saved.filters[saved.currentFilter], duplicate, "missing previous filter uses unique fallback")
+
+    duplicate.hasQuickButton = false
+    quickBar()
+    option(true)
+    ClickButton(button)
+    Advance(0.4)
+    BT.nativePowerPrevious, BT.nativePowerPreviousRef = nil, nil -- a new login
+    BT:BeginNativePowerSession()
+    BT:CheckLogFilter()
+    assertEq(BT:ResetAll(), true, "reset the current account settings")
+    assertEq(BT:NativePowerActive(), false, "reset opts out immediately")
+    assertEq(button:IsShown(), false, "reset cannot offer an unavailable quick button")
+    assert(BT:NativePowerStatus():find("next logout", 1, true), "reset retains the pending restoration")
+    fire("PLAYER_LOGOUT")
+    assertEq(saved.filters[saved.currentFilter], duplicate, "restore after settings reset at logout")
+    game.Blizzard_CombatLog_CurrentSettings = duplicate
+    BT:BeginNativePowerSession()
+
+    local incoming
+    for _, tab in ipairs(BT.CONFIG_TABS) do if tab.key == "incoming" then incoming = tab break end end
+    local body, refs = CreateFrame("Frame", nil, UIParent), {}
+    incoming.build(body, refs)
+    local scroll = assert(refs.nativePowerScroll)
+    local view = ns.Theme.WINDOW.BODY_H
+    local _, range = scroll.bar:GetMinMaxValues()
+    assertEq(range, scroll.child.__size[2] - view, "paladin scroll range covers full content")
+    assert(range > 0 and scroll.bar:IsShown(), "scroll controls visible")
+    local positions = {}
+    for _, f in ipairs(ALL_FRAMES) do
+        if f.__parent == scroll.child and f.__pos and f.__size then
+            assert(-f.__pos[2] + f.__size[2] <= view + range, "all paladin cards are in scrollable content")
+        end
+        if f.key and f.__parent and f.__parent.__parent == scroll.child and f.__pos then
+            positions[f.key] = -f.__parent.__pos[2] - f.__pos[2]
+        end
+    end
+    assert(positions.nativePaladinPower < view, "native mode is reachable in initial viewport")
+    local status = refs.nativePowerStatus
+    assert(status and -status.__parent.__pos[2] - status.__pos[2] < view, "native status visible initially")
+    assert(positions.lowManaAt < view, "warnings initially reachable")
+    assert(positions.inCurved > view and positions.inCurved - range < view, "last appearance control reachable by scrolling")
+    scroll:GetScript("OnMouseWheel")(scroll, -10)
+    assertEq(scroll:GetVerticalScroll(), range, "mouse wheel reaches last settings")
+    STATE.class = "WARRIOR"
+    local otherBody, otherRefs = CreateFrame("Frame", nil, UIParent), {}
+    incoming.build(otherBody, otherRefs)
+    assertEq(otherRefs.nativePowerScroll, nil, "other classes retain ordinary Incoming layout")
+    for _, f in ipairs(ALL_FRAMES) do
+        if f.__parent == otherBody and f.__pos and f.__size then
+            assert(-f.__pos[2] + f.__size[2] <= view, "other class cards fit above footer")
+        end
+    end
+    game.C_UI = nil
+    clear()
+end)()
+
 assertClean("by the end")
 print("ALL TESTS PASSED")

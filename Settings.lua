@@ -38,6 +38,7 @@ function BT:ApplySettings()
     self:ApplyBlizzardText()
     self:ApplyFriendPlates()
     if self.db.enabled then self:KeepLogFlowing() else self:StopLogFlowing() end
+    self:CheckNativePower()
 end
 
 -- Settings for this character only, or the ones every character shares. Turning
@@ -135,7 +136,7 @@ end
 ---------------------------------------------------------------------------
 local SHARE_PREFIX = "BTF1:"
 local NOT_SHARED = { enabled = true, locked = true, debug = true, minimap = true, minimapAngle = true, edgeAlign = true,
-    startReminder = true, loginMessage = true, shieldAmounts = true, shareReminder = true }
+    startReminder = true, loginMessage = true, shieldAmounts = true, shareReminder = true, nativePaladinPower = true }
 
 local function Serialize(v)
     local t = type(v)
@@ -838,6 +839,7 @@ events:RegisterEvent("PLAYER_LOGIN")
 -- Registered one by one, in case this client doesn't have one of them
 for _, e in ipairs({ "COMBAT_LOG_MESSAGE", "PLAYER_ENTERING_WORLD", "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED",
     "CVAR_UPDATE", "PLAYER_LOGOUT",
+    "ADDON_ACTION_BLOCKED", "ADDON_ACTION_FORBIDDEN", "MACRO_ACTION_BLOCKED", "MACRO_ACTION_FORBIDDEN",
     "PLAYER_XP_UPDATE", "CHAT_MSG_LOOT", "CHAT_MSG_MONEY", "CHAT_MSG_SKILL", "CHAT_MSG_COMBAT_FACTION_CHANGE",
     "CHAT_MSG_COMBAT_HONOR_GAIN" }) do
     pcall(events.RegisterEvent, events, e)
@@ -911,6 +913,7 @@ events:SetScript("OnEvent", function(_, event, a1, a2, a3, a4, a5)
         BT:HookCombatLog()
         BT:HookLowHealth()
         BT.built = true
+        BT:BeginNativePowerSession()
         BT:ApplySettings()
         BT:CheckLogFilter()
         BT:OnXP()
@@ -929,7 +932,11 @@ events:SetScript("OnEvent", function(_, event, a1, a2, a3, a4, a5)
     -- the addon's own state right for when it's turned back on still runs.
     if not BT.db.enabled and WHILE_ON[event] then return end
 
-    if event == "COMBAT_LOG_MESSAGE" then
+    if event == "ADDON_ACTION_BLOCKED" or event == "ADDON_ACTION_FORBIDDEN" then
+        BT:NativePowerBlocked(a2)
+    elseif event == "MACRO_ACTION_BLOCKED" or event == "MACRO_ACTION_FORBIDDEN" then
+        BT:NativePowerBlocked(a1)
+    elseif event == "COMBAT_LOG_MESSAGE" then
         BT:OnCombatLogMessage(a1, a2, a3, a4, a5)
     elseif event == "UNIT_COMBAT" then
         BT:OnUnitCombat(a1, a2, a3, a4, a5)
@@ -1025,6 +1032,7 @@ events:SetScript("OnEvent", function(_, event, a1, a2, a3, a4, a5)
     elseif event == "PLAYER_LOGOUT" then
         BT:SaveDebugLog()
         BT:ColourLinesByKind()   -- (the game saves its filters after this, and loads them next time)
+        BT:SaveNativePowerFilter()
     elseif event == "PLAYER_ENTERING_WORLD" then
         BT:ScanShield()
         BT:ScanItemShields()
@@ -1032,6 +1040,7 @@ events:SetScript("OnEvent", function(_, event, a1, a2, a3, a4, a5)
         -- Start the lines: the game's Combat Log has loaded its filter by now, and
         -- turned the lines off because its window is hidden
         BT:KeepLogFlowing()
+        BT:ConfirmNativePowerLogin(true)
         BT:SetStartMacro()
         BT:UpdateStartButton()
         BT:CheckLogFilter()
